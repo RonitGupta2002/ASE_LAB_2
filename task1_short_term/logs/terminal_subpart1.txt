@@ -1,0 +1,572 @@
+ronit@Ronits-MacBook Lab 02 % cd lab2 
+ronit@Ronits-MacBook lab2 % curl -LsSf https://astral.sh/uv/install.sh | sh
+downloading uv 0.13.9 aarch64-apple-darwin
+installing to /Users/ronit/.local/bin
+  uv
+  uvx
+everything's installed!
+ronit@Ronits-MacBook lab2 % uv sync 
+Resolved 87 packages in 3ms
+Uninstalled 30 packages in 1.22s
+ - annotated-doc==0.0.7
+ - click==8.5.1
+ - cloudpickle==3.1.3
+ - filelock==4.3.0
+ - fsspec==2026.9.0
+ - hf-xet==1.8.0
+ - huggingface-hub==2.4.0
+ - jinja2==3.1.6
+ - joblib==1.6.0
+ - markdown-it-py==4.3.0
+ - markupsafe==3.0.4
+ - mdurl==0.1.2
+ - mpmath==1.3.0
+ - narwhals==2.29.0
+ - networkx==3.7
+ - pyyaml==6.0.4
+ - rich==15.0.0
+ - safetensors==0.8.0
+ - scikit-learn==1.9.1
+ - scipy==1.18.1
+ - sentence-transformers==6.3.0
+ - setuptools==84.2.1
+ - shellingham==1.5.4
+ - sympy==1.14.0
+ - threadpoolctl==3.8.0
+ - tokenizers==0.23.3
+ - torch==2.15.0
+ - tqdm==4.70.1
+ - transformers==5.24.0
+ - typer==0.29.2
+ronit@Ronits-MacBook lab2 % uv sync --extra local 
+Resolved 87 packages in 4ms
+Prepared 30 packages in 6.38s
+Installed 30 packages in 192ms
+ + annotated-doc==0.0.7
+ + click==8.5.1
+ + cloudpickle==3.1.3
+ + filelock==4.3.0
+ + fsspec==2026.9.0
+ + hf-xet==1.8.0
+ + huggingface-hub==2.4.0
+ + jinja2==3.1.6
+ + joblib==1.6.0
+ + markdown-it-py==4.3.0
+ + markupsafe==3.0.4
+ + mdurl==0.1.2
+ + mpmath==1.3.0
+ + narwhals==2.29.0
+ + networkx==3.7
+ + pyyaml==6.0.4
+ + rich==15.0.0
+ + safetensors==0.8.0
+ + scikit-learn==1.9.1
+ + scipy==1.18.1
+ + sentence-transformers==6.3.0
+ + setuptools==84.2.1
+ + shellingham==1.5.4
+ + sympy==1.14.0
+ + threadpoolctl==3.8.0
+ + tokenizers==0.23.3
+ + torch==2.15.0
+ + tqdm==4.70.1
+ + transformers==5.24.0
+ + typer==0.29.2
+ronit@Ronits-MacBook lab2 % uv run python -m mini_agent.runner sequence --model fake --limit 1
+
+  run 1/1 -> /Users/ronit/Desktop/Winter Sem 26/Agentic Software Engineering/Labs/Lab 02/lab2/runs/sequence_full_replay_none_react_20261123_120234_run1
+    seq1_dedupe                  OK  steps=6   tokens=9575     peak_ctx=3383    stop=submitted
+
+{
+  "label": "sequence_full_replay_none_react",
+  "tasks": 1,
+  "runs": 1,
+  "rows": 1,
+  "finished": true,
+  "success_rate": 1.0,
+  "total_prompt_tokens": 9335,
+  "total_completion_tokens": 240,
+  "mean_steps": 6.0,
+  "wall_clock_s": 0.9,
+  "calls": 6,
+  "cache_hits": 0
+}
+results: /Users/ronit/Desktop/Winter Sem 26/Agentic Software Engineering/Labs/Lab 02/lab2/results/sequence_full_replay_none_react_20261123_120234.json
+ronit@Ronits-MacBook lab2 % uv run python -m mini_agent.runner sequence --limit 1
+  run 1/1 -> /Users/ronit/Desktop/Winter Sem 26/Agentic Software Engineering/Labs/Lab 02/lab2/runs/sequence_full_replay_none_react_20261123_120245_run1
+    seq1_dedupe                  OK  steps=7   tokens=34857    peak_ctx=7149    stop=submitted  [7/7 calls replayed from .llm_cache]
+
+{
+  "label": "sequence_full_replay_none_react",
+  "tasks": 1,
+  "runs": 1,
+  "rows": 1,
+  "finished": true,
+  "success_rate": 1.0,
+  "total_prompt_tokens": 33387,
+  "total_completion_tokens": 1470,
+  "mean_steps": 7.0,
+  "wall_clock_s": 0.7,
+  "calls": 7,
+  "cache_hits": 7
+}
+results: /Users/ronit/Desktop/Winter Sem 26/Agentic Software Engineering/Labs/Lab 02/lab2/results/sequence_full_replay_none_react_20261123_120245.json
+
+Note: 7 of 7 model calls were replayed from .llm_cache (same code, configuration and run index as an earlier run): free, but not a new measurement, and their wall-clock times are not real. Add --cache-mode off for fresh runs.
+ronit@Ronits-MacBook lab2 % uv run python -m mini_agent.runner sequence --limit 1
+  run 1/1 -> /Users/ronit/Desktop/Winter Sem 26/Agentic Software Engineering/Labs/Lab 02/lab2/runs/sequence_full_replay_none_react_20261123_120421_run1
+    seq1_dedupe                  OK  steps=9   tokens=40046    peak_ctx=6175    stop=submitted
+
+{
+  "label": "sequence_full_replay_none_react",
+  "tasks": 1,
+  "runs": 1,
+  "rows": 1,
+  "finished": true,
+  "success_rate": 1.0,
+  "total_prompt_tokens": 38458,
+  "total_completion_tokens": 1588,
+  "mean_steps": 9.0,
+  "wall_clock_s": 32.2,
+  "calls": 9,
+  "cache_hits": 0
+}
+results: /Users/ronit/Desktop/Winter Sem 26/Agentic Software Engineering/Labs/Lab 02/lab2/results/sequence_full_replay_none_react_20261123_120421.json
+ronit@Ronits-MacBook lab2 % uv run python -m mini_agent.runner explore --cache-mode off
+  run 1/1 -> /Users/ronit/Desktop/Winter Sem 26/Agentic Software Engineering/Labs/Lab 02/lab2/runs/explore_full_replay_none_react_20261123_122542_run1
+    explore_legacy_untested      OK  steps=4   tokens=5691     peak_ctx=2362    stop=submitted
+    explore_unused_stages        FAIL steps=7   tokens=24895    peak_ctx=9981    stop=context_limit
+    explore_deprecated_api       OK  steps=4   tokens=9828     peak_ctx=4939    stop=submitted
+    explore_dead_config          OK  steps=5   tokens=14623    peak_ctx=5586    stop=submitted
+    explore_closed_todos         OK  steps=4   tokens=7625     peak_ctx=2996    stop=submitted
+    explore_name_mismatch        OK  steps=5   tokens=16242    peak_ctx=5562    stop=submitted
+    explore_wrong_docstrings     FAIL steps=6   tokens=19094    peak_ctx=9413    stop=context_limit
+
+{
+  "label": "explore_full_replay_none_react",
+  "tasks": 7,
+  "runs": 1,
+  "rows": 7,
+  "finished": true,
+  "success_rate": 0.714,
+  "total_prompt_tokens": 94974,
+  "total_completion_tokens": 3024,
+  "mean_steps": 5.0,
+  "wall_clock_s": 261.3,
+  "calls": 33,
+  "cache_hits": 0
+}
+results: /Users/ronit/Desktop/Winter Sem 26/Agentic Software Engineering/Labs/Lab 02/lab2/results/explore_full_replay_none_react_20261123_122542.json
+ronit@Ronits-MacBook lab2 % python3 task1_short_term/budget_breakdown.py
+usage: budget_breakdown.py [-h] [--first-last] [--csv CSV] llm_jsonl
+budget_breakdown.py: error: the following arguments are required: llm_jsonl
+ronit@Ronits-MacBook lab2 % python3 task1_short_term/budget_breakdown.py runs/explore_full_replay_none_react_20261123_122542_run1/explore_unused_stages/llm.jsonl --first-last
+           tag            type          system           tools            task  memory_summary           notes     observation         history           total   billed_prompt
+         step1            call             133             867              63               0               0               0               0            1063             641
+         step7         refused             133             867              63               0               0            8752             166            9981            None
+ronit@Ronits-MacBook lab2 % python3 task1_short_term/budget_breakdown.py runs/explore_full_replay_none_react_20261123_122542_run1/explore_unused_stages/llm.jsonl --csv task1_short_term/results/breakdown_full_replay_unused_stages.csv
+           tag            type          system           tools            task  memory_summary           notes     observation         history           total   billed_prompt
+         step1            call             133             867              63               0               0               0               0            1063             641
+         step2            call             133             867              63               0               0            1250               3            2316            1921
+         step3            call             133             867              63               0               0            4010              53            5126            4739
+         step4            call             133             867              63               0               0            4286              68            5417            5049
+         step5            call             133             867              63               0               0            4753              81            5897            5550
+         step6            call             133             867              63               0               0            5378              93            6534            6208
+         step7         refused             133             867              63               0               0            8752             166            9981            None
+ronit@Ronits-MacBook lab2 % mkdir -p task1_short_term/logs task1_short_term/results
+ronit@Ronits-MacBook lab2 % rsync -a --exclude 'workspace*' runs/explore_full_replay_none_react_20261123_122542_run1 task1_short_term/logs/
+ronit@Ronits-MacBook lab2 % ls task1_short_term/logs/explore_full_replay_none_react_20261123_122542_run1
+explore_closed_todos            explore_legacy_untested         explore_wrong_docstrings
+explore_dead_config             explore_name_mismatch           memory
+explore_deprecated_api          explore_unused_stages           memory_dump.json
+ronit@Ronits-MacBook lab2 % cp results/explore_full_replay_none_react_20261123_122542.json task1_short_term/results/baseline_full_replay_run1.json
+ronit@Ronits-MacBook lab2 % python3 task1_short_term/budget_breakdown.py runs/explore_full_replay_none_react_20261123_122542_run1/explore_unused_stages/llm.jsonl --csv task1_short_term/results/breakdown_full_replay_unused_stages.csv
+           tag            type          system           tools            task  memory_summary           notes     observation         history           total   billed_prompt
+         step1            call             133             867              63               0               0               0               0            1063             641
+         step2            call             133             867              63               0               0            1250               3            2316            1921
+         step3            call             133             867              63               0               0            4010              53            5126            4739
+         step4            call             133             867              63               0               0            4286              68            5417            5049
+         step5            call             133             867              63               0               0            4753              81            5897            5550
+         step6            call             133             867              63               0               0            5378              93            6534            6208
+         step7         refused             133             867              63               0               0            8752             166            9981            None
+ronit@Ronits-MacBook lab2 % python3 task1_short_term/budget_breakdown.py runs/explore_full_replay_none_react_20261123_122542_run1/explore_wrong_docstrings/llm.jsonl --csv task1_short_term/results/breakdown_full_replay_wrong_docstrings.csv
+           tag            type          system           tools            task  memory_summary           notes     observation         history           total   billed_prompt
+         step1            call             133             867              72               0               0               0               0            1072             650
+         step2            call             133             867              72               0               0             591              11            1674            1270
+         step3            call             133             867              72               0               0            2852              42            3966            3548
+         step4            call             133             867              72               0               0            5090              70            6232            5781
+         step5            call             133             867              72               0               0            6481              96            7649            7217
+         step6         refused             133             867              72               0               0            8163             178            9413            None
+ronit@Ronits-MacBook lab2 % python3 task1_short_term/budget_breakdown.py runs/explore_full_replay_none_react_20261123_122542_run1/explore_legacy_untested/llm.jsonl --csv task1_short_term/results/breakdown_full_replay_legacy_untested.csv
+           tag            type          system           tools            task  memory_summary           notes     observation         history           total   billed_prompt
+         step1            call             133             867              73               0               0               0               0            1073             652
+         step2            call             133             867              73               0               0             591              11            1675            1272
+         step3            call             133             867              73               0               0             819              38            1930            1539
+         step4            call             133             867              73               0               0            1243              46            2362            1997
+ronit@Ronits-MacBook lab2 % fc -l 1 > task1_short_term/logs/command_history.txt
+ronit@Ronits-MacBook lab2 % ls task1_short_term task1_short_term/results task1_short_term/logs
+task1_short_term:
+budget_breakdown.py     logs                    results
+
+task1_short_term/logs:
+command_history.txt                                     explore_full_replay_none_react_20261123_122542_run1
+
+task1_short_term/results:
+baseline_full_replay_run1.json                  breakdown_full_replay_unused_stages.csv
+breakdown_full_replay_legacy_untested.csv       breakdown_full_replay_wrong_docstrings.csv
+ronit@Ronits-MacBook lab2 % ls -la task1_short_term/logs
+total 64
+drwxr-xr-x@  5 ronit  staff    160 Nov 23 12:44 .
+drwxr-xr-x@  5 ronit  staff    160 Nov 23 12:30 ..
+-rw-r--r--@  1 ronit  staff  16011 Nov 23 12:42 command_history.txt
+drwxr-xr-x@ 11 ronit  staff    352 Nov 23 12:30 explore_full_replay_none_react_20261123_122542_run1
+-rw-r--r--@  1 ronit  staff  13659 Nov 23 12:45 terminal_subpart1.txt
+ronit@Ronits-MacBook lab2 % grep -rn "sk-" task1_short_term/logs/*.txt
+task1_short_term/logs/command_history.txt:158:  158  export UPB_AI_GATEWAY_KEY="sk-REDACTED"
+task1_short_term/logs/command_history.txt:176:  176  export UPB_AI_GATEWAY_KEY="sk-REDACTED"
+task1_short_term/logs/command_history.txt:283:  283  echo 'export UPB_AI_GATEWAY_KEY="sk-REDACTED"' >> ~/.zshrc
+ronit@Ronits-MacBook lab2 % grep -rn "sk-" task1_short_term/logs/*.txt
+ronit@Ronits-MacBook lab2 % cat > task1_short_term/SESSION_NOTES.md <<'EOF'
+# Task 1 session notes
+
+## Done (subpart 1)
+- Baseline P0 (full_replay) on explore, run 1, --cache-mode off: 5/7 correct.
+  Failed with context_limit: explore_unused_stages, explore_wrong_docstrings.
+- budget_breakdown.py works. Fixed cost per call = ~1,063 tokens (system 133 + tools 867 + task ~63-73).
+  Observations are 88% of the call that hit the limit. Notes column is 0 (baseline never used notes).
+- Logs: task1_short_term/logs/explore_full_replay_none_react_20261123_122542_run1
+- Results: task1_short_term/results/ (baseline json + 3 breakdown CSVs)
+
+## Next: subpart 2 (P1 sliding window, P2 observation shaping) in task1_short_term/policies.py
+
+## How to restart
+cd to the lab2 folder, run commands with `uv run python -m mini_agent.runner ...`.
+Real-model runs need the university network or VPN.
+EOF
+ronit@Ronits-MacBook lab2 % sed -i '' 's/sk-[A-Za-z0-9_-]*/sk-REDACTED/g' task1_short_term/logs/command_history.txt && sed -i '' '/UPB_AI_GATEWAY_KEY/d' ~/.zshrc && unset UPB_AI_GATEWAY_KEY && (grep -rnE "sk-[A-Za-z0-9_-]{10,}" task1_short_term || echo "CLEAN: no keys left in task1_short_term") && echo "zshrc key lines: $(grep -c UPB_AI_GATEWAY_KEY ~/.zshrc)" && ls task1_short_term/policies.py
+CLEAN: no keys left in task1_short_term
+zshrc key lines: 0
+task1_short_term/policies.py
+ronit@Ronits-MacBook lab2 % grep -c '^UPB_AI_GATEWAY_KEY=sk-' .env
+1
+ronit@Ronits-MacBook lab2 % uv run python -m mini_agent.runner explore --limit 1 --cache-mode off
+  run 1/1 -> /Users/ronit/Desktop/Winter Sem 26/Agentic Software Engineering/Labs/Lab 02/lab2/runs/explore_full_replay_none_react_20261123_132916_run1
+    explore_legacy_untested      OK  steps=4   tokens=5715     peak_ctx=2373    stop=submitted
+
+{
+  "label": "explore_full_replay_none_react",
+  "tasks": 1,
+  "runs": 1,
+  "rows": 1,
+  "finished": true,
+  "success_rate": 1.0,
+  "total_prompt_tokens": 5475,
+  "total_completion_tokens": 240,
+  "mean_steps": 4.0,
+  "wall_clock_s": 14.0,
+  "calls": 4,
+  "cache_hits": 0
+}
+results: /Users/ronit/Desktop/Winter Sem 26/Agentic Software Engineering/Labs/Lab 02/lab2/results/explore_full_replay_none_react_20261123_132916.json
+ronit@Ronits-MacBook lab2 % uv run python -m mini_agent.runner explore --policy nonexistent --extra-modules task1_short_term/policies.py --model fake --limit 1
+Unknown policy 'nonexistent' (registered: full_replay, obs_shaping, sliding_window). Your --extra-modules (task1_short_term/policies.py) did not register it. End your module with POLICIES["nonexistent"] = YourClass, with POLICIES imported from mini_agent.policies (not a copy of that file).
+ronit@Ronits-MacBook lab2 % uv run python -m mini_agent.runner explore --model fake --policy sliding_window --extra-modules task1_short_term/policies.py
+  run 1/1 -> /Users/ronit/Desktop/Winter Sem 26/Agentic Software Engineering/Labs/Lab 02/lab2/runs/explore_sliding_window_none_react_20261123_133607_run1
+    explore_legacy_untested      OK  steps=16  tokens=25701    peak_ctx=3254    stop=submitted
+    explore_unused_stages        OK  steps=16  tokens=25549    peak_ctx=3244    stop=submitted
+    explore_deprecated_api       OK  steps=16  tokens=25649    peak_ctx=3254    stop=submitted
+    explore_dead_config          OK  steps=16  tokens=25493    peak_ctx=3248    stop=submitted
+    explore_closed_todos         OK  steps=16  tokens=25473    peak_ctx=3241    stop=submitted
+    explore_name_mismatch        OK  steps=16  tokens=25421    peak_ctx=3236    stop=submitted
+    explore_wrong_docstrings     OK  steps=16  tokens=25769    peak_ctx=3253    stop=submitted
+
+{
+  "label": "explore_sliding_window_none_react",
+  "tasks": 7,
+  "runs": 1,
+  "rows": 7,
+  "finished": true,
+  "success_rate": 1.0,
+  "total_prompt_tokens": 174575,
+  "total_completion_tokens": 4480,
+  "mean_steps": 16.0,
+  "wall_clock_s": 0.4,
+  "calls": 112,
+  "cache_hits": 0
+}
+results: /Users/ronit/Desktop/Winter Sem 26/Agentic Software Engineering/Labs/Lab 02/lab2/results/explore_sliding_window_none_react_20261123_133607.json
+ronit@Ronits-MacBook lab2 % uv run python -m mini_agent.runner explore --model fake --policy obs_shaping --extra-modules task1_short_term/policies.py
+  run 1/1 -> /Users/ronit/Desktop/Winter Sem 26/Agentic Software Engineering/Labs/Lab 02/lab2/runs/explore_obs_shaping_none_react_20261123_133614_run1
+    explore_legacy_untested      OK  steps=16  tokens=36813    peak_ctx=5588    stop=submitted
+    explore_unused_stages        OK  steps=16  tokens=36662    peak_ctx=5578    stop=submitted
+    explore_deprecated_api       OK  steps=16  tokens=36761    peak_ctx=5588    stop=submitted
+    explore_dead_config          OK  steps=16  tokens=36605    peak_ctx=5582    stop=submitted
+    explore_closed_todos         OK  steps=16  tokens=36585    peak_ctx=5575    stop=submitted
+    explore_name_mismatch        OK  steps=16  tokens=36534    peak_ctx=5570    stop=submitted
+    explore_wrong_docstrings     OK  steps=16  tokens=36884    peak_ctx=5587    stop=submitted
+
+{
+  "label": "explore_obs_shaping_none_react",
+  "tasks": 7,
+  "runs": 1,
+  "rows": 7,
+  "finished": true,
+  "success_rate": 1.0,
+  "total_prompt_tokens": 252364,
+  "total_completion_tokens": 4480,
+  "mean_steps": 16.0,
+  "wall_clock_s": 0.5,
+  "calls": 112,
+  "cache_hits": 0
+}
+results: /Users/ronit/Desktop/Winter Sem 26/Agentic Software Engineering/Labs/Lab 02/lab2/results/explore_obs_shaping_none_react_20261123_133614.json
+ronit@Ronits-MacBook lab2 % uv run python -m mini_agent.runner explore --policy sliding_window --policy-options '{"keep_last": 4}' --tasks explore_unused_stages,explore_wrong_docstrings --extra-modules task1_short_term/policies.py --cache-mode off
+  run 1/1 -> /Users/ronit/Desktop/Winter Sem 26/Agentic Software Engineering/Labs/Lab 02/lab2/runs/explore_sliding_window_none_react_20261123_133651_run1
+    explore_unused_stages        FAIL steps=18  tokens=80927    peak_ctx=7452    stop=submitted
+    explore_wrong_docstrings     FAIL steps=6   tokens=18618    peak_ctx=8324    stop=context_limit
+
+{
+  "label": "explore_sliding_window_none_react",
+  "tasks": 2,
+  "runs": 1,
+  "rows": 2,
+  "finished": true,
+  "success_rate": 0.0,
+  "total_prompt_tokens": 95884,
+  "total_completion_tokens": 3661,
+  "mean_steps": 12.0,
+  "wall_clock_s": 80.4,
+  "calls": 23,
+  "cache_hits": 0
+}
+results: /Users/ronit/Desktop/Winter Sem 26/Agentic Software Engineering/Labs/Lab 02/lab2/results/explore_sliding_window_none_react_20261123_133651.json
+ronit@Ronits-MacBook lab2 % uv run python -m mini_agent.runner explore --policy obs_shaping --tasks explore_unused_stages,explore_wrong_docstrings --extra-modules task1_short_term/policies.py --cache-mode off
+  run 1/1 -> /Users/ronit/Desktop/Winter Sem 26/Agentic Software Engineering/Labs/Lab 02/lab2/runs/explore_obs_shaping_none_react_20261123_133929_run1
+    explore_unused_stages        FAIL steps=18  tokens=77357    peak_ctx=8340    stop=context_limit
+    explore_wrong_docstrings     FAIL steps=7   tokens=19889    peak_ctx=8785    stop=context_limit
+
+{
+  "label": "explore_obs_shaping_none_react",
+  "tasks": 2,
+  "runs": 1,
+  "rows": 2,
+  "finished": true,
+  "success_rate": 0.0,
+  "total_prompt_tokens": 93225,
+  "total_completion_tokens": 4021,
+  "mean_steps": 12.5,
+  "wall_clock_s": 80.9,
+  "calls": 23,
+  "cache_hits": 0
+}
+results: /Users/ronit/Desktop/Winter Sem 26/Agentic Software Engineering/Labs/Lab 02/lab2/results/explore_obs_shaping_none_react_20261123_133929.json
+ronit@Ronits-MacBook lab2 % python3 task1_short_term/budget_breakdown.py runs/explore_obs_shaping_none_react_20261123_133929_run1/explore_wrong_docstrings/llm.jsonl
+           tag            type          system           tools            task  memory_summary           notes     observation         history           total   billed_prompt
+         step1            call             133             867              72               0               0               0               0            1072             650
+         step2            call             133             867              72               0               0             196              11            1279             879
+         step3            call             133             867              72               0               0            1707             112            2891            2561
+         step4            call             133             867              72               0               0            2253             140            3465            3144
+         step5            call             133             867              72               0               0            4395             289            5756            5552
+         step6            call             133             867              72               0               0            4910             315            6297            6109
+         step7         refused             133             867              72               0               0            7236             477            8785            None
+ronit@Ronits-MacBook lab2 % python3 task1_short_term/budget_breakdown.py runs/explore_obs_shaping_none_react_20261123_133929_run1/explore_unused_stages/llm.jsonl
+           tag            type          system           tools            task  memory_summary           notes     observation         history           total   billed_prompt
+         step1            call             133             867              63               0               0               0               0            1063             641
+         step2            call             133             867              63               0               0             449               7            1519            1119
+         step3            call             133             867              63               0               0             982              26            2071            1689
+         step4            call             133             867              63               0               0            1515              53            2631            2268
+         step5            call             133             867              63               0               0            1747              60            2870            2533
+         step6            call             133             867              63               0               0            2280              89            3432            3114
+         step7            call             133             867              63               0               0            2291             200            3554            3259
+         step8            call             133             867              63               0               0            2827             223            4113            3836
+         step9            call             133             867              63               0               0            3363             246            4672            4413
+        step10            call             133             867              63               0               0            3854             280            5197            4944
+        step11            call             133             867              63               0               0            4387             301            5751            5516
+        step12            call             133             867              63               0               0            4923             326            6312            6095
+        step13            call             133             867              63               0               0            5110             341            6514            6316
+        step14            call             133             867              63               0               0            5646             364            7073            6893
+        step15            call             133             867              63               0               0            5659             381            7103            6945
+        step16            call             133             867              63               0               0            5753             406            7222            7086
+        step17            call             133             867              63               0               0            6289             429            7781            7663
+        step18         refused             133             867              63               0               0            6825             452            8340            None
+ronit@Ronits-MacBook lab2 % python3 task1_short_term/budget_breakdown.py runs/explore_sliding_window_none_react_20261123_133651_run1/explore_wrong_docstrings/llm.jsonl
+           tag            type          system           tools            task  memory_summary           notes     observation         history           total   billed_prompt
+         step1            call             133             867              72               0               0               0               0            1072             650
+         step2            call             133             867              72               0               0             591              11            1674            1270
+         step3            call             133             867              72               0               0            2852              40            3964            3546
+         step4            call             133             867              72               0               0            4941             102            6115            5754
+         step5            call             133             867              72               0               0            5925             151            7148            6845
+         step6         refused             133             867              72              51               0            7036             165            8324            None
+ronit@Ronits-MacBook lab2 % cat runs/explore_sliding_window_none_react_20261123_133651_run1/explore_unused_stages/result.json
+{
+  "task_id": "explore_unused_stages",
+  "steps": 18,
+  "stop_reason": "submitted",
+  "submitted": [
+    "clip_min_amount",
+    "default_alt_count",
+    "default_fill_weight",
+    "filter_eq_score",
+    "filter_eq_weight",
+    "filter_gt_score",
+    "scale_price",
+    "scale_alt_weight",
+    "to_text_count"
+  ],
+  "wall_clock_s": 63.65,
+  "peak_context_tokens": 7452,
+  "prompt_tokens": 77819,
+  "completion_tokens": 3108,
+  "cached_prompt_tokens": 13618,
+  "calls": 18,
+  "cache_hits": 0,
+  "tool_calls": 19,
+  "tool_errors": 0,
+  "policy_stats": {
+    "policy": "sliding_window",
+    "keep_last": 4,
+    "index": true,
+    "calls_with_drop": 13,
+    "max_dropped_steps": 13
+  },
+  "memory_stats": {},
+  "check": {
+    "success": false,
+    "precision": 1.0,
+    "recall": 0.75,
+    "f1": 0.857,
+    "expected_count": 12,
+    "submitted_count": 9,
+    "missing": [
+      "offset_weight",
+      "round_to_value",
+      "tag_amount"
+    ],
+    "extra": []
+  },
+  "success": false
+}%                                                                                                                        
+ronit@Ronits-MacBook lab2 % uv run python -m mini_agent.runner explore --model fake --policy sliding_window --extra-modules task1_short_term/policies.py
+  run 1/1 -> /Users/ronit/Desktop/Winter Sem 26/Agentic Software Engineering/Labs/Lab 02/lab2/runs/explore_sliding_window_none_react_20261123_154219_run1
+    explore_legacy_untested      OK  steps=16  tokens=33294    peak_ctx=4059    stop=submitted
+    explore_unused_stages        OK  steps=16  tokens=33144    peak_ctx=4049    stop=submitted
+    explore_deprecated_api       OK  steps=16  tokens=33243    peak_ctx=4059    stop=submitted
+    explore_dead_config          OK  steps=16  tokens=33086    peak_ctx=4053    stop=submitted
+    explore_closed_todos         OK  steps=16  tokens=33067    peak_ctx=4046    stop=submitted
+    explore_name_mismatch        OK  steps=16  tokens=33016    peak_ctx=4041    stop=submitted
+    explore_wrong_docstrings     OK  steps=16  tokens=33361    peak_ctx=4058    stop=submitted
+
+{
+  "label": "explore_sliding_window_none_react",
+  "tasks": 7,
+  "runs": 1,
+  "rows": 7,
+  "finished": true,
+  "success_rate": 1.0,
+  "total_prompt_tokens": 227731,
+  "total_completion_tokens": 4480,
+  "mean_steps": 16.0,
+  "wall_clock_s": 0.5,
+  "calls": 112,
+  "cache_hits": 0
+}
+results: /Users/ronit/Desktop/Winter Sem 26/Agentic Software Engineering/Labs/Lab 02/lab2/results/explore_sliding_window_none_react_20261123_154219.json
+ronit@Ronits-MacBook lab2 % uv run python -m mini_agent.runner explore --policy sliding_window --tasks explore_unused_stages,explore_wrong_docstrings --extra-modules task1_short_term/policies.py --cache-mode off
+  run 1/1 -> /Users/ronit/Desktop/Winter Sem 26/Agentic Software Engineering/Labs/Lab 02/lab2/runs/explore_sliding_window_none_react_20261123_154227_run1
+    explore_unused_stages        FAIL steps=16  tokens=64746    peak_ctx=5644    stop=submitted
+    explore_wrong_docstrings     FAIL steps=30  tokens=127326   peak_ctx=5827    stop=max_steps
+
+{
+  "label": "explore_sliding_window_none_react",
+  "tasks": 2,
+  "runs": 1,
+  "rows": 2,
+  "finished": true,
+  "success_rate": 0.0,
+  "total_prompt_tokens": 184947,
+  "total_completion_tokens": 7125,
+  "mean_steps": 23.0,
+  "wall_clock_s": 193.7,
+  "calls": 46,
+  "cache_hits": 0
+}
+results: /Users/ronit/Desktop/Winter Sem 26/Agentic Software Engineering/Labs/Lab 02/lab2/results/explore_sliding_window_none_react_20261123_154227.json
+ronit@Ronits-MacBook lab2 % uv run python -m mini_agent.runner explore --policy obs_shaping --policy-options '{"old_chars": 600}' --tasks explore_unused_stages,explore_wrong_docstrings --extra-modules task1_short_term/policies.py --cache-mode off
+  run 1/1 -> /Users/ronit/Desktop/Winter Sem 26/Agentic Software Engineering/Labs/Lab 02/lab2/runs/explore_obs_shaping_none_react_20261123_154907_run1
+    explore_unused_stages        FAIL steps=18  tokens=53661    peak_ctx=4493    stop=submitted
+    explore_wrong_docstrings     FAIL steps=27  tokens=130213   peak_ctx=8059    stop=context_limit
+
+{
+  "label": "explore_obs_shaping_none_react",
+  "tasks": 2,
+  "runs": 1,
+  "rows": 2,
+  "finished": true,
+  "success_rate": 0.0,
+  "total_prompt_tokens": 181057,
+  "total_completion_tokens": 2817,
+  "mean_steps": 22.5,
+  "wall_clock_s": 129.9,
+  "calls": 44,
+  "cache_hits": 0
+}
+results: /Users/ronit/Desktop/Winter Sem 26/Agentic Software Engineering/Labs/Lab 02/lab2/results/explore_obs_shaping_none_react_20261123_154907.json
+ronit@Ronits-MacBook lab2 % python3 - <<'EOF'
+import json
+for run in ["explore_sliding_window_none_react_20261123_154227_run1","explore_obs_shaping_none_react_20261123_154907_run1"]:
+    for t in ["explore_unused_stages","explore_wrong_docstrings"]:
+        r = json.load(open(f"runs/{run}/{t}/result.json")); c = r.get("check", {})
+        print(run[8:30], t, r["stop_reason"], "steps", r["steps"], "P", c.get("precision"), "R", c.get("recall"), "missing", len(c.get("missing", [])), "extra", len(c.get("extra", [])))
+EOF
+sliding_window_none_re explore_unused_stages submitted steps 16 P 0.923 R 1.0 missing 0 extra 1
+sliding_window_none_re explore_wrong_docstrings max_steps steps 30 P 0.0 R 0.0 missing 5 extra 0
+obs_shaping_none_react explore_unused_stages submitted steps 18 P 0.0 R 0.0 missing 10 extra 0
+obs_shaping_none_react explore_wrong_docstrings context_limit steps 27 P 0.0 R 0.0 missing 5 extra 0
+ronit@Ronits-MacBook lab2 % python3 - <<'EOF'
+import json
+n = {}
+for line in open("runs/explore_sliding_window_none_react_20261123_154227_run1/explore_wrong_docstrings/llm.jsonl"):
+    e = json.loads(line)
+    for tc in (e.get("response") or {}).get("tool_calls") or []:
+        a = tc["function"]["arguments"]; key = (tc["function"]["name"], a); n[key] = n.get(key, 0) + 1
+for k, v in sorted(n.items(), key=lambda x: -x[1])[:8]: print(v, k)
+EOF
+6 ('list_files', '{"path":"src/lumen/transforms"}')
+4 ('read_file', '{"path": "src/lumen/transforms/clip_min_amount.py"}')
+4 ('read_file', '{"path": "src/lumen/transforms/default_fill_weight.py"}')
+4 ('read_file', '{"path": "src/lumen/transforms/round_to_count.py"}')
+3 ('read_file', '{"path": "src/lumen/transforms/to_text_amount.py"}')
+3 ('read_file', '{"path": "src/lumen/transforms/to_text_count.py"}')
+2 ('search_code', '{"pattern":"\\"\\"\\"","glob":"src/lumen/transforms/*.py","max_results":100}')
+2 ('search_code', '{"pattern":"^\\\\s+\\"\\"\\"","glob":"src/lumen/transforms/*.py","max_results":100}')
+ronit@Ronits-MacBook lab2 % mkdir -p task1_short_term/logs/dev_runs
+rsync -a --exclude 'workspace*' runs/explore_sliding_window_none_react_20261123_154227_run1 runs/explore_obs_shaping_none_react_20261123_154907_run1 runs/explore_sliding_window_none_react_20261123_133651_run1 runs/explore_obs_shaping_none_react_20261123_133929_run1 task1_short_term/logs/dev_runs/
+ronit@Ronits-MacBook lab2 % ls task1_short_term/logs/dev_runs      
+explore_obs_shaping_none_react_20261123_133929_run1     explore_sliding_window_none_react_20261123_133651_run1
+explore_obs_shaping_none_react_20261123_154907_run1     explore_sliding_window_none_react_20261123_154227_run1
+ronit@Ronits-MacBook lab2 % uv run python -m mini_agent.runner explore --model fake --policy compaction --extra-modules task1_short_term/policies.py
+  run 1/1 -> /Users/ronit/Desktop/Winter Sem 26/Agentic Software Engineering/Labs/Lab 02/lab2/runs/explore_compaction_none_react_20261123_221859_run1
+    explore_legacy_untested      OK  steps=16  tokens=36349    peak_ctx=5071    stop=submitted
+    explore_unused_stages        OK  steps=16  tokens=36185    peak_ctx=5061    stop=submitted
+    explore_deprecated_api       OK  steps=16  tokens=36296    peak_ctx=5071    stop=submitted
+    explore_dead_config          OK  steps=16  tokens=36128    peak_ctx=5065    stop=submitted
+    explore_closed_todos         OK  steps=16  tokens=36109    peak_ctx=5058    stop=submitted
+    explore_name_mismatch        OK  steps=16  tokens=36049    peak_ctx=5053    stop=submitted
+    explore_wrong_docstrings     OK  steps=16  tokens=36420    peak_ctx=5070    stop=submitted
+
+{
+  "label": "explore_compaction_none_react",
+  "tasks": 7,
+  "runs": 1,
+  "rows": 7,
+  "finished": true,
+  "success_rate": 1.0,
+  "total_prompt_tokens": 248636,
+  "total_completion_tokens": 4900,
+  "mean_steps": 16.0,
+  "wall_clock_s": 0.5,
+  "calls": 119,
+  "cache_hits": 0
+}
+results: /Users/ronit/Desktop/Winter Sem 26/Agentic Software Engineering/Labs/Lab 02/lab2/results/explore_compaction_none_react_20261123_221859.json
+ronit@Ronits-MacBook lab2 % 

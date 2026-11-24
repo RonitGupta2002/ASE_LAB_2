@@ -1,0 +1,40 @@
+  run 1/3 -> /Users/ronit/Desktop/Winter Sem 26/Agentic Software Engineering/Labs/Lab 02/lab2/runs/explore_sliding_window_none_react_20261123_225757_run1
+    explore_legacy_untested      OK  steps=4   tokens=5676     peak_ctx=2357    stop=submitted
+    explore_unused_stages        FAIL steps=7   tokens=25277    peak_ctx=5012    stop=submitted
+    explore_deprecated_api       OK  steps=4   tokens=9367     peak_ctx=4558    stop=submitted
+    explore_dead_config          OK  steps=6   tokens=17885    peak_ctx=5250    stop=submitted
+    explore_closed_todos         OK  steps=4   tokens=7603     peak_ctx=2991    stop=submitted
+    explore_name_mismatch        OK  steps=4   tokens=12022    peak_ctx=5511    stop=submitted
+    explore_wrong_docstrings     OK  steps=11  tokens=43154    peak_ctx=5609    stop=submitted
+  run 2/3 -> /Users/ronit/Desktop/Winter Sem 26/Agentic Software Engineering/Labs/Lab 02/lab2/runs/explore_sliding_window_none_react_20261123_225757_run2
+    explore_legacy_untested      OK  steps=4   tokens=5691     peak_ctx=2357    stop=submitted
+    explore_unused_stages        FAIL steps=13  tokens=53881    peak_ctx=5499    stop=submitted
+    explore_deprecated_api       OK  steps=4   tokens=9382     peak_ctx=4567    stop=submitted
+    explore_dead_config          OK  steps=8   tokens=27138    peak_ctx=5323    stop=submitted
+    explore_closed_todos         OK  steps=3   tokens=5364     peak_ctx=2996    stop=submitted
+    explore_name_mismatch        OK  steps=4   tokens=12130    peak_ctx=5067    stop=submitted
+    explore_wrong_docstrings     OK  steps=23  tokens=81775    peak_ctx=5841    stop=submitted
+  run 3/3 -> /Users/ronit/Desktop/Winter Sem 26/Agentic Software Engineering/Labs/Lab 02/lab2/runs/explore_sliding_window_none_react_20261123_225757_run3
+    explore_legacy_untested      OK  steps=4   tokens=5737     peak_ctx=2373    stop=submitted
+    explore_unused_stages        FAIL steps=30  tokens=136552   peak_ctx=5829    stop=max_steps
+    explore_deprecated_api       OK  steps=4   tokens=9350     peak_ctx=4563    stop=submitted
+    explore_dead_config          OK  steps=8   tokens=24922    peak_ctx=5041    stop=submitted
+    explore_closed_todos         OK  steps=4   tokens=7636     peak_ctx=2996    stop=submitted
+    explore_name_mismatch        OK  steps=4   tokens=9953     peak_ctx=4856    stop=submitted
+    explore_wrong_docstrings     FAIL steps=30  tokens=128317   peak_ctx=5939    stop=max_steps
+
+{
+  "label": "explore_sliding_window_none_react",
+  "tasks": 7,
+  "runs": 3,
+  "rows": 21,
+  "finished": true,
+  "success_rate": 0.81,
+  "total_prompt_tokens": 615002,
+  "total_completion_tokens": 23810,
+  "mean_steps": 8.71,
+  "wall_clock_s": 541.0,
+  "calls": 183,
+  "cache_hits": 0
+}
+results: /Users/ronit/Desktop/Winter Sem 26/Agentic Software Engineering/Labs/Lab 02/lab2/results/explore_sliding_window_none_react_20261123_225757.json

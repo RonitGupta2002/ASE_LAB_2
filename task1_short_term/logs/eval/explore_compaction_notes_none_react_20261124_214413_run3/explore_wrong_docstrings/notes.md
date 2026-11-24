@@ -1,0 +1,10 @@
+Task: identify files under src/lumen/transforms whose class docstring describes something different from its apply() method. Submit complete repository-relative paths as list of strings.
+
+Confirmed mismatches:
+- src/lumen/transforms/clip_min_amount.py — ClipMinAmount class docstring says rounds numeric field to digits; apply clips lower bound with max(value, self.minimum).
+- src/lumen/transforms/default_fill_weight.py — DefaultFillWeight docstring says renames one field; apply fills missing field with a default.
+- src/lumen/transforms/round_to_count.py — RoundToCount docstring says clips at upper bound; apply rounds to digits.
+- src/lumen/transforms/to_text_amount.py — ToTextAmount docstring says fills missing field with default; apply converts field value to text with to_str.
+- src/lumen/transforms/to_text_count.py — ToTextCount docstring says adds a constant tag field; apply converts field value to text with to_str.
+
+All other transform files checked; docs agree with apply behavior. Specifically final remaining checked and matching: tag_count.py, tag_price.py, tag_value.py (all add constant tag); to_text_price.py and to_text_weight.py (convert one field to text). Previously matched list: clip_max_amount.py, clip_max_price.py, clip_max_score.py, clip_max_weight.py, clip_min_count.py, clip_min_price.py, clip_min_score.py, clip_min_value.py; default_fill_amount.py, default_fill_count.py, default_fill_value.py; drop_field_amount.py, drop_field_price.py, drop_field_value.py, drop_field_weight.py; filter_eq_amount.py, filter_eq_price.py, filter_eq_score.py, filter_eq_weight.py; filter_gt_amount.py, filter_gt_price.py, filter_gt_score.py, filter_gt_value.py; offset_count.py, offset_score.py, offset_value.py, offset_weight.py; rename_amount.py, rename_count.py, rename_score.py, rename_weight.py; round_to_price.py, round_to_value.py, round_to_weight.py; scale_amount.py, scale_count.py, scale_price.py, scale_value.py, scale_weight.py; tag_amount.py. No files changed.

@@ -1,0 +1,17 @@
+# secrets
+.env
+
+# environments and caches
+.venv/
+__pycache__/
+.pytest_cache/
+.llm_cache/
+
+# created by the runner (copy the logs you submit out of runs/)
+/runs/
+/results/
+/logs/
+
+# misc
+.DS_Store
+*.zip

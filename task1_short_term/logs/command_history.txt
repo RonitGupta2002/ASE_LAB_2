@@ -1,0 +1,351 @@
+    1  code
+    2  code .
+    3  python test.py
+    4  python3 --version
+    5  python test1.py
+    6  /usr/local/bin/python3 "/Users/ronit/Desktop/Python Testing/test1.py"
+    7  mkdir -p ~/ase-entry-prep\ncd ~/ase-entry-prep
+    8  python3 -m venv .venv
+    9  source .venv/bin/activate
+   10  python --version
+   11  which python
+   12  python -m pip --version
+   13  code .
+   14  /usr/local/bin/python3 "/Users/ronit/Desktop/Python Testing/test.py"
+   15  cd "/Users/ronit/Desktop/Python Testing"
+   16  /usr/local/bin/python3 --version\n/usr/local/bin/python3 -m pip --version\nwhich python3\npython3 --version
+   17  /usr/local/bin/python3 -m pip show requests
+   18  /usr/local/bin/python3 -m pip install requests
+   19  /usr/local/bin/python3 -m pip show requests
+   20  python test.py
+   21  /usr/local/bin/python3 "/Users/ronit/Desktop/Python Testing/test.py"
+   22  git config --global user.name\ngit config --global user.email
+   23  git config --global user.name "RonitGupta2002"
+   24  git config --global user.email "ronitgupta0606@gmail.com"
+   25  ls -al ~/.ssh
+   26  ssh-keygen -t ed25519 -C "ronitgupta0606@gmail.com"
+   27  eval "$(ssh-agent -s)"
+   28  ssh-add --apple-use-keychain ~/.ssh/id_ed25519
+   29  ssh-keygen -t ed25519 -C "ronitgupta0606@gmail.com"
+   30  ssh-add --apple-use-keychain ~/.ssh/id_ed25519
+   31  pbcopy < ~/.ssh/id_ed25519.pub
+   32  ssh -T git@github.com
+   33  ssh -T git@github.com
+   34  cd "/Users/ronit/Desktop/Python Testing"\ngit status
+   35  git init
+   36  git branch -M main
+   37  git status
+   38  git add .
+   39  git status
+   40  git commit -m "Initial commit: Python entry test preparation"
+   41  git remote add origin git@github.com:RonitGupta2002/ase-entry-prep.git
+   42  git push -u origin main
+   43  /usr/local/bin/python3 "/Users/ronit/Desktop/Python Testing/coding_practice.py"
+   44  python3 --version
+   45  which python3
+   46  python3 -m pip --version
+   47  git --version
+   48  /usr/local/bin/python3 "/Users/ronit/Desktop/ASE Entry Test/part1.py"
+   49  pip install numpy pandas scipy matplotlib seaborn scikit-learn requests sqlalchemy openpyxl
+   50  /usr/local/bin/python3 -m pip install numpy pandas scipy matplotlib seaborn scikit-learn requests sqlalchemy openpyxl
+   51  /usr/local/bin/python3 -c "import numpy, pandas, sklearn; print('ok')"
+   52  /Applications/Python\ 3.13/Install\ Certificates.command ; exit;
+   53  /usr/local/bin/python3 "/Users/ronit/Desktop/ASE Entry Test/part2.py"
+   54  /usr/local/bin/python3 "/Users/ronit/Desktop/ASE Entry Test/part2.py"
+   55  /usr/local/bin/python3 "/Users/ronit/Desktop/ASE Entry Test/part2.py"
+   56  /usr/local/bin/python3 "/Users/ronit/Desktop/ASE Entry Test/part2.py"
+   57  /usr/local/bin/python3 "/Users/ronit/Desktop/ASE Entry Test/part2.py"
+   58  /usr/local/bin/python3 "/Users/ronit/Desktop/ASE Entry Test/part2.py"
+   59  /usr/local/bin/python3 "/Users/ronit/Desktop/ASE Entry Test/part2.py"
+   60  /usr/local/bin/python3 "/Users/ronit/Desktop/ASE Entry Test/part1.py"
+   61  /usr/local/bin/python3 "/Users/ronit/Desktop/ASE Entry Test/part1.py"
+   62  /usr/local/bin/python3 "/Users/ronit/Desktop/ASE Entry Test/part1.py"
+   63  /usr/local/bin/python3 "/Users/ronit/Desktop/ASE Entry Test/part1.py"
+   64  /usr/local/bin/python3 "/Users/ronit/Desktop/ASE Entry Test/part1.py"
+   65  /usr/local/bin/python3 "/Users/ronit/Desktop/ASE Entry Test/part1.py"
+   66  /usr/local/bin/python3 "/Users/ronit/Desktop/ASE Entry Test/part1.py"
+   67  /usr/local/bin/python3 "/Users/ronit/Desktop/ASE Entry Test/part1.py"
+   68  /usr/local/bin/python3 "/Users/ronit/Desktop/ASE Entry Test/part1.py"
+   69  /usr/local/bin/python3 "/Users/ronit/Desktop/ASE Entry Test/part1.py"
+   70  /usr/local/bin/python3 "/Users/ronit/Desktop/ASE Entry Test/part1.py"
+   71  /usr/local/bin/python3 "/Users/ronit/Desktop/ASE Entry Test/part1.py"
+   72  git status
+   73  git branch --show-current
+   74  git remote -v
+   75  git remote add origin https://github.com/RonitGupta2002/7398236-ASE-Entry-test.git
+   76  git remote set-url origin https://github.com/RonitGupta2002/7398236-ASE-Entry-test.git
+   77  git add .
+   78  git status
+   79  git commit -m "Add dependency validation script"
+   80  git push -u origin main
+   81  /usr/local/bin/python3
+   82  open "/Applications/Python 3.13/Install Certificates.command"
+   83  pwd
+   84  git init
+   85  git branch -M main
+   86  git remote addd orign https://github.com/RonitGupta2002/7398236-ASE-Entry-test.git 
+   87  git remote add origin https://github.com/RonitGupta2002/7398236-ASE-Entry-test.git
+   88  git remote -v
+   89  git status
+   90  python -m venv .venv
+   91  python3 -m venv .venv
+   92  source .venv/bin/activate
+   93  pip install -e .
+   94  unzip colony-one-env.zip -d colony-one-env\ncd colony-one-env\nls
+   95  Y
+   96  pip install -e .
+   97  python tools/validate_submission.py tools/model.onnx
+   98  pwd
+   99  PWD
+  100  curl -LsSf https://astral.sh/uv/install.sh | sh
+  101  uv --version
+  102  uv sync
+  103  uv sync --extra local  
+  104  uv run python common/hello_gateway.py
+  105  python3 --version
+  106  git --version
+  107   source "/Users/ronit/Desktop/Winter Sem 26/Agentic Software Engineering/lab1/.venv/bin/activate"
+  108  uv run python common/hello_gateway.py
+  109  pwd
+  110  uv run python common/hello_gateway.py
+  111  deactivate
+  112  unset VIRTUAL_ENV
+  113  uv run python common/hello_gateway.py
+  114  softwareupdate --install-rosetta
+  115  docker --version
+  116   source "/Users/ronit/Desktop/Winter Sem 26/Agentic Software Engineering/lab1/.venv/bin/activate"
+  117   source "/Users/ronit/Desktop/Winter Sem 26/Agentic Software Engineering/lab1/.venv/bin/activate"
+  118  echo $UPB_AI_GATEWAY_KEY
+  119  cd "/Users/ronit/Desktop/Winter Sem 26/Agentic Software Engineering/lab 1"
+  120  ls
+  121  mkdir hello-agent && cd hello-agent
+  122  cp ../task1_opencode/opencode.json .
+  123  opencode
+  124   source "/Users/ronit/Desktop/Winter Sem 26/Agentic Software Engineering/lab1/.venv/bin/activate"
+  125  curl -fsSL https://opencode.ai/install | bash
+  126  echo $UPB_AI_GATEWAY_KEY
+  127  echo $UPB_AI_GATEWAY_KEY
+  128   source "/Users/ronit/Desktop/Winter Sem 26/Agentic Software Engineering/lab1/.venv/bin/activate"
+  129  cd "/Users/ronit/Desktop/Winter Sem 26/Agentic Software Engineering/lab1/hello-agent"\nopencode
+  130  exit
+  131   source "/Users/ronit/Desktop/Winter Sem 26/Agentic Software Engineering/lab1/.venv/bin/activate"
+  132  echo $UPB_AI_GATEWAY_KEY
+  133  export UPB_AI_GATEWAY_KEY="SrYntndseFZe9vOk0IavlQ"
+  134  echo $UPB_AI_GATEWAY_KEY
+  135  vim 
+  136  docker load --input reai-course-2026.1-arm64.tar.gz
+  137  pwd\nls -lh
+  138  docker load --input ./reai-course-2026.1-arm64.tar.xz
+  139  docker info
+  140  docker load --input ./reai-course-2026.1-arm64.tar.xz
+  141  docker images
+  142  cat compose.yaml
+  143  docker compose up -d
+  144  docker compose ps
+  145  docker compose up
+  146  docker compose down
+  147  docker compose up
+  148  opencode --version
+  149   source "/Users/ronit/Desktop/Winter Sem 26/Agentic Software Engineering/lab1/.venv/bin/activate"
+  150  mkdir hello-agent && cd hello-agent
+  151  cp ../task1_opencode/opencode.json .
+  152  opencode
+  153   source "/Users/ronit/Desktop/Winter Sem 26/Agentic Software Engineering/lab1/.venv/bin/activate"
+  154  opencode --version
+  155  export UPB_AI_GATEWAY_KEY=""
+  156  echo $UPB_AI_GATEWAY_KEY
+  157  ls opencode.json
+  158  export UPB_AI_GATEWAY_KEY=""
+  159  deactivate
+  160  curl -fsSL https://opencode.ai/install | bash
+  161  source ~/.bashrc
+  162  source ~/.zshrc
+  163  opencode --version
+  164  cd
+  165  ls
+  166  cd Desktop
+  167  ls
+  168  cd Winter\ Sem\ 26
+  169  ls
+  170  cd Machine\ Learning
+  171  ls
+  172  cd ..
+  173  cd Agentic\ Software\ Engineering
+  174  ls
+  175  cd lab1
+  176  export UPB_AI_GATEWAY_KEY=""
+  177  bash
+  178  docker compose up
+  179  docker compose up
+  180  docker compose up
+  181  docker compose up
+  182  ls
+  183  cd des
+  184  cd Desktop
+  185  ls
+  186  cd W
+  187  cd Winter\ Sem\ 26
+  188  ls
+  189  cd Resource\ Efficient\ AI
+  190  ls
+  191  cd Lab
+  192  ls
+  193  cd lab1
+  194  cd Lab\ 1
+  195  docker compose up
+  196  ls
+  197  cd reai-exercise-01
+  198  docker compose up
+  199  docker compose up
+  200  opencode export
+  201   source "/Users/ronit/Desktop/Winter Sem 26/Agentic Software Engineering/lab1/.venv/bin/activate"
+  202  deactivate
+  203  uv sync --extra local
+  204  uv run python common/hello_gateway.py
+  205  uv run python common/hello_gateway.py
+  206  curl -fsSL https://opencode.ai/install | bash
+  207  exitopen site/index.html 
+  208  open site/index.html      
+  209  cd hello-agent
+  210  open site/index.html      
+  211  ls
+  212  cd opencode.json
+  213  cd ..
+  214  cd task1_opencode
+  215  ls
+  216  open site/index.html      
+  217  opencode stats
+  218  open site/index.html      
+  219  opencode
+  220   source "/Users/ronit/Desktop/Winter Sem 26/Agentic Software Engineering/lab1/.venv/bin/activate"
+  221  cd task1_opencode
+  222  ls opencode.json 
+  223  mkdir -p site content/images conversation
+  224  cp content/_template.md content/ronit.md
+  225  cp /path/to/your/photo.jpg content/images/ronit.jpg
+  226  ls -l content/images/ronit.jpg
+  227  ls content/
+  228  opencode
+  229   source "/Users/ronit/Desktop/Winter Sem 26/Agentic Software Engineering/lab1/.venv/bin/activate"
+  230  opencode
+  231   source "/Users/ronit/Desktop/Winter Sem 26/Agentic Software Engineering/lab1/.venv/bin/activate"
+  232  curl -LsSf https://astral.sh/uv/install.sh | sh
+  233  uv sync                    
+  234  uv sync --extra local
+  235  uv run python common/hello_gateway.py
+  236   source "/Users/ronit/Desktop/Winter Sem 26/Agentic Software Engineering/lab1/.venv/bin/activate"
+  237  curl -LsSf https://astral.sh/uv/install.sh | sh
+  238  uv sync                    
+  239  uv sync --extra local
+  240  uv run python common/hello_gateway.py
+  241  curl -fsSL https://opencode.ai/install | bash 
+  242   source "/Users/ronit/Desktop/Winter Sem 26/Agentic Software Engineering/lab1/.venv/bin/activate"
+  243  echo $UPB_AI_GATEWAY_KEY
+  244  mkdir -p ~/hello-agent && cd ~/hello-agent
+  245  cd ..
+  246  ls
+  247  cd Desktop
+  248  ls
+  249  cd Winter\ Sem\ 26
+  250  cd Agentic\ Software\ Engineering
+  251  ls
+  252  cd lab1
+  253  ls
+  254  cd hello_agent
+  255  cp ../task1_opencode/opencode.json .
+  256  opencode
+  257  cd ..
+  258  cd task1_opencode
+  259  ls content content/images
+  260  mkdir -p site conversation
+  261  opencode
+  262  python check_site.py site/index.html --content content
+  263  open site/index.html
+  264  cd "/Users/ronit/Desktop/Winter Sem 26/Agentic Software Engineering/lab1"
+  265  git init\n
+  266  git add .
+  267  git status
+  268  \tgit commit -m "Lab 1: setup and task 1"
+  269  git branch -M main
+  270  git remote add origin https://github.com/RonitGupta2002/ASE_LAB_1.git\n
+  271  git push -u origin main
+  272  open site/index.html
+  273  open site/index.html
+  274  cd task1_opencode
+  275  open site/index.html
+  276  open site/index.html
+  277  open site/index.html
+  278  git add .
+  279  git commit -m "Rewrite README as overview, keep original in instructions.md"
+  280  git push
+  281   source "/Users/ronit/Desktop/Winter Sem 26/Agentic Software Engineering/lab1/.venv/bin/activate"
+  282  opencode --version\n
+  283  echo 'export UPB_AI_GATEWAY_KEY=""' >> ~/.zshrc
+  284  docker compose up
+  285  docker compose up
+  286   source "/Users/ronit/Desktop/Winter Sem 26/Agentic Software Engineering/lab1/.venv/bin/activate"
+  287  ls
+  288  cd task1_opencode
+  289  open site/index.html
+  290   source "/Users/ronit/Desktop/Winter Sem 26/Agentic Software Engineering/lab1 complete/.venv/bin/activate"
+  291  uv run python task2_own_agent/rag.py --stats
+  292  uv run python task2_own_agent/rag.py "night mode background color" -k 4
+  293  uv run python task2_own_agent/rag.py "footer text" -k 3
+  294  uv run python task2_own_agent/rag.py "mobile breakpoint" -k 3\n
+  295  uv run python task2_own_agent/rag.py "which key stores the theme in localStorage" -k 3
+  296  uv run python task2_own_agent/agent.py \\n  --content task1_opencode/content \\n  --out task2_own_agent/site/index.html \\n  --group-name "Group 8"
+  297     rm -f task2_own_agent/logs/rag_test.jsonl
+  298   source "/Users/ronit/Desktop/Winter Sem 26/Agentic Software Engineering/lab1 complete/.venv/bin/activate"
+  299  cd "/Users/ronit/Desktop/Winter Sem 26/Agentic Software Engineering/lab1 complete"\nopen task2_own_agent/site/index.html
+  300   source "/Users/ronit/Desktop/Winter Sem 26/Agentic Software Engineering/lab1 complete/.venv/bin/activate"
+  301   source "/Users/ronit/Desktop/Winter Sem 26/Agentic Software Engineering/lab1 complete/.venv/bin/activate"
+  302   source "/Users/ronit/Desktop/Winter Sem 26/Agentic Software Engineering/lab1 complete/.venv/bin/activate"
+  303  opencode
+  304   source "/Users/ronit/Desktop/Winter Sem 26/Agentic Software Engineering/lab1 complete/.venv/bin/activate"
+  305  cd task1_opencode
+  306  open site/index.html
+  307   source "/Users/ronit/Desktop/Winter Sem 26/Agentic Software Engineering/lab1/.venv/bin/activate"
+  308  ls
+  309  cd task1_opencode
+  310  ls
+  311  cd site
+  312  ls
+  313  open index.html
+  314  open index.html
+  315  open index.html
+  316  opencode
+  317   source "/Users/ronit/Desktop/Winter Sem 26/Agentic Software Engineering/lab1/.venv/bin/activate"
+  318  cd task1_opencode
+  319  cd site
+  320  open site/index.html
+  321   source "/Users/ronit/Desktop/Winter Sem 26/Agentic Software Engineering/lab1/.venv/bin/activate"
+  322  opencode
+  323  mkdir -p governance/adr governance/limitations bdd/features bdd/steps src
+  324  python3 -m venv .venv
+  325  source .venv/bin/activate
+  326  pip install behave
+  327   pip install --upgrade pip
+  328  uv sync
+  329  cd lab2
+  330  uv sync
+  331  uv run python -m mini_agent.runner sequence --model fake --limit 1
+  332  uv run python -m mini_agent.runner sequence --limit 1
+  333  uv sync --extra local 
+  334  cd lab2
+  335  curl -LsSf https://astral.sh/uv/install.sh | sh
+  336  uv sync 
+  337  uv sync --extra local 
+  338  uv run python -m mini_agent.runner sequence --model fake --limit 1\n
+  339  uv run python -m mini_agent.runner sequence --limit 1
+  340  uv run python -m mini_agent.runner sequence --limit 1
+  341  uv run python -m mini_agent.runner explore --cache-mode off
+  342  python3 task1_short_term/budget_breakdown.py
+  343  python3 task1_short_term/budget_breakdown.py runs/explore_full_replay_none_react_20261123_122542_run1/explore_unused_stages/llm.jsonl --first-last
+  344  python3 task1_short_term/budget_breakdown.py runs/explore_full_replay_none_react_20261123_122542_run1/explore_unused_stages/llm.jsonl --csv task1_short_term/results/breakdown_full_replay_unused_stages.csv
+  345  mkdir -p task1_short_term/logs task1_short_term/results
+  346  rsync -a --exclude 'workspace*' runs/explore_full_replay_none_react_20261123_122542_run1 task1_short_term/logs/
+  347  ls task1_short_term/logs/explore_full_replay_none_react_20261123_122542_run1
+  348  cp results/explore_full_replay_none_react_20261123_122542.json task1_short_term/results/baseline_full_replay_run1.json
+  349  python3 task1_short_term/budget_breakdown.py runs/explore_full_replay_none_react_20261123_122542_run1/explore_unused_stages/llm.jsonl --csv task1_short_term/results/breakdown_full_replay_unused_stages.csv
+  350  python3 task1_short_term/budget_breakdown.py runs/explore_full_replay_none_react_20261123_122542_run1/explore_wrong_docstrings/llm.jsonl --csv task1_short_term/results/breakdown_full_replay_wrong_docstrings.csv
+  351  python3 task1_short_term/budget_breakdown.py runs/explore_full_replay_none_react_20261123_122542_run1/explore_legacy_untested/llm.jsonl --csv task1_short_term/results/breakdown_full_replay_legacy_untested.csv

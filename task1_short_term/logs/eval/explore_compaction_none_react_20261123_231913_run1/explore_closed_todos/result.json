@@ -1,0 +1,44 @@
+{
+  "task_id": "explore_closed_todos",
+  "steps": 4,
+  "stop_reason": "submitted",
+  "submitted": [
+    "ISSUE-101",
+    "ISSUE-103",
+    "ISSUE-105",
+    "ISSUE-107",
+    "ISSUE-110"
+  ],
+  "wall_clock_s": 6.14,
+  "peak_context_tokens": 3093,
+  "prompt_tokens": 7878,
+  "completion_tokens": 107,
+  "cached_prompt_tokens": 4387,
+  "calls": 4,
+  "cache_hits": 0,
+  "tool_calls": 4,
+  "tool_errors": 0,
+  "policy_stats": {
+    "policy": "compaction",
+    "threshold": 6000,
+    "keep_recent": 1,
+    "compactions": 0,
+    "summaries_valid": 0,
+    "tokens_before": [],
+    "tokens_after": [],
+    "notes_seeded": 0,
+    "notes_agent_written": 0
+  },
+  "memory_stats": {},
+  "check": {
+    "success": true,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "expected_count": 5,
+    "submitted_count": 5,
+    "missing": [],
+    "extra": []
+  },
+  "success": true
+}

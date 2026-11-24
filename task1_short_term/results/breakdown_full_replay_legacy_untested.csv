@@ -1,0 +1,5 @@
+tag,type,system,tools,task,memory_summary,notes,observation,history,total,billed_prompt
+step1,call,133,867,73,0,0,0,0,1073,652
+step2,call,133,867,73,0,0,591,11,1675,1272
+step3,call,133,867,73,0,0,819,38,1930,1539
+step4,call,133,867,73,0,0,1243,46,2362,1997

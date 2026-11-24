@@ -1,0 +1,206 @@
+[
+  {
+    "policy": "full_replay",
+    "runs": 3,
+    "questions": 7,
+    "trajectories": 21,
+    "pass@1": 0.7619047619047619,
+    "pass@3": 0.8571428571428571,
+    "prompt_tokens": 14315.380952380952,
+    "completion_tokens": 520.0,
+    "total_tokens": 14835.380952380952,
+    "tokens_per_success": 19471.4375,
+    "steps": 5.0,
+    "wall_clock_s": 12.071428571428571,
+    "peak_ctx_max_all": 11266,
+    "peak_ctx_max_fit": 7915,
+    "peak_ctx_mean": 5785.190476190476,
+    "compactions": 0.0,
+    "stops": {
+      "submitted": 17,
+      "context_limit": 4
+    },
+    "per_question": {
+      "explore_closed_todos": "3/3",
+      "explore_dead_config": "3/3",
+      "explore_deprecated_api": "3/3",
+      "explore_legacy_untested": "3/3",
+      "explore_name_mismatch": "3/3",
+      "explore_unused_stages": "0/3",
+      "explore_wrong_docstrings": "1/3"
+    },
+    "per_question_tokens": {
+      "explore_closed_todos": 6864,
+      "explore_dead_config": 20281,
+      "explore_deprecated_api": 11967,
+      "explore_legacy_untested": 5725,
+      "explore_name_mismatch": 11932,
+      "explore_unused_stages": 27512,
+      "explore_wrong_docstrings": 19567
+    },
+    "file": "explore_full_replay_none_react_20261123_224201.json"
+  },
+  {
+    "policy": "sliding_window",
+    "runs": 3,
+    "questions": 7,
+    "trajectories": 21,
+    "pass@1": 0.8095238095238095,
+    "pass@3": 0.8571428571428571,
+    "prompt_tokens": 29285.809523809523,
+    "completion_tokens": 1133.8095238095239,
+    "total_tokens": 30419.619047619046,
+    "tokens_per_success": 37577.17647058824,
+    "steps": 8.714285714285714,
+    "wall_clock_s": 25.713809523809523,
+    "peak_ctx_max_all": 5939,
+    "peak_ctx_max_fit": 5939,
+    "peak_ctx_mean": 4501.666666666667,
+    "compactions": 0.0,
+    "stops": {
+      "submitted": 19,
+      "max_steps": 2
+    },
+    "per_question": {
+      "explore_closed_todos": "3/3",
+      "explore_dead_config": "3/3",
+      "explore_deprecated_api": "3/3",
+      "explore_legacy_untested": "3/3",
+      "explore_name_mismatch": "3/3",
+      "explore_unused_stages": "0/3",
+      "explore_wrong_docstrings": "2/3"
+    },
+    "per_question_tokens": {
+      "explore_closed_todos": 6868,
+      "explore_dead_config": 23315,
+      "explore_deprecated_api": 9366,
+      "explore_legacy_untested": 5701,
+      "explore_name_mismatch": 11368,
+      "explore_unused_stages": 71903,
+      "explore_wrong_docstrings": 84415
+    },
+    "file": "explore_sliding_window_none_react_20261123_225757.json"
+  },
+  {
+    "policy": "obs_shaping",
+    "runs": 3,
+    "questions": 7,
+    "trajectories": 21,
+    "pass@1": 0.6666666666666666,
+    "pass@3": 0.7142857142857143,
+    "prompt_tokens": 26633.285714285714,
+    "completion_tokens": 1242.2380952380952,
+    "total_tokens": 27875.52380952381,
+    "tokens_per_success": 41813.28571428572,
+    "steps": 8.857142857142858,
+    "wall_clock_s": 25.65904761904762,
+    "peak_ctx_max_all": 10297,
+    "peak_ctx_max_fit": 5949,
+    "peak_ctx_mean": 4899.523809523809,
+    "compactions": 0.0,
+    "stops": {
+      "submitted": 15,
+      "context_limit": 6
+    },
+    "per_question": {
+      "explore_closed_todos": "3/3",
+      "explore_dead_config": "3/3",
+      "explore_deprecated_api": "3/3",
+      "explore_legacy_untested": "3/3",
+      "explore_name_mismatch": "2/3",
+      "explore_unused_stages": "0/3",
+      "explore_wrong_docstrings": "0/3"
+    },
+    "per_question_tokens": {
+      "explore_closed_todos": 4621,
+      "explore_dead_config": 17660,
+      "explore_deprecated_api": 7008,
+      "explore_legacy_untested": 4297,
+      "explore_name_mismatch": 33947,
+      "explore_unused_stages": 103972,
+      "explore_wrong_docstrings": 23623
+    },
+    "file": "explore_obs_shaping_none_react_20261123_230831.json"
+  },
+  {
+    "policy": "compaction",
+    "runs": 3,
+    "questions": 7,
+    "trajectories": 21,
+    "pass@1": 0.8571428571428571,
+    "pass@3": 0.8571428571428571,
+    "prompt_tokens": 28020.0,
+    "completion_tokens": 1946.7619047619048,
+    "total_tokens": 29966.761904761905,
+    "tokens_per_success": 34961.22222222222,
+    "steps": 7.238095238095238,
+    "wall_clock_s": 27.983809523809523,
+    "peak_ctx_max_all": 6855,
+    "peak_ctx_max_fit": 6855,
+    "peak_ctx_mean": 4807.0952380952385,
+    "compactions": 1.1904761904761905,
+    "stops": {
+      "submitted": 21
+    },
+    "per_question": {
+      "explore_closed_todos": "3/3",
+      "explore_dead_config": "3/3",
+      "explore_deprecated_api": "3/3",
+      "explore_legacy_untested": "3/3",
+      "explore_name_mismatch": "3/3",
+      "explore_unused_stages": "0/3",
+      "explore_wrong_docstrings": "3/3"
+    },
+    "per_question_tokens": {
+      "explore_closed_todos": 8016,
+      "explore_dead_config": 19966,
+      "explore_deprecated_api": 20111,
+      "explore_legacy_untested": 6120,
+      "explore_name_mismatch": 9941,
+      "explore_unused_stages": 66487,
+      "explore_wrong_docstrings": 79127
+    },
+    "file": "explore_compaction_none_react_20261123_231913.json"
+  },
+  {
+    "policy": "compaction_notes",
+    "runs": 3,
+    "questions": 7,
+    "trajectories": 21,
+    "pass@1": 0.7619047619047619,
+    "pass@3": 0.8571428571428571,
+    "prompt_tokens": 37265.52380952381,
+    "completion_tokens": 2138.809523809524,
+    "total_tokens": 39404.333333333336,
+    "tokens_per_success": 51718.1875,
+    "steps": 8.80952380952381,
+    "wall_clock_s": 31.612380952380953,
+    "peak_ctx_max_all": 6837,
+    "peak_ctx_max_fit": 6837,
+    "peak_ctx_mean": 4970.190476190476,
+    "compactions": 1.2380952380952381,
+    "stops": {
+      "submitted": 20,
+      "max_steps": 1
+    },
+    "per_question": {
+      "explore_closed_todos": "3/3",
+      "explore_dead_config": "3/3",
+      "explore_deprecated_api": "2/3",
+      "explore_legacy_untested": "3/3",
+      "explore_name_mismatch": "3/3",
+      "explore_unused_stages": "0/3",
+      "explore_wrong_docstrings": "2/3"
+    },
+    "per_question_tokens": {
+      "explore_closed_todos": 7449,
+      "explore_dead_config": 39225,
+      "explore_deprecated_api": 18612,
+      "explore_legacy_untested": 6101,
+      "explore_name_mismatch": 15594,
+      "explore_unused_stages": 43779,
+      "explore_wrong_docstrings": 145070
+    },
+    "file": "explore_compaction_notes_none_react_20261124_214413.json"
+  }
+]
