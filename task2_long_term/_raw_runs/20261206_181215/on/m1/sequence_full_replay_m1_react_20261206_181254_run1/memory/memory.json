@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "entries": [
+    {
+      "key": "document.f49e70a22ffc",
+      "text": "Documented project convention (docs/conventions.md): Transforms register themselves with `@register(\"<name>\")`. The registry name is what configuration and the CLI use.",
+      "provenance": "docs/conventions.md",
+      "evidence": "successful read_file of docs/conventions.md",
+      "order": 1
+    }
+  ]
+}

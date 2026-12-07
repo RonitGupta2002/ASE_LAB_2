@@ -1,0 +1,144 @@
+{
+  "task_id": "seq6_validation_rule",
+  "steps": 6,
+  "stop_reason": "submitted",
+  "submitted": "done: seq6_validation_rule",
+  "wall_clock_s": 1.47,
+  "peak_context_tokens": 3770,
+  "prompt_tokens": 9589,
+  "completion_tokens": 240,
+  "cached_prompt_tokens": 0,
+  "calls": 6,
+  "cache_hits": 0,
+  "tool_calls": 6,
+  "tool_errors": 0,
+  "policy_stats": {},
+  "memory_stats": {
+    "backend": "m0",
+    "context_tokens_by_task": {
+      "seq1_dedupe": 0,
+      "seq2_empty_input": 0,
+      "seq3_config_key": 0,
+      "seq4_clamp": 0,
+      "seq5_migrate_legacy": 0,
+      "seq6_validation_rule": 0
+    },
+    "context_tokens_total": 0,
+    "store_size_bytes": 0,
+    "store_size_tokens": 0,
+    "read_events": 6,
+    "write_events": 6,
+    "events": [
+      {
+        "event": "read",
+        "task_id": "seq1_dedupe",
+        "timestamp": "2026-12-06T16:51:29.220560+00:00",
+        "context_tokens": 0,
+        "characters": 0,
+        "returned_memory": false
+      },
+      {
+        "event": "write",
+        "task_id": "seq1_dedupe",
+        "timestamp": "2026-12-06T16:51:29.737867+00:00",
+        "changed": false,
+        "detail": "M0 does not persist task data",
+        "store_size_bytes": 0,
+        "store_size_tokens": 0
+      },
+      {
+        "event": "read",
+        "task_id": "seq2_empty_input",
+        "timestamp": "2026-12-06T16:51:35.256288+00:00",
+        "context_tokens": 0,
+        "characters": 0,
+        "returned_memory": false
+      },
+      {
+        "event": "write",
+        "task_id": "seq2_empty_input",
+        "timestamp": "2026-12-06T16:51:35.367840+00:00",
+        "changed": false,
+        "detail": "M0 does not persist task data",
+        "store_size_bytes": 0,
+        "store_size_tokens": 0
+      },
+      {
+        "event": "read",
+        "task_id": "seq3_config_key",
+        "timestamp": "2026-12-06T16:51:39.309534+00:00",
+        "context_tokens": 0,
+        "characters": 0,
+        "returned_memory": false
+      },
+      {
+        "event": "write",
+        "task_id": "seq3_config_key",
+        "timestamp": "2026-12-06T16:51:39.381480+00:00",
+        "changed": false,
+        "detail": "M0 does not persist task data",
+        "store_size_bytes": 0,
+        "store_size_tokens": 0
+      },
+      {
+        "event": "read",
+        "task_id": "seq4_clamp",
+        "timestamp": "2026-12-06T16:51:43.215756+00:00",
+        "context_tokens": 0,
+        "characters": 0,
+        "returned_memory": false
+      },
+      {
+        "event": "write",
+        "task_id": "seq4_clamp",
+        "timestamp": "2026-12-06T16:51:46.186223+00:00",
+        "changed": false,
+        "detail": "M0 does not persist task data",
+        "store_size_bytes": 0,
+        "store_size_tokens": 0
+      },
+      {
+        "event": "read",
+        "task_id": "seq5_migrate_legacy",
+        "timestamp": "2026-12-06T16:51:50.318228+00:00",
+        "context_tokens": 0,
+        "characters": 0,
+        "returned_memory": false
+      },
+      {
+        "event": "write",
+        "task_id": "seq5_migrate_legacy",
+        "timestamp": "2026-12-06T16:51:51.888010+00:00",
+        "changed": false,
+        "detail": "M0 does not persist task data",
+        "store_size_bytes": 0,
+        "store_size_tokens": 0
+      },
+      {
+        "event": "read",
+        "task_id": "seq6_validation_rule",
+        "timestamp": "2026-12-06T16:51:55.940177+00:00",
+        "context_tokens": 0,
+        "characters": 0,
+        "returned_memory": false
+      },
+      {
+        "event": "write",
+        "task_id": "seq6_validation_rule",
+        "timestamp": "2026-12-06T16:51:57.409328+00:00",
+        "changed": false,
+        "detail": "M0 does not persist task data",
+        "store_size_bytes": 0,
+        "store_size_tokens": 0
+      }
+    ]
+  },
+  "check": {
+    "success": false,
+    "hidden_ok": true,
+    "project_tests_ok": false,
+    "lint_ok": true,
+    "detail": "t_nlink=1, st_uid=0, st_gid=0, st_size=714, st_atime=1796575916, st_mtime=1796575903, st_ctime=1796575903) = stat()\nE        +      where stat = WindowsPath('C:/Users/HP/OneDrive/Desktop/Agentic_lab2/ASE_LAB_2/task2_long_term/_raw_runs/20261206_175128/on/m0/sequence_full_replay_m0_react_20261206_175128_run1/workspace/scripts/verify.py').stat\n\ntests\\unit\\test_check_runner.py:11: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/unit/test_check_runner.py::test_check_runner_is_executable - Ass...\n1 failed, 89 passed, 2 deselected in 0.82s\n"
+  },
+  "success": false
+}

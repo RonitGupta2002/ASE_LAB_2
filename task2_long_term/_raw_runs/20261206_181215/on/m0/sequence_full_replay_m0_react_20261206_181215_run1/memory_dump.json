@@ -1,0 +1,124 @@
+{
+  "backend": "m0",
+  "persistent_entries": [],
+  "instrumentation": {
+    "backend": "m0",
+    "context_tokens_by_task": {
+      "seq1_dedupe": 0,
+      "seq2_empty_input": 0,
+      "seq3_config_key": 0,
+      "seq4_clamp": 0,
+      "seq5_migrate_legacy": 0,
+      "seq6_validation_rule": 0
+    },
+    "context_tokens_total": 0,
+    "store_size_bytes": 0,
+    "store_size_tokens": 0,
+    "read_events": 6,
+    "write_events": 6,
+    "events": [
+      {
+        "event": "read",
+        "task_id": "seq1_dedupe",
+        "timestamp": "2026-12-06T17:12:16.360902+00:00",
+        "context_tokens": 0,
+        "characters": 0,
+        "returned_memory": false
+      },
+      {
+        "event": "write",
+        "task_id": "seq1_dedupe",
+        "timestamp": "2026-12-06T17:12:17.114887+00:00",
+        "changed": false,
+        "detail": "M0 does not persist task data",
+        "store_size_bytes": 0,
+        "store_size_tokens": 0
+      },
+      {
+        "event": "read",
+        "task_id": "seq2_empty_input",
+        "timestamp": "2026-12-06T17:12:23.762636+00:00",
+        "context_tokens": 0,
+        "characters": 0,
+        "returned_memory": false
+      },
+      {
+        "event": "write",
+        "task_id": "seq2_empty_input",
+        "timestamp": "2026-12-06T17:12:23.851387+00:00",
+        "changed": false,
+        "detail": "M0 does not persist task data",
+        "store_size_bytes": 0,
+        "store_size_tokens": 0
+      },
+      {
+        "event": "read",
+        "task_id": "seq3_config_key",
+        "timestamp": "2026-12-06T17:12:28.560383+00:00",
+        "context_tokens": 0,
+        "characters": 0,
+        "returned_memory": false
+      },
+      {
+        "event": "write",
+        "task_id": "seq3_config_key",
+        "timestamp": "2026-12-06T17:12:28.648204+00:00",
+        "changed": false,
+        "detail": "M0 does not persist task data",
+        "store_size_bytes": 0,
+        "store_size_tokens": 0
+      },
+      {
+        "event": "read",
+        "task_id": "seq4_clamp",
+        "timestamp": "2026-12-06T17:12:33.108674+00:00",
+        "context_tokens": 0,
+        "characters": 0,
+        "returned_memory": false
+      },
+      {
+        "event": "write",
+        "task_id": "seq4_clamp",
+        "timestamp": "2026-12-06T17:12:36.569256+00:00",
+        "changed": false,
+        "detail": "M0 does not persist task data",
+        "store_size_bytes": 0,
+        "store_size_tokens": 0
+      },
+      {
+        "event": "read",
+        "task_id": "seq5_migrate_legacy",
+        "timestamp": "2026-12-06T17:12:41.359606+00:00",
+        "context_tokens": 0,
+        "characters": 0,
+        "returned_memory": false
+      },
+      {
+        "event": "write",
+        "task_id": "seq5_migrate_legacy",
+        "timestamp": "2026-12-06T17:12:42.955436+00:00",
+        "changed": false,
+        "detail": "M0 does not persist task data",
+        "store_size_bytes": 0,
+        "store_size_tokens": 0
+      },
+      {
+        "event": "read",
+        "task_id": "seq6_validation_rule",
+        "timestamp": "2026-12-06T17:12:46.989504+00:00",
+        "context_tokens": 0,
+        "characters": 0,
+        "returned_memory": false
+      },
+      {
+        "event": "write",
+        "task_id": "seq6_validation_rule",
+        "timestamp": "2026-12-06T17:12:48.515985+00:00",
+        "changed": false,
+        "detail": "M0 does not persist task data",
+        "store_size_bytes": 0,
+        "store_size_tokens": 0
+      }
+    ]
+  }
+}

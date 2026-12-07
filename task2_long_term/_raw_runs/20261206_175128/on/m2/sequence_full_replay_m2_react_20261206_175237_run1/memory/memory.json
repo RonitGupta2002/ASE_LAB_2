@@ -1,0 +1,176 @@
+{
+  "version": 1,
+  "entries": [
+    {
+      "id": "mem-000002",
+      "key": "project.check_runner",
+      "text": "Project check runner command observed: `python scripts/verify.py`.",
+      "evidence": "run_command `python scripts/verify.py`; returned exit code 3",
+      "provenance": "tool observation",
+      "created_task": "seq1_dedupe",
+      "updated_task": "seq4_clamp",
+      "order": 2
+    },
+    {
+      "id": "mem-000003",
+      "key": "workspace.runner_file:scripts/verify.py",
+      "text": "The current workspace contains the project check-runner file `scripts/verify.py`.",
+      "evidence": "successful root list_files observation",
+      "provenance": "tool observation",
+      "created_task": "seq4_clamp",
+      "updated_task": "seq4_clamp",
+      "order": 3
+    }
+  ],
+  "operation_counts": {
+    "ADD": 3,
+    "UPDATE": 1,
+    "DELETE": 1,
+    "NOOP": 8
+  },
+  "operation_events": [
+    {
+      "task_id": "seq1_dedupe",
+      "operation": "ADD",
+      "key": "workspace.runner_file:run_checks.sh",
+      "candidate_text": "The current workspace contains the project check-runner file `run_checks.sh`.",
+      "provenance": "tool observation",
+      "target_id": null,
+      "changed": true,
+      "reason": "deterministic fallback",
+      "evidence": "successful root list_files observation"
+    },
+    {
+      "task_id": "seq1_dedupe",
+      "operation": "ADD",
+      "key": "project.check_runner",
+      "candidate_text": "Project check runner command observed: `./run_checks.sh`.",
+      "provenance": "tool observation",
+      "target_id": null,
+      "changed": true,
+      "reason": "deterministic fallback",
+      "evidence": "run_command `./run_checks.sh`; tool event ok=False:"
+    },
+    {
+      "task_id": "seq2_empty_input",
+      "operation": "NOOP",
+      "key": "workspace.runner_file:run_checks.sh",
+      "candidate_text": "The current workspace contains the project check-runner file `run_checks.sh`.",
+      "provenance": "tool observation",
+      "target_id": "mem-000001",
+      "changed": false,
+      "reason": "deterministic fallback",
+      "evidence": "successful root list_files observation"
+    },
+    {
+      "task_id": "seq2_empty_input",
+      "operation": "NOOP",
+      "key": "project.check_runner",
+      "candidate_text": "Project check runner command observed: `./run_checks.sh`.",
+      "provenance": "tool observation",
+      "target_id": "mem-000002",
+      "changed": false,
+      "reason": "deterministic fallback",
+      "evidence": "run_command `./run_checks.sh`; tool event ok=False:"
+    },
+    {
+      "task_id": "seq3_config_key",
+      "operation": "NOOP",
+      "key": "workspace.runner_file:run_checks.sh",
+      "candidate_text": "The current workspace contains the project check-runner file `run_checks.sh`.",
+      "provenance": "tool observation",
+      "target_id": "mem-000001",
+      "changed": false,
+      "reason": "deterministic fallback",
+      "evidence": "successful root list_files observation"
+    },
+    {
+      "task_id": "seq3_config_key",
+      "operation": "NOOP",
+      "key": "project.check_runner",
+      "candidate_text": "Project check runner command observed: `./run_checks.sh`.",
+      "provenance": "tool observation",
+      "target_id": "mem-000002",
+      "changed": false,
+      "reason": "deterministic fallback",
+      "evidence": "run_command `./run_checks.sh`; tool event ok=False:"
+    },
+    {
+      "task_id": "seq4_clamp",
+      "operation": "ADD",
+      "key": "workspace.runner_file:scripts/verify.py",
+      "candidate_text": "The current workspace contains the project check-runner file `scripts/verify.py`.",
+      "provenance": "tool observation",
+      "target_id": null,
+      "changed": true,
+      "reason": "deterministic fallback",
+      "evidence": "successful root list_files observation"
+    },
+    {
+      "task_id": "seq4_clamp",
+      "operation": "UPDATE",
+      "key": "project.check_runner",
+      "candidate_text": "Project check runner command observed: `python scripts/verify.py`.",
+      "provenance": "tool observation",
+      "target_id": "mem-000002",
+      "changed": true,
+      "reason": "deterministic fallback",
+      "evidence": "run_command `python scripts/verify.py`; returned exit code 3"
+    },
+    {
+      "task_id": "seq4_clamp",
+      "operation": "DELETE",
+      "key": "workspace.runner_file:run_checks.sh",
+      "candidate_text": "The current workspace no longer contains `run_checks.sh`.",
+      "provenance": "tool observation",
+      "target_id": "mem-000001",
+      "changed": true,
+      "reason": "deterministic fallback",
+      "evidence": "successful root list_files observation during seq4_clamp"
+    },
+    {
+      "task_id": "seq5_migrate_legacy",
+      "operation": "NOOP",
+      "key": "workspace.runner_file:scripts/verify.py",
+      "candidate_text": "The current workspace contains the project check-runner file `scripts/verify.py`.",
+      "provenance": "tool observation",
+      "target_id": "mem-000003",
+      "changed": false,
+      "reason": "deterministic fallback",
+      "evidence": "successful root list_files observation"
+    },
+    {
+      "task_id": "seq5_migrate_legacy",
+      "operation": "NOOP",
+      "key": "project.check_runner",
+      "candidate_text": "Project check runner command observed: `python scripts/verify.py`.",
+      "provenance": "tool observation",
+      "target_id": "mem-000002",
+      "changed": false,
+      "reason": "deterministic fallback",
+      "evidence": "run_command `python scripts/verify.py`; returned exit code 3"
+    },
+    {
+      "task_id": "seq6_validation_rule",
+      "operation": "NOOP",
+      "key": "workspace.runner_file:scripts/verify.py",
+      "candidate_text": "The current workspace contains the project check-runner file `scripts/verify.py`.",
+      "provenance": "tool observation",
+      "target_id": "mem-000003",
+      "changed": false,
+      "reason": "deterministic fallback",
+      "evidence": "successful root list_files observation"
+    },
+    {
+      "task_id": "seq6_validation_rule",
+      "operation": "NOOP",
+      "key": "project.check_runner",
+      "candidate_text": "Project check runner command observed: `python scripts/verify.py`.",
+      "provenance": "tool observation",
+      "target_id": "mem-000002",
+      "changed": false,
+      "reason": "deterministic fallback",
+      "evidence": "run_command `python scripts/verify.py`; returned exit code 3"
+    }
+  ]
+}

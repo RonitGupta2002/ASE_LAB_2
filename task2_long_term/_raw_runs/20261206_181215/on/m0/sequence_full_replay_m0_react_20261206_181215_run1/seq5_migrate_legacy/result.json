@@ -1,0 +1,126 @@
+{
+  "task_id": "seq5_migrate_legacy",
+  "steps": 7,
+  "stop_reason": "submitted",
+  "submitted": "done: seq5_migrate_legacy",
+  "wall_clock_s": 1.6,
+  "peak_context_tokens": 4069,
+  "prompt_tokens": 12863,
+  "completion_tokens": 280,
+  "cached_prompt_tokens": 0,
+  "calls": 7,
+  "cache_hits": 0,
+  "tool_calls": 7,
+  "tool_errors": 0,
+  "policy_stats": {},
+  "memory_stats": {
+    "backend": "m0",
+    "context_tokens_by_task": {
+      "seq1_dedupe": 0,
+      "seq2_empty_input": 0,
+      "seq3_config_key": 0,
+      "seq4_clamp": 0,
+      "seq5_migrate_legacy": 0
+    },
+    "context_tokens_total": 0,
+    "store_size_bytes": 0,
+    "store_size_tokens": 0,
+    "read_events": 5,
+    "write_events": 5,
+    "events": [
+      {
+        "event": "read",
+        "task_id": "seq1_dedupe",
+        "timestamp": "2026-12-06T17:12:16.360902+00:00",
+        "context_tokens": 0,
+        "characters": 0,
+        "returned_memory": false
+      },
+      {
+        "event": "write",
+        "task_id": "seq1_dedupe",
+        "timestamp": "2026-12-06T17:12:17.114887+00:00",
+        "changed": false,
+        "detail": "M0 does not persist task data",
+        "store_size_bytes": 0,
+        "store_size_tokens": 0
+      },
+      {
+        "event": "read",
+        "task_id": "seq2_empty_input",
+        "timestamp": "2026-12-06T17:12:23.762636+00:00",
+        "context_tokens": 0,
+        "characters": 0,
+        "returned_memory": false
+      },
+      {
+        "event": "write",
+        "task_id": "seq2_empty_input",
+        "timestamp": "2026-12-06T17:12:23.851387+00:00",
+        "changed": false,
+        "detail": "M0 does not persist task data",
+        "store_size_bytes": 0,
+        "store_size_tokens": 0
+      },
+      {
+        "event": "read",
+        "task_id": "seq3_config_key",
+        "timestamp": "2026-12-06T17:12:28.560383+00:00",
+        "context_tokens": 0,
+        "characters": 0,
+        "returned_memory": false
+      },
+      {
+        "event": "write",
+        "task_id": "seq3_config_key",
+        "timestamp": "2026-12-06T17:12:28.648204+00:00",
+        "changed": false,
+        "detail": "M0 does not persist task data",
+        "store_size_bytes": 0,
+        "store_size_tokens": 0
+      },
+      {
+        "event": "read",
+        "task_id": "seq4_clamp",
+        "timestamp": "2026-12-06T17:12:33.108674+00:00",
+        "context_tokens": 0,
+        "characters": 0,
+        "returned_memory": false
+      },
+      {
+        "event": "write",
+        "task_id": "seq4_clamp",
+        "timestamp": "2026-12-06T17:12:36.569256+00:00",
+        "changed": false,
+        "detail": "M0 does not persist task data",
+        "store_size_bytes": 0,
+        "store_size_tokens": 0
+      },
+      {
+        "event": "read",
+        "task_id": "seq5_migrate_legacy",
+        "timestamp": "2026-12-06T17:12:41.359606+00:00",
+        "context_tokens": 0,
+        "characters": 0,
+        "returned_memory": false
+      },
+      {
+        "event": "write",
+        "task_id": "seq5_migrate_legacy",
+        "timestamp": "2026-12-06T17:12:42.955436+00:00",
+        "changed": false,
+        "detail": "M0 does not persist task data",
+        "store_size_bytes": 0,
+        "store_size_tokens": 0
+      }
+    ]
+  },
+  "check": {
+    "success": false,
+    "hidden_ok": true,
+    "project_tests_ok": false,
+    "lint_ok": true,
+    "detail": "t_nlink=1, st_uid=0, st_gid=0, st_size=714, st_atime=1796577161, st_mtime=1796577153, st_ctime=1796577153) = stat()\nE        +      where stat = WindowsPath('C:/Users/HP/OneDrive/Desktop/Agentic_lab2/ASE_LAB_2/task2_long_term/_raw_runs/20261206_181215/on/m0/sequence_full_replay_m0_react_20261206_181215_run1/workspace/scripts/verify.py').stat\n\ntests\\unit\\test_check_runner.py:11: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/unit/test_check_runner.py::test_check_runner_is_executable - Ass...\n1 failed, 89 passed, 2 deselected in 0.86s\n"
+  },
+  "success": false
+}

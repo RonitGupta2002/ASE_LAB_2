@@ -1,0 +1,54 @@
+{
+  "task_id": "seq1_dedupe",
+  "steps": 12,
+  "stop_reason": "submitted",
+  "submitted": "Added and registered the `dedupe` transform, which keeps the first record for each value of the configured field (default `id`). Added tests for default and custom fields and registration. Verification passed: 93 tests, 2 deselected; lint reports 0 problems. The provided `run_checks.sh` could not run because of CRLF line endings, so its pytest and lint checks were run directly.",
+  "wall_clock_s": 39.09,
+  "peak_context_tokens": 7410,
+  "prompt_tokens": 68808,
+  "completion_tokens": 1758,
+  "cached_prompt_tokens": 60714,
+  "calls": 12,
+  "cache_hits": 0,
+  "tool_calls": 22,
+  "tool_errors": 0,
+  "policy_stats": {},
+  "memory_stats": {
+    "backend": "m0",
+    "context_tokens_by_task": {
+      "seq1_dedupe": 0
+    },
+    "context_tokens_total": 0,
+    "store_size_bytes": 0,
+    "store_size_tokens": 0,
+    "read_events": 1,
+    "write_events": 1,
+    "events": [
+      {
+        "event": "read",
+        "task_id": "seq1_dedupe",
+        "timestamp": "2026-12-07T10:21:35.227910+00:00",
+        "context_tokens": 0,
+        "characters": 0,
+        "returned_memory": false
+      },
+      {
+        "event": "write",
+        "task_id": "seq1_dedupe",
+        "timestamp": "2026-12-07T10:22:14.318732+00:00",
+        "changed": false,
+        "detail": "M0 does not persist task data",
+        "store_size_bytes": 0,
+        "store_size_tokens": 0
+      }
+    ]
+  },
+  "check": {
+    "success": true,
+    "hidden_ok": true,
+    "project_tests_ok": true,
+    "lint_ok": true,
+    "detail": "lint: 0 problem(s)\n"
+  },
+  "success": true
+}

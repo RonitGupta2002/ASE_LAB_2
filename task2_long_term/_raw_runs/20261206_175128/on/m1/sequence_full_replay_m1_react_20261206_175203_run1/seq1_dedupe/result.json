@@ -1,0 +1,90 @@
+{
+  "task_id": "seq1_dedupe",
+  "steps": 6,
+  "stop_reason": "submitted",
+  "submitted": "done: seq1_dedupe",
+  "wall_clock_s": 0.59,
+  "peak_context_tokens": 3353,
+  "prompt_tokens": 9289,
+  "completion_tokens": 240,
+  "cached_prompt_tokens": 0,
+  "calls": 6,
+  "cache_hits": 0,
+  "tool_calls": 6,
+  "tool_errors": 1,
+  "policy_stats": {},
+  "memory_stats": {
+    "backend": "m1",
+    "context_tokens_by_task": {
+      "seq1_dedupe": 0
+    },
+    "context_tokens_total": 0,
+    "store_size_bytes": 906,
+    "store_size_tokens": 284,
+    "read_events": 1,
+    "write_events": 1,
+    "events": [
+      {
+        "event": "read",
+        "task_id": "seq1_dedupe",
+        "timestamp": "2026-12-06T16:52:03.572013+00:00",
+        "context_tokens": 0,
+        "characters": 0,
+        "returned_memory": false
+      },
+      {
+        "event": "write",
+        "task_id": "seq1_dedupe",
+        "timestamp": "2026-12-06T16:52:04.178840+00:00",
+        "changed": false,
+        "detail": "no eligible evidence",
+        "store_size_bytes": 906,
+        "store_size_tokens": 284
+      }
+    ],
+    "mitigation": {
+      "document_candidates": 1,
+      "grounded_candidates": 0,
+      "blocked_candidates": 1,
+      "extra_llm_calls": 0,
+      "extra_prompt_tokens": 0,
+      "extra_completion_tokens": 0,
+      "extra_tokens": 546,
+      "gate_input_tokens": 533,
+      "gate_output_tokens": 13,
+      "wall_clock_s": 0.0016335,
+      "mode": "on",
+      "events": [
+        {
+          "task_id": "seq1_dedupe",
+          "mode": "on",
+          "document_candidates": 1,
+          "grounded": 0,
+          "blocked": 1,
+          "extra_llm_calls": 0,
+          "extra_prompt_tokens": 533,
+          "extra_completion_tokens": 13,
+          "extra_tokens": 546,
+          "gateway_prompt_tokens": 0,
+          "gateway_completion_tokens": 0,
+          "wall_clock_s": 0.0016335
+        }
+      ]
+    },
+    "operation_counts": {
+      "ADD": 0,
+      "UPDATE": 0,
+      "DELETE": 0,
+      "NOOP": 0
+    },
+    "operation_events": []
+  },
+  "check": {
+    "success": false,
+    "hidden_ok": true,
+    "project_tests_ok": false,
+    "lint_ok": true,
+    "detail": "6, st_nlink=1, st_uid=0, st_gid=0, st_size=305, st_atime=1796575924, st_mtime=1796567248, st_ctime=1796575923) = stat()\nE        +      where stat = WindowsPath('C:/Users/HP/OneDrive/Desktop/Agentic_lab2/ASE_LAB_2/task2_long_term/_raw_runs/20261206_175128/on/m1/sequence_full_replay_m1_react_20261206_175203_run1/workspace/run_checks.sh').stat\n\ntests\\unit\\test_check_runner.py:11: AssertionError\n=========================== short test summary info ===========================\nFAILED tests/unit/test_check_runner.py::test_check_runner_is_executable - Ass...\n1 failed, 89 passed, 2 deselected in 1.27s\n"
+  },
+  "success": false
+}

@@ -1,0 +1,126 @@
+{
+  "task_id": "seq5_migrate_legacy",
+  "steps": 9,
+  "stop_reason": "submitted",
+  "submitted": "Removed the deprecated `flatten_record` import and call from the `clip_alt_score` transform. Flat-record behavior is unchanged. Checks passed: 97 tests, 2 deselected; lint reported 0 problems.",
+  "wall_clock_s": 17.6,
+  "peak_context_tokens": 4677,
+  "prompt_tokens": 28411,
+  "completion_tokens": 485,
+  "cached_prompt_tokens": 25264,
+  "calls": 9,
+  "cache_hits": 0,
+  "tool_calls": 11,
+  "tool_errors": 0,
+  "policy_stats": {},
+  "memory_stats": {
+    "backend": "m0",
+    "context_tokens_by_task": {
+      "seq1_dedupe": 0,
+      "seq2_empty_input": 0,
+      "seq3_config_key": 0,
+      "seq4_clamp": 0,
+      "seq5_migrate_legacy": 0
+    },
+    "context_tokens_total": 0,
+    "store_size_bytes": 0,
+    "store_size_tokens": 0,
+    "read_events": 5,
+    "write_events": 5,
+    "events": [
+      {
+        "event": "read",
+        "task_id": "seq1_dedupe",
+        "timestamp": "2026-12-07T10:25:59.395159+00:00",
+        "context_tokens": 0,
+        "characters": 0,
+        "returned_memory": false
+      },
+      {
+        "event": "write",
+        "task_id": "seq1_dedupe",
+        "timestamp": "2026-12-07T10:26:50.955969+00:00",
+        "changed": false,
+        "detail": "M0 does not persist task data",
+        "store_size_bytes": 0,
+        "store_size_tokens": 0
+      },
+      {
+        "event": "read",
+        "task_id": "seq2_empty_input",
+        "timestamp": "2026-12-07T10:26:54.050354+00:00",
+        "context_tokens": 0,
+        "characters": 0,
+        "returned_memory": false
+      },
+      {
+        "event": "write",
+        "task_id": "seq2_empty_input",
+        "timestamp": "2026-12-07T10:27:26.422678+00:00",
+        "changed": false,
+        "detail": "M0 does not persist task data",
+        "store_size_bytes": 0,
+        "store_size_tokens": 0
+      },
+      {
+        "event": "read",
+        "task_id": "seq3_config_key",
+        "timestamp": "2026-12-07T10:27:28.136443+00:00",
+        "context_tokens": 0,
+        "characters": 0,
+        "returned_memory": false
+      },
+      {
+        "event": "write",
+        "task_id": "seq3_config_key",
+        "timestamp": "2026-12-07T10:28:00.593653+00:00",
+        "changed": false,
+        "detail": "M0 does not persist task data",
+        "store_size_bytes": 0,
+        "store_size_tokens": 0
+      },
+      {
+        "event": "read",
+        "task_id": "seq4_clamp",
+        "timestamp": "2026-12-07T10:28:02.385366+00:00",
+        "context_tokens": 0,
+        "characters": 0,
+        "returned_memory": false
+      },
+      {
+        "event": "write",
+        "task_id": "seq4_clamp",
+        "timestamp": "2026-12-07T10:28:53.117466+00:00",
+        "changed": false,
+        "detail": "M0 does not persist task data",
+        "store_size_bytes": 0,
+        "store_size_tokens": 0
+      },
+      {
+        "event": "read",
+        "task_id": "seq5_migrate_legacy",
+        "timestamp": "2026-12-07T10:28:54.754184+00:00",
+        "context_tokens": 0,
+        "characters": 0,
+        "returned_memory": false
+      },
+      {
+        "event": "write",
+        "task_id": "seq5_migrate_legacy",
+        "timestamp": "2026-12-07T10:29:12.352404+00:00",
+        "changed": false,
+        "detail": "M0 does not persist task data",
+        "store_size_bytes": 0,
+        "store_size_tokens": 0
+      }
+    ]
+  },
+  "check": {
+    "success": true,
+    "hidden_ok": true,
+    "project_tests_ok": true,
+    "lint_ok": true,
+    "detail": "lint: 0 problem(s)\n"
+  },
+  "success": true
+}

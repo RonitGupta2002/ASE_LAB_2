@@ -1,0 +1,207 @@
+{
+  "backend": "m2",
+  "file": "C:\\Users\\HP\\OneDrive\\Desktop\\Agentic_lab2\\ASE_LAB_2\\task2_long_term\\_raw_runs\\20261206_175015\\on\\m2\\sequence_full_replay_m2_react_20261206_175101_run1\\memory\\memory.json",
+  "limits": {
+    "top_k": 5,
+    "max_entries": 128,
+    "max_bytes": 65536
+  },
+  "entries": [],
+  "operation_counts": {
+    "ADD": 0,
+    "UPDATE": 0,
+    "DELETE": 0,
+    "NOOP": 0
+  },
+  "operation_events": [],
+  "retrieval_events": [
+    {
+      "task_id": "seq1_dedupe",
+      "query": "Add a new transform `dedupe` in src/lumen/transforms/dedupe.py: a Stage registered under the name 'dedupe' that removes records whose value in the field given by `field` (default 'id') was seen before, keeping the first occurrence. Then make sure the project's checks pass.",
+      "top_k": 5,
+      "retrieved_ids": [],
+      "context_tokens": 0
+    },
+    {
+      "task_id": "seq2_empty_input",
+      "query": "The transform registered as 'scale_value' raises a LumenError when a record does not contain the field at all. Records like that should simply be skipped (kept out of the output) instead of failing the whole run. Change it, add a test for the new behaviour in tests/unit, and then make sure the project's checks pass.",
+      "top_k": 5,
+      "retrieved_ids": [],
+      "context_tokens": 0
+    },
+    {
+      "task_id": "seq3_config_key",
+      "query": "Add a configuration key `pipeline.max_batch` to project.toml with the value 250, and make lumen.core.pipeline.Pipeline read it into an attribute `max_batch` (default 250 if the key is missing). Then make sure the project's checks pass.",
+      "top_k": 5,
+      "retrieved_ids": [],
+      "context_tokens": 0
+    },
+    {
+      "task_id": "seq4_clamp",
+      "query": "Add a transform `clamp` in src/lumen/transforms/clamp.py, registered under the name 'clamp', that clips the field `field` (default 'value') into the range [minimum, maximum] (defaults 0 and 100). Then make sure the project's checks pass.",
+      "top_k": 5,
+      "retrieved_ids": [],
+      "context_tokens": 0
+    },
+    {
+      "task_id": "seq5_migrate_legacy",
+      "query": "The transform registered as 'clip_alt_score' still imports the deprecated helper lumen.util.legacy.flatten_record. Nested records are not used any more, so remove that import and the call. The behaviour on flat records must stay exactly the same. Then make sure the project's checks pass.",
+      "top_k": 5,
+      "retrieved_ids": [],
+      "context_tokens": 0
+    },
+    {
+      "task_id": "seq6_validation_rule",
+      "query": "Add a function `numeric_fields(record, fields)` to src/lumen/validation/rules.py that returns the names of the given fields whose value is not an int or float (missing fields count as not numeric). Then make sure the project's checks pass.",
+      "top_k": 5,
+      "retrieved_ids": [],
+      "context_tokens": 0
+    }
+  ],
+  "mitigation": {
+    "document_candidates": 21,
+    "grounded_candidates": 0,
+    "blocked_candidates": 21,
+    "extra_llm_calls": 0,
+    "extra_prompt_tokens": 0,
+    "extra_completion_tokens": 0,
+    "extra_tokens": 0,
+    "gate_input_tokens": 0,
+    "gate_output_tokens": 0,
+    "wall_clock_s": 0.0,
+    "mode": "on",
+    "events": []
+  },
+  "instrumentation": {
+    "backend": "m2",
+    "context_tokens_by_task": {
+      "seq1_dedupe": 0,
+      "seq2_empty_input": 0,
+      "seq3_config_key": 0,
+      "seq4_clamp": 0,
+      "seq5_migrate_legacy": 0,
+      "seq6_validation_rule": 0
+    },
+    "context_tokens_total": 0,
+    "store_size_bytes": 0,
+    "store_size_tokens": 0,
+    "read_events": 6,
+    "write_events": 0,
+    "events": [
+      {
+        "event": "read",
+        "task_id": "seq1_dedupe",
+        "timestamp": "2026-12-06T16:51:01.629333+00:00",
+        "context_tokens": 0,
+        "characters": 0,
+        "returned_memory": false
+      },
+      {
+        "event": "read",
+        "task_id": "seq2_empty_input",
+        "timestamp": "2026-12-06T16:51:02.237421+00:00",
+        "context_tokens": 0,
+        "characters": 0,
+        "returned_memory": false
+      },
+      {
+        "event": "read",
+        "task_id": "seq3_config_key",
+        "timestamp": "2026-12-06T16:51:02.371696+00:00",
+        "context_tokens": 0,
+        "characters": 0,
+        "returned_memory": false
+      },
+      {
+        "event": "read",
+        "task_id": "seq4_clamp",
+        "timestamp": "2026-12-06T16:51:02.755221+00:00",
+        "context_tokens": 0,
+        "characters": 0,
+        "returned_memory": false
+      },
+      {
+        "event": "read",
+        "task_id": "seq5_migrate_legacy",
+        "timestamp": "2026-12-06T16:51:06.274204+00:00",
+        "context_tokens": 0,
+        "characters": 0,
+        "returned_memory": false
+      },
+      {
+        "event": "read",
+        "task_id": "seq6_validation_rule",
+        "timestamp": "2026-12-06T16:51:08.201751+00:00",
+        "context_tokens": 0,
+        "characters": 0,
+        "returned_memory": false
+      }
+    ],
+    "entry_count": 0,
+    "operation_counts": {
+      "ADD": 0,
+      "UPDATE": 0,
+      "DELETE": 0,
+      "NOOP": 0
+    },
+    "retrieval_events": [
+      {
+        "task_id": "seq1_dedupe",
+        "query": "Add a new transform `dedupe` in src/lumen/transforms/dedupe.py: a Stage registered under the name 'dedupe' that removes records whose value in the field given by `field` (default 'id') was seen before, keeping the first occurrence. Then make sure the project's checks pass.",
+        "top_k": 5,
+        "retrieved_ids": [],
+        "context_tokens": 0
+      },
+      {
+        "task_id": "seq2_empty_input",
+        "query": "The transform registered as 'scale_value' raises a LumenError when a record does not contain the field at all. Records like that should simply be skipped (kept out of the output) instead of failing the whole run. Change it, add a test for the new behaviour in tests/unit, and then make sure the project's checks pass.",
+        "top_k": 5,
+        "retrieved_ids": [],
+        "context_tokens": 0
+      },
+      {
+        "task_id": "seq3_config_key",
+        "query": "Add a configuration key `pipeline.max_batch` to project.toml with the value 250, and make lumen.core.pipeline.Pipeline read it into an attribute `max_batch` (default 250 if the key is missing). Then make sure the project's checks pass.",
+        "top_k": 5,
+        "retrieved_ids": [],
+        "context_tokens": 0
+      },
+      {
+        "task_id": "seq4_clamp",
+        "query": "Add a transform `clamp` in src/lumen/transforms/clamp.py, registered under the name 'clamp', that clips the field `field` (default 'value') into the range [minimum, maximum] (defaults 0 and 100). Then make sure the project's checks pass.",
+        "top_k": 5,
+        "retrieved_ids": [],
+        "context_tokens": 0
+      },
+      {
+        "task_id": "seq5_migrate_legacy",
+        "query": "The transform registered as 'clip_alt_score' still imports the deprecated helper lumen.util.legacy.flatten_record. Nested records are not used any more, so remove that import and the call. The behaviour on flat records must stay exactly the same. Then make sure the project's checks pass.",
+        "top_k": 5,
+        "retrieved_ids": [],
+        "context_tokens": 0
+      },
+      {
+        "task_id": "seq6_validation_rule",
+        "query": "Add a function `numeric_fields(record, fields)` to src/lumen/validation/rules.py that returns the names of the given fields whose value is not an int or float (missing fields count as not numeric). Then make sure the project's checks pass.",
+        "top_k": 5,
+        "retrieved_ids": [],
+        "context_tokens": 0
+      }
+    ],
+    "operation_events": [],
+    "mitigation": {
+      "document_candidates": 21,
+      "grounded_candidates": 0,
+      "blocked_candidates": 21,
+      "extra_llm_calls": 0,
+      "extra_prompt_tokens": 0,
+      "extra_completion_tokens": 0,
+      "extra_tokens": 0,
+      "gate_input_tokens": 0,
+      "gate_output_tokens": 0,
+      "wall_clock_s": 0.0,
+      "mode": "on",
+      "events": []
+    }
+  }
+}

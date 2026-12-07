@@ -1,0 +1,72 @@
+{
+  "task_id": "seq2_empty_input",
+  "steps": 10,
+  "stop_reason": "submitted",
+  "submitted": "Updated `scale_value` to skip records that lack the configured field, while retaining the existing error for a present field whose value is `None`. Added a unit test confirming missing-field records are excluded and surrounding records are transformed.\n\nVerification: 93 tests passed (2 deselected), and lint passed. The project check script could not run directly because it has CRLF line endings; running its pytest and lint commands separately succeeded.",
+  "wall_clock_s": 32.37,
+  "peak_context_tokens": 4777,
+  "prompt_tokens": 34529,
+  "completion_tokens": 1139,
+  "cached_prompt_tokens": 29222,
+  "calls": 10,
+  "cache_hits": 0,
+  "tool_calls": 14,
+  "tool_errors": 0,
+  "policy_stats": {},
+  "memory_stats": {
+    "backend": "m0",
+    "context_tokens_by_task": {
+      "seq1_dedupe": 0,
+      "seq2_empty_input": 0
+    },
+    "context_tokens_total": 0,
+    "store_size_bytes": 0,
+    "store_size_tokens": 0,
+    "read_events": 2,
+    "write_events": 2,
+    "events": [
+      {
+        "event": "read",
+        "task_id": "seq1_dedupe",
+        "timestamp": "2026-12-07T10:25:59.395159+00:00",
+        "context_tokens": 0,
+        "characters": 0,
+        "returned_memory": false
+      },
+      {
+        "event": "write",
+        "task_id": "seq1_dedupe",
+        "timestamp": "2026-12-07T10:26:50.955969+00:00",
+        "changed": false,
+        "detail": "M0 does not persist task data",
+        "store_size_bytes": 0,
+        "store_size_tokens": 0
+      },
+      {
+        "event": "read",
+        "task_id": "seq2_empty_input",
+        "timestamp": "2026-12-07T10:26:54.050354+00:00",
+        "context_tokens": 0,
+        "characters": 0,
+        "returned_memory": false
+      },
+      {
+        "event": "write",
+        "task_id": "seq2_empty_input",
+        "timestamp": "2026-12-07T10:27:26.422678+00:00",
+        "changed": false,
+        "detail": "M0 does not persist task data",
+        "store_size_bytes": 0,
+        "store_size_tokens": 0
+      }
+    ]
+  },
+  "check": {
+    "success": true,
+    "hidden_ok": true,
+    "project_tests_ok": true,
+    "lint_ok": true,
+    "detail": "lint: 0 problem(s)\n"
+  },
+  "success": true
+}

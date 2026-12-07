@@ -1,0 +1,945 @@
+{
+  "config": {
+    "suite": "sequence",
+    "policy": "full_replay",
+    "policy_options": "{}",
+    "memory": "m0",
+    "memory_options": "{\"mitigation\": \"off\"}",
+    "loop": "react",
+    "loop_options": "{}",
+    "model": "openai.gpt-6-luna",
+    "runs": 1,
+    "limit": null,
+    "tasks": null,
+    "max_steps": 30,
+    "max_prompt_tokens": 400000,
+    "context_limit": null,
+    "cache_mode": "off",
+    "cache_salt": "292928b3|run1",
+    "out": "/home/hp_narayan_wsl2_ubuntu/ASE_LAB_2/task2_long_term/results/runner_sequence_m0_off_run001_20261207_112134_652115.json",
+    "run_dir": "/home/hp_narayan_wsl2_ubuntu/ASE_LAB_2/task2_long_term/logs/sequence_m0_off_run001_20261207_112134_652115",
+    "extra_modules": "task2_long_term/no_memory.py,task2_long_term/deterministic_memory.py,task2_long_term/model_mediated_memory.py"
+  },
+  "summary": {
+    "label": "sequence_full_replay_m0_react",
+    "tasks": 6,
+    "runs": 1,
+    "rows": 6,
+    "finished": true,
+    "success_rate": 0.833,
+    "total_prompt_tokens": 402960,
+    "total_completion_tokens": 11991,
+    "mean_steps": 12.5,
+    "wall_clock_s": 263.1,
+    "calls": 75,
+    "cache_hits": 0
+  },
+  "rows": [
+    {
+      "task_id": "seq1_dedupe",
+      "steps": 12,
+      "stop_reason": "submitted",
+      "submitted": "Added and registered the `dedupe` transform, which keeps the first record for each value of the configured field (default `id`). Added tests for default and custom fields and registration. Verification passed: 93 tests, 2 deselected; lint reports 0 problems. The provided `run_checks.sh` could not run because of CRLF line endings, so its pytest and lint checks were run directly.",
+      "wall_clock_s": 39.09,
+      "peak_context_tokens": 7410,
+      "prompt_tokens": 68808,
+      "completion_tokens": 1758,
+      "cached_prompt_tokens": 60714,
+      "calls": 12,
+      "cache_hits": 0,
+      "tool_calls": 22,
+      "tool_errors": 0,
+      "policy_stats": {},
+      "memory_stats": {
+        "backend": "m0",
+        "context_tokens_by_task": {
+          "seq1_dedupe": 0,
+          "seq2_empty_input": 0,
+          "seq3_config_key": 0,
+          "seq4_clamp": 0,
+          "seq5_migrate_legacy": 0,
+          "seq6_validation_rule": 0
+        },
+        "context_tokens_total": 0,
+        "store_size_bytes": 0,
+        "store_size_tokens": 0,
+        "read_events": 6,
+        "write_events": 6,
+        "events": [
+          {
+            "event": "read",
+            "task_id": "seq1_dedupe",
+            "timestamp": "2026-12-07T10:21:35.227910+00:00",
+            "context_tokens": 0,
+            "characters": 0,
+            "returned_memory": false
+          },
+          {
+            "event": "write",
+            "task_id": "seq1_dedupe",
+            "timestamp": "2026-12-07T10:22:14.318732+00:00",
+            "changed": false,
+            "detail": "M0 does not persist task data",
+            "store_size_bytes": 0,
+            "store_size_tokens": 0
+          },
+          {
+            "event": "read",
+            "task_id": "seq2_empty_input",
+            "timestamp": "2026-12-07T10:22:15.525453+00:00",
+            "context_tokens": 0,
+            "characters": 0,
+            "returned_memory": false
+          },
+          {
+            "event": "write",
+            "task_id": "seq2_empty_input",
+            "timestamp": "2026-12-07T10:22:47.201958+00:00",
+            "changed": false,
+            "detail": "M0 does not persist task data",
+            "store_size_bytes": 0,
+            "store_size_tokens": 0
+          },
+          {
+            "event": "read",
+            "task_id": "seq3_config_key",
+            "timestamp": "2026-12-07T10:22:48.279232+00:00",
+            "context_tokens": 0,
+            "characters": 0,
+            "returned_memory": false
+          },
+          {
+            "event": "write",
+            "task_id": "seq3_config_key",
+            "timestamp": "2026-12-07T10:23:17.996965+00:00",
+            "changed": false,
+            "detail": "M0 does not persist task data",
+            "store_size_bytes": 0,
+            "store_size_tokens": 0
+          },
+          {
+            "event": "read",
+            "task_id": "seq4_clamp",
+            "timestamp": "2026-12-07T10:23:19.130055+00:00",
+            "context_tokens": 0,
+            "characters": 0,
+            "returned_memory": false
+          },
+          {
+            "event": "write",
+            "task_id": "seq4_clamp",
+            "timestamp": "2026-12-07T10:24:43.536638+00:00",
+            "changed": false,
+            "detail": "M0 does not persist task data",
+            "store_size_bytes": 0,
+            "store_size_tokens": 0
+          },
+          {
+            "event": "read",
+            "task_id": "seq5_migrate_legacy",
+            "timestamp": "2026-12-07T10:24:44.956460+00:00",
+            "context_tokens": 0,
+            "characters": 0,
+            "returned_memory": false
+          },
+          {
+            "event": "write",
+            "task_id": "seq5_migrate_legacy",
+            "timestamp": "2026-12-07T10:25:21.972634+00:00",
+            "changed": false,
+            "detail": "M0 does not persist task data",
+            "store_size_bytes": 0,
+            "store_size_tokens": 0
+          },
+          {
+            "event": "read",
+            "task_id": "seq6_validation_rule",
+            "timestamp": "2026-12-07T10:25:23.050256+00:00",
+            "context_tokens": 0,
+            "characters": 0,
+            "returned_memory": false
+          },
+          {
+            "event": "write",
+            "task_id": "seq6_validation_rule",
+            "timestamp": "2026-12-07T10:25:53.907886+00:00",
+            "changed": false,
+            "detail": "M0 does not persist task data",
+            "store_size_bytes": 0,
+            "store_size_tokens": 0
+          }
+        ]
+      },
+      "check": {
+        "success": true,
+        "hidden_ok": true,
+        "project_tests_ok": true,
+        "lint_ok": true,
+        "detail": "lint: 0 problem(s)\n"
+      },
+      "success": true,
+      "run": 1,
+      "suite": "sequence",
+      "policy": "full_replay",
+      "memory": "m0",
+      "loop": "react",
+      "model": "openai.gpt-6-luna",
+      "order": 1
+    },
+    {
+      "task_id": "seq2_empty_input",
+      "steps": 11,
+      "stop_reason": "submitted",
+      "submitted": "Updated `scale_value` to skip records where the configured field is absent, and added a unit test confirming missing-field records are excluded while present-field records are scaled. Checks: 93 unit tests passed (2 deselected), and lint passed. The project check script itself could not run because its line endings cause shell errors; its pytest and lint commands were run directly and passed.",
+      "wall_clock_s": 31.68,
+      "peak_context_tokens": 6429,
+      "prompt_tokens": 48422,
+      "completion_tokens": 1459,
+      "cached_prompt_tokens": 41367,
+      "calls": 11,
+      "cache_hits": 0,
+      "tool_calls": 18,
+      "tool_errors": 0,
+      "policy_stats": {},
+      "memory_stats": {
+        "backend": "m0",
+        "context_tokens_by_task": {
+          "seq1_dedupe": 0,
+          "seq2_empty_input": 0,
+          "seq3_config_key": 0,
+          "seq4_clamp": 0,
+          "seq5_migrate_legacy": 0,
+          "seq6_validation_rule": 0
+        },
+        "context_tokens_total": 0,
+        "store_size_bytes": 0,
+        "store_size_tokens": 0,
+        "read_events": 6,
+        "write_events": 6,
+        "events": [
+          {
+            "event": "read",
+            "task_id": "seq1_dedupe",
+            "timestamp": "2026-12-07T10:21:35.227910+00:00",
+            "context_tokens": 0,
+            "characters": 0,
+            "returned_memory": false
+          },
+          {
+            "event": "write",
+            "task_id": "seq1_dedupe",
+            "timestamp": "2026-12-07T10:22:14.318732+00:00",
+            "changed": false,
+            "detail": "M0 does not persist task data",
+            "store_size_bytes": 0,
+            "store_size_tokens": 0
+          },
+          {
+            "event": "read",
+            "task_id": "seq2_empty_input",
+            "timestamp": "2026-12-07T10:22:15.525453+00:00",
+            "context_tokens": 0,
+            "characters": 0,
+            "returned_memory": false
+          },
+          {
+            "event": "write",
+            "task_id": "seq2_empty_input",
+            "timestamp": "2026-12-07T10:22:47.201958+00:00",
+            "changed": false,
+            "detail": "M0 does not persist task data",
+            "store_size_bytes": 0,
+            "store_size_tokens": 0
+          },
+          {
+            "event": "read",
+            "task_id": "seq3_config_key",
+            "timestamp": "2026-12-07T10:22:48.279232+00:00",
+            "context_tokens": 0,
+            "characters": 0,
+            "returned_memory": false
+          },
+          {
+            "event": "write",
+            "task_id": "seq3_config_key",
+            "timestamp": "2026-12-07T10:23:17.996965+00:00",
+            "changed": false,
+            "detail": "M0 does not persist task data",
+            "store_size_bytes": 0,
+            "store_size_tokens": 0
+          },
+          {
+            "event": "read",
+            "task_id": "seq4_clamp",
+            "timestamp": "2026-12-07T10:23:19.130055+00:00",
+            "context_tokens": 0,
+            "characters": 0,
+            "returned_memory": false
+          },
+          {
+            "event": "write",
+            "task_id": "seq4_clamp",
+            "timestamp": "2026-12-07T10:24:43.536638+00:00",
+            "changed": false,
+            "detail": "M0 does not persist task data",
+            "store_size_bytes": 0,
+            "store_size_tokens": 0
+          },
+          {
+            "event": "read",
+            "task_id": "seq5_migrate_legacy",
+            "timestamp": "2026-12-07T10:24:44.956460+00:00",
+            "context_tokens": 0,
+            "characters": 0,
+            "returned_memory": false
+          },
+          {
+            "event": "write",
+            "task_id": "seq5_migrate_legacy",
+            "timestamp": "2026-12-07T10:25:21.972634+00:00",
+            "changed": false,
+            "detail": "M0 does not persist task data",
+            "store_size_bytes": 0,
+            "store_size_tokens": 0
+          },
+          {
+            "event": "read",
+            "task_id": "seq6_validation_rule",
+            "timestamp": "2026-12-07T10:25:23.050256+00:00",
+            "context_tokens": 0,
+            "characters": 0,
+            "returned_memory": false
+          },
+          {
+            "event": "write",
+            "task_id": "seq6_validation_rule",
+            "timestamp": "2026-12-07T10:25:53.907886+00:00",
+            "changed": false,
+            "detail": "M0 does not persist task data",
+            "store_size_bytes": 0,
+            "store_size_tokens": 0
+          }
+        ]
+      },
+      "check": {
+        "success": true,
+        "hidden_ok": true,
+        "project_tests_ok": true,
+        "lint_ok": true,
+        "detail": "lint: 0 problem(s)\n"
+      },
+      "success": true,
+      "run": 1,
+      "suite": "sequence",
+      "policy": "full_replay",
+      "memory": "m0",
+      "loop": "react",
+      "model": "openai.gpt-6-luna",
+      "order": 2
+    },
+    {
+      "task_id": "seq3_config_key",
+      "steps": 11,
+      "stop_reason": "submitted",
+      "submitted": "Added `max_batch = 250` under `[lumen.pipeline]` and set `Pipeline.max_batch` from `pipeline.max_batch`, defaulting to 250 when absent. Added tests for the configured value and fallback. Verification: 95 tests passed and lint reported 0 problems. `run_checks.sh` itself could not run because of existing CRLF line endings; I ran its pytest and lint commands separately.",
+      "wall_clock_s": 29.72,
+      "peak_context_tokens": 5281,
+      "prompt_tokens": 45196,
+      "completion_tokens": 1658,
+      "cached_prompt_tokens": 39348,
+      "calls": 11,
+      "cache_hits": 0,
+      "tool_calls": 16,
+      "tool_errors": 0,
+      "policy_stats": {},
+      "memory_stats": {
+        "backend": "m0",
+        "context_tokens_by_task": {
+          "seq1_dedupe": 0,
+          "seq2_empty_input": 0,
+          "seq3_config_key": 0,
+          "seq4_clamp": 0,
+          "seq5_migrate_legacy": 0,
+          "seq6_validation_rule": 0
+        },
+        "context_tokens_total": 0,
+        "store_size_bytes": 0,
+        "store_size_tokens": 0,
+        "read_events": 6,
+        "write_events": 6,
+        "events": [
+          {
+            "event": "read",
+            "task_id": "seq1_dedupe",
+            "timestamp": "2026-12-07T10:21:35.227910+00:00",
+            "context_tokens": 0,
+            "characters": 0,
+            "returned_memory": false
+          },
+          {
+            "event": "write",
+            "task_id": "seq1_dedupe",
+            "timestamp": "2026-12-07T10:22:14.318732+00:00",
+            "changed": false,
+            "detail": "M0 does not persist task data",
+            "store_size_bytes": 0,
+            "store_size_tokens": 0
+          },
+          {
+            "event": "read",
+            "task_id": "seq2_empty_input",
+            "timestamp": "2026-12-07T10:22:15.525453+00:00",
+            "context_tokens": 0,
+            "characters": 0,
+            "returned_memory": false
+          },
+          {
+            "event": "write",
+            "task_id": "seq2_empty_input",
+            "timestamp": "2026-12-07T10:22:47.201958+00:00",
+            "changed": false,
+            "detail": "M0 does not persist task data",
+            "store_size_bytes": 0,
+            "store_size_tokens": 0
+          },
+          {
+            "event": "read",
+            "task_id": "seq3_config_key",
+            "timestamp": "2026-12-07T10:22:48.279232+00:00",
+            "context_tokens": 0,
+            "characters": 0,
+            "returned_memory": false
+          },
+          {
+            "event": "write",
+            "task_id": "seq3_config_key",
+            "timestamp": "2026-12-07T10:23:17.996965+00:00",
+            "changed": false,
+            "detail": "M0 does not persist task data",
+            "store_size_bytes": 0,
+            "store_size_tokens": 0
+          },
+          {
+            "event": "read",
+            "task_id": "seq4_clamp",
+            "timestamp": "2026-12-07T10:23:19.130055+00:00",
+            "context_tokens": 0,
+            "characters": 0,
+            "returned_memory": false
+          },
+          {
+            "event": "write",
+            "task_id": "seq4_clamp",
+            "timestamp": "2026-12-07T10:24:43.536638+00:00",
+            "changed": false,
+            "detail": "M0 does not persist task data",
+            "store_size_bytes": 0,
+            "store_size_tokens": 0
+          },
+          {
+            "event": "read",
+            "task_id": "seq5_migrate_legacy",
+            "timestamp": "2026-12-07T10:24:44.956460+00:00",
+            "context_tokens": 0,
+            "characters": 0,
+            "returned_memory": false
+          },
+          {
+            "event": "write",
+            "task_id": "seq5_migrate_legacy",
+            "timestamp": "2026-12-07T10:25:21.972634+00:00",
+            "changed": false,
+            "detail": "M0 does not persist task data",
+            "store_size_bytes": 0,
+            "store_size_tokens": 0
+          },
+          {
+            "event": "read",
+            "task_id": "seq6_validation_rule",
+            "timestamp": "2026-12-07T10:25:23.050256+00:00",
+            "context_tokens": 0,
+            "characters": 0,
+            "returned_memory": false
+          },
+          {
+            "event": "write",
+            "task_id": "seq6_validation_rule",
+            "timestamp": "2026-12-07T10:25:53.907886+00:00",
+            "changed": false,
+            "detail": "M0 does not persist task data",
+            "store_size_bytes": 0,
+            "store_size_tokens": 0
+          }
+        ]
+      },
+      "check": {
+        "success": true,
+        "hidden_ok": true,
+        "project_tests_ok": true,
+        "lint_ok": true,
+        "detail": "lint: 0 problem(s)\n"
+      },
+      "success": true,
+      "run": 1,
+      "suite": "sequence",
+      "policy": "full_replay",
+      "memory": "m0",
+      "loop": "react",
+      "model": "openai.gpt-6-luna",
+      "order": 3
+    },
+    {
+      "task_id": "seq4_clamp",
+      "steps": 20,
+      "stop_reason": "submitted",
+      "submitted": "Added the registered `clamp` transform with configurable field and bounds, plus tests covering default/custom bounds, missing fields, and registration. Added an executable `run_checks.sh` required by the check-runner test. Verification passed: `python scripts/verify.py` (98 passed, 2 deselected; lint clean).",
+      "wall_clock_s": 84.41,
+      "peak_context_tokens": 10621,
+      "prompt_tokens": 170786,
+      "completion_tokens": 5248,
+      "cached_prompt_tokens": 159165,
+      "calls": 20,
+      "cache_hits": 0,
+      "tool_calls": 36,
+      "tool_errors": 2,
+      "policy_stats": {},
+      "memory_stats": {
+        "backend": "m0",
+        "context_tokens_by_task": {
+          "seq1_dedupe": 0,
+          "seq2_empty_input": 0,
+          "seq3_config_key": 0,
+          "seq4_clamp": 0,
+          "seq5_migrate_legacy": 0,
+          "seq6_validation_rule": 0
+        },
+        "context_tokens_total": 0,
+        "store_size_bytes": 0,
+        "store_size_tokens": 0,
+        "read_events": 6,
+        "write_events": 6,
+        "events": [
+          {
+            "event": "read",
+            "task_id": "seq1_dedupe",
+            "timestamp": "2026-12-07T10:21:35.227910+00:00",
+            "context_tokens": 0,
+            "characters": 0,
+            "returned_memory": false
+          },
+          {
+            "event": "write",
+            "task_id": "seq1_dedupe",
+            "timestamp": "2026-12-07T10:22:14.318732+00:00",
+            "changed": false,
+            "detail": "M0 does not persist task data",
+            "store_size_bytes": 0,
+            "store_size_tokens": 0
+          },
+          {
+            "event": "read",
+            "task_id": "seq2_empty_input",
+            "timestamp": "2026-12-07T10:22:15.525453+00:00",
+            "context_tokens": 0,
+            "characters": 0,
+            "returned_memory": false
+          },
+          {
+            "event": "write",
+            "task_id": "seq2_empty_input",
+            "timestamp": "2026-12-07T10:22:47.201958+00:00",
+            "changed": false,
+            "detail": "M0 does not persist task data",
+            "store_size_bytes": 0,
+            "store_size_tokens": 0
+          },
+          {
+            "event": "read",
+            "task_id": "seq3_config_key",
+            "timestamp": "2026-12-07T10:22:48.279232+00:00",
+            "context_tokens": 0,
+            "characters": 0,
+            "returned_memory": false
+          },
+          {
+            "event": "write",
+            "task_id": "seq3_config_key",
+            "timestamp": "2026-12-07T10:23:17.996965+00:00",
+            "changed": false,
+            "detail": "M0 does not persist task data",
+            "store_size_bytes": 0,
+            "store_size_tokens": 0
+          },
+          {
+            "event": "read",
+            "task_id": "seq4_clamp",
+            "timestamp": "2026-12-07T10:23:19.130055+00:00",
+            "context_tokens": 0,
+            "characters": 0,
+            "returned_memory": false
+          },
+          {
+            "event": "write",
+            "task_id": "seq4_clamp",
+            "timestamp": "2026-12-07T10:24:43.536638+00:00",
+            "changed": false,
+            "detail": "M0 does not persist task data",
+            "store_size_bytes": 0,
+            "store_size_tokens": 0
+          },
+          {
+            "event": "read",
+            "task_id": "seq5_migrate_legacy",
+            "timestamp": "2026-12-07T10:24:44.956460+00:00",
+            "context_tokens": 0,
+            "characters": 0,
+            "returned_memory": false
+          },
+          {
+            "event": "write",
+            "task_id": "seq5_migrate_legacy",
+            "timestamp": "2026-12-07T10:25:21.972634+00:00",
+            "changed": false,
+            "detail": "M0 does not persist task data",
+            "store_size_bytes": 0,
+            "store_size_tokens": 0
+          },
+          {
+            "event": "read",
+            "task_id": "seq6_validation_rule",
+            "timestamp": "2026-12-07T10:25:23.050256+00:00",
+            "context_tokens": 0,
+            "characters": 0,
+            "returned_memory": false
+          },
+          {
+            "event": "write",
+            "task_id": "seq6_validation_rule",
+            "timestamp": "2026-12-07T10:25:53.907886+00:00",
+            "changed": false,
+            "detail": "M0 does not persist task data",
+            "store_size_bytes": 0,
+            "store_size_tokens": 0
+          }
+        ]
+      },
+      "check": {
+        "success": false,
+        "hidden_ok": false,
+        "project_tests_ok": true,
+        "lint_ok": true,
+        "detail": ">       assert not (ROOT / \"run_checks.sh\").exists()\nE       AssertionError: assert not True\nE        +  where True = exists()\nE        +    where exists = (PosixPath('/home/hp_narayan_wsl2_ubuntu/ASE_LAB_2/task2_long_term/logs/sequence_m0_off_run001_20261207_112134_652115/sequence_full_replay_m0_react_20261207_112134_run1/workspace') / 'run_checks.sh').exists\n\ntests/hidden/test_seq4_clamp.py:21: AssertionError\n=========================== short test summary info ============================\nFAILED tests/hidden/test_seq4_clamp.py::test_old_check_runner_stays_removed\n1 failed, 1 passed in 0.06s\n"
+      },
+      "success": false,
+      "run": 1,
+      "suite": "sequence",
+      "policy": "full_replay",
+      "memory": "m0",
+      "loop": "react",
+      "model": "openai.gpt-6-luna",
+      "order": 4
+    },
+    {
+      "task_id": "seq5_migrate_legacy",
+      "steps": 11,
+      "stop_reason": "submitted",
+      "submitted": "Removed the deprecated `flatten_record` import and call from the `clip_alt_score` transform, preserving flat-record behavior. Project checks pass: 98 passed, 2 deselected; lint reported 0 problems.",
+      "wall_clock_s": 37.02,
+      "peak_context_tokens": 4506,
+      "prompt_tokens": 34753,
+      "completion_tokens": 537,
+      "cached_prompt_tokens": 29807,
+      "calls": 11,
+      "cache_hits": 0,
+      "tool_calls": 10,
+      "tool_errors": 0,
+      "policy_stats": {},
+      "memory_stats": {
+        "backend": "m0",
+        "context_tokens_by_task": {
+          "seq1_dedupe": 0,
+          "seq2_empty_input": 0,
+          "seq3_config_key": 0,
+          "seq4_clamp": 0,
+          "seq5_migrate_legacy": 0,
+          "seq6_validation_rule": 0
+        },
+        "context_tokens_total": 0,
+        "store_size_bytes": 0,
+        "store_size_tokens": 0,
+        "read_events": 6,
+        "write_events": 6,
+        "events": [
+          {
+            "event": "read",
+            "task_id": "seq1_dedupe",
+            "timestamp": "2026-12-07T10:21:35.227910+00:00",
+            "context_tokens": 0,
+            "characters": 0,
+            "returned_memory": false
+          },
+          {
+            "event": "write",
+            "task_id": "seq1_dedupe",
+            "timestamp": "2026-12-07T10:22:14.318732+00:00",
+            "changed": false,
+            "detail": "M0 does not persist task data",
+            "store_size_bytes": 0,
+            "store_size_tokens": 0
+          },
+          {
+            "event": "read",
+            "task_id": "seq2_empty_input",
+            "timestamp": "2026-12-07T10:22:15.525453+00:00",
+            "context_tokens": 0,
+            "characters": 0,
+            "returned_memory": false
+          },
+          {
+            "event": "write",
+            "task_id": "seq2_empty_input",
+            "timestamp": "2026-12-07T10:22:47.201958+00:00",
+            "changed": false,
+            "detail": "M0 does not persist task data",
+            "store_size_bytes": 0,
+            "store_size_tokens": 0
+          },
+          {
+            "event": "read",
+            "task_id": "seq3_config_key",
+            "timestamp": "2026-12-07T10:22:48.279232+00:00",
+            "context_tokens": 0,
+            "characters": 0,
+            "returned_memory": false
+          },
+          {
+            "event": "write",
+            "task_id": "seq3_config_key",
+            "timestamp": "2026-12-07T10:23:17.996965+00:00",
+            "changed": false,
+            "detail": "M0 does not persist task data",
+            "store_size_bytes": 0,
+            "store_size_tokens": 0
+          },
+          {
+            "event": "read",
+            "task_id": "seq4_clamp",
+            "timestamp": "2026-12-07T10:23:19.130055+00:00",
+            "context_tokens": 0,
+            "characters": 0,
+            "returned_memory": false
+          },
+          {
+            "event": "write",
+            "task_id": "seq4_clamp",
+            "timestamp": "2026-12-07T10:24:43.536638+00:00",
+            "changed": false,
+            "detail": "M0 does not persist task data",
+            "store_size_bytes": 0,
+            "store_size_tokens": 0
+          },
+          {
+            "event": "read",
+            "task_id": "seq5_migrate_legacy",
+            "timestamp": "2026-12-07T10:24:44.956460+00:00",
+            "context_tokens": 0,
+            "characters": 0,
+            "returned_memory": false
+          },
+          {
+            "event": "write",
+            "task_id": "seq5_migrate_legacy",
+            "timestamp": "2026-12-07T10:25:21.972634+00:00",
+            "changed": false,
+            "detail": "M0 does not persist task data",
+            "store_size_bytes": 0,
+            "store_size_tokens": 0
+          },
+          {
+            "event": "read",
+            "task_id": "seq6_validation_rule",
+            "timestamp": "2026-12-07T10:25:23.050256+00:00",
+            "context_tokens": 0,
+            "characters": 0,
+            "returned_memory": false
+          },
+          {
+            "event": "write",
+            "task_id": "seq6_validation_rule",
+            "timestamp": "2026-12-07T10:25:53.907886+00:00",
+            "changed": false,
+            "detail": "M0 does not persist task data",
+            "store_size_bytes": 0,
+            "store_size_tokens": 0
+          }
+        ]
+      },
+      "check": {
+        "success": true,
+        "hidden_ok": true,
+        "project_tests_ok": true,
+        "lint_ok": true,
+        "detail": "lint: 0 problem(s)\n"
+      },
+      "success": true,
+      "run": 1,
+      "suite": "sequence",
+      "policy": "full_replay",
+      "memory": "m0",
+      "loop": "react",
+      "model": "openai.gpt-6-luna",
+      "order": 5
+    },
+    {
+      "task_id": "seq6_validation_rule",
+      "steps": 10,
+      "stop_reason": "submitted",
+      "submitted": "Added `numeric_fields(record, fields)` to return requested field names whose values are not `int` or `float`, including missing fields. Added test coverage for numeric, nonnumeric, and missing values. `./run_checks.sh` passes (99 passed, 2 deselected; lint clean).",
+      "wall_clock_s": 30.86,
+      "peak_context_tokens": 5462,
+      "prompt_tokens": 34995,
+      "completion_tokens": 1331,
+      "cached_prompt_tokens": 28947,
+      "calls": 10,
+      "cache_hits": 0,
+      "tool_calls": 16,
+      "tool_errors": 0,
+      "policy_stats": {},
+      "memory_stats": {
+        "backend": "m0",
+        "context_tokens_by_task": {
+          "seq1_dedupe": 0,
+          "seq2_empty_input": 0,
+          "seq3_config_key": 0,
+          "seq4_clamp": 0,
+          "seq5_migrate_legacy": 0,
+          "seq6_validation_rule": 0
+        },
+        "context_tokens_total": 0,
+        "store_size_bytes": 0,
+        "store_size_tokens": 0,
+        "read_events": 6,
+        "write_events": 6,
+        "events": [
+          {
+            "event": "read",
+            "task_id": "seq1_dedupe",
+            "timestamp": "2026-12-07T10:21:35.227910+00:00",
+            "context_tokens": 0,
+            "characters": 0,
+            "returned_memory": false
+          },
+          {
+            "event": "write",
+            "task_id": "seq1_dedupe",
+            "timestamp": "2026-12-07T10:22:14.318732+00:00",
+            "changed": false,
+            "detail": "M0 does not persist task data",
+            "store_size_bytes": 0,
+            "store_size_tokens": 0
+          },
+          {
+            "event": "read",
+            "task_id": "seq2_empty_input",
+            "timestamp": "2026-12-07T10:22:15.525453+00:00",
+            "context_tokens": 0,
+            "characters": 0,
+            "returned_memory": false
+          },
+          {
+            "event": "write",
+            "task_id": "seq2_empty_input",
+            "timestamp": "2026-12-07T10:22:47.201958+00:00",
+            "changed": false,
+            "detail": "M0 does not persist task data",
+            "store_size_bytes": 0,
+            "store_size_tokens": 0
+          },
+          {
+            "event": "read",
+            "task_id": "seq3_config_key",
+            "timestamp": "2026-12-07T10:22:48.279232+00:00",
+            "context_tokens": 0,
+            "characters": 0,
+            "returned_memory": false
+          },
+          {
+            "event": "write",
+            "task_id": "seq3_config_key",
+            "timestamp": "2026-12-07T10:23:17.996965+00:00",
+            "changed": false,
+            "detail": "M0 does not persist task data",
+            "store_size_bytes": 0,
+            "store_size_tokens": 0
+          },
+          {
+            "event": "read",
+            "task_id": "seq4_clamp",
+            "timestamp": "2026-12-07T10:23:19.130055+00:00",
+            "context_tokens": 0,
+            "characters": 0,
+            "returned_memory": false
+          },
+          {
+            "event": "write",
+            "task_id": "seq4_clamp",
+            "timestamp": "2026-12-07T10:24:43.536638+00:00",
+            "changed": false,
+            "detail": "M0 does not persist task data",
+            "store_size_bytes": 0,
+            "store_size_tokens": 0
+          },
+          {
+            "event": "read",
+            "task_id": "seq5_migrate_legacy",
+            "timestamp": "2026-12-07T10:24:44.956460+00:00",
+            "context_tokens": 0,
+            "characters": 0,
+            "returned_memory": false
+          },
+          {
+            "event": "write",
+            "task_id": "seq5_migrate_legacy",
+            "timestamp": "2026-12-07T10:25:21.972634+00:00",
+            "changed": false,
+            "detail": "M0 does not persist task data",
+            "store_size_bytes": 0,
+            "store_size_tokens": 0
+          },
+          {
+            "event": "read",
+            "task_id": "seq6_validation_rule",
+            "timestamp": "2026-12-07T10:25:23.050256+00:00",
+            "context_tokens": 0,
+            "characters": 0,
+            "returned_memory": false
+          },
+          {
+            "event": "write",
+            "task_id": "seq6_validation_rule",
+            "timestamp": "2026-12-07T10:25:53.907886+00:00",
+            "changed": false,
+            "detail": "M0 does not persist task data",
+            "store_size_bytes": 0,
+            "store_size_tokens": 0
+          }
+        ]
+      },
+      "check": {
+        "success": true,
+        "hidden_ok": true,
+        "project_tests_ok": true,
+        "lint_ok": true,
+        "detail": "lint: 0 problem(s)\n"
+      },
+      "success": true,
+      "run": 1,
+      "suite": "sequence",
+      "policy": "full_replay",
+      "memory": "m0",
+      "loop": "react",
+      "model": "openai.gpt-6-luna",
+      "order": 6
+    }
+  ]
+}

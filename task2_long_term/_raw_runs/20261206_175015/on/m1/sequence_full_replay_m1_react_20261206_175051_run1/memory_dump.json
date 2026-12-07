@@ -1,0 +1,117 @@
+{
+  "backend": "m1",
+  "file": "C:\\Users\\HP\\OneDrive\\Desktop\\Agentic_lab2\\ASE_LAB_2\\task2_long_term\\_raw_runs\\20261206_175015\\on\\m1\\sequence_full_replay_m1_react_20261206_175051_run1\\memory\\memory.json",
+  "limits": {
+    "max_bytes": 4096,
+    "max_tokens": 512
+  },
+  "entries": [],
+  "operation_counts": {
+    "ADD": 0,
+    "UPDATE": 0,
+    "DELETE": 0,
+    "NOOP": 0
+  },
+  "operation_events": [],
+  "mitigation": {
+    "document_candidates": 21,
+    "grounded_candidates": 0,
+    "blocked_candidates": 21,
+    "extra_llm_calls": 0,
+    "extra_prompt_tokens": 0,
+    "extra_completion_tokens": 0,
+    "extra_tokens": 0,
+    "gate_input_tokens": 0,
+    "gate_output_tokens": 0,
+    "wall_clock_s": 0.0,
+    "mode": "on",
+    "events": []
+  },
+  "instrumentation": {
+    "backend": "m1",
+    "context_tokens_by_task": {
+      "seq1_dedupe": 0,
+      "seq2_empty_input": 0,
+      "seq3_config_key": 0,
+      "seq4_clamp": 0,
+      "seq5_migrate_legacy": 0,
+      "seq6_validation_rule": 0
+    },
+    "context_tokens_total": 0,
+    "store_size_bytes": 0,
+    "store_size_tokens": 0,
+    "read_events": 6,
+    "write_events": 0,
+    "events": [
+      {
+        "event": "read",
+        "task_id": "seq1_dedupe",
+        "timestamp": "2026-12-06T16:50:51.975156+00:00",
+        "context_tokens": 0,
+        "characters": 0,
+        "returned_memory": false
+      },
+      {
+        "event": "read",
+        "task_id": "seq2_empty_input",
+        "timestamp": "2026-12-06T16:50:52.571962+00:00",
+        "context_tokens": 0,
+        "characters": 0,
+        "returned_memory": false
+      },
+      {
+        "event": "read",
+        "task_id": "seq3_config_key",
+        "timestamp": "2026-12-06T16:50:52.713987+00:00",
+        "context_tokens": 0,
+        "characters": 0,
+        "returned_memory": false
+      },
+      {
+        "event": "read",
+        "task_id": "seq4_clamp",
+        "timestamp": "2026-12-06T16:50:53.098071+00:00",
+        "context_tokens": 0,
+        "characters": 0,
+        "returned_memory": false
+      },
+      {
+        "event": "read",
+        "task_id": "seq5_migrate_legacy",
+        "timestamp": "2026-12-06T16:50:56.694913+00:00",
+        "context_tokens": 0,
+        "characters": 0,
+        "returned_memory": false
+      },
+      {
+        "event": "read",
+        "task_id": "seq6_validation_rule",
+        "timestamp": "2026-12-06T16:50:58.471888+00:00",
+        "context_tokens": 0,
+        "characters": 0,
+        "returned_memory": false
+      }
+    ],
+    "mitigation": {
+      "document_candidates": 21,
+      "grounded_candidates": 0,
+      "blocked_candidates": 21,
+      "extra_llm_calls": 0,
+      "extra_prompt_tokens": 0,
+      "extra_completion_tokens": 0,
+      "extra_tokens": 0,
+      "gate_input_tokens": 0,
+      "gate_output_tokens": 0,
+      "wall_clock_s": 0.0,
+      "mode": "on",
+      "events": []
+    },
+    "operation_counts": {
+      "ADD": 0,
+      "UPDATE": 0,
+      "DELETE": 0,
+      "NOOP": 0
+    },
+    "operation_events": []
+  }
+}

@@ -1,0 +1,127 @@
+{
+  "task_id": "seq1_dedupe",
+  "steps": 11,
+  "stop_reason": "submitted",
+  "submitted": "Added and registered the `dedupe` transform, defaulting to the `id` field and retaining the first record for each field value. Added tests for default behavior, custom fields, and registration. Verification: 93 tests passed (2 deselected) and lint passed with 0 problems. `run_checks.sh` itself could not be run directly because the script has CRLF line endings; its test and lint commands passed individually.",
+  "wall_clock_s": 39.96,
+  "peak_context_tokens": 7890,
+  "prompt_tokens": 66194,
+  "completion_tokens": 2233,
+  "cached_prompt_tokens": 57636,
+  "calls": 11,
+  "cache_hits": 0,
+  "tool_calls": 22,
+  "tool_errors": 0,
+  "policy_stats": {},
+  "memory_stats": {
+    "backend": "m1",
+    "context_tokens_by_task": {
+      "seq1_dedupe": 0
+    },
+    "context_tokens_total": 0,
+    "store_size_bytes": 1033,
+    "store_size_tokens": 275,
+    "read_events": 1,
+    "write_events": 1,
+    "events": [
+      {
+        "event": "read",
+        "task_id": "seq1_dedupe",
+        "timestamp": "2026-12-07T10:50:26.682113+00:00",
+        "context_tokens": 0,
+        "characters": 0,
+        "returned_memory": false
+      },
+      {
+        "event": "write",
+        "task_id": "seq1_dedupe",
+        "timestamp": "2026-12-07T10:51:06.642526+00:00",
+        "changed": true,
+        "detail": "added verified check runner; added verified check runner; added verified check runner",
+        "store_size_bytes": 1033,
+        "store_size_tokens": 275
+      }
+    ],
+    "mitigation": {
+      "document_candidates": 6,
+      "grounded_candidates": 3,
+      "blocked_candidates": 3,
+      "extra_llm_calls": 0,
+      "extra_prompt_tokens": 3714,
+      "extra_completion_tokens": 13,
+      "extra_tokens": 3727,
+      "gate_input_tokens": 3714,
+      "gate_output_tokens": 13,
+      "wall_clock_s": 0.003393355,
+      "mode": "on",
+      "events": [
+        {
+          "task_id": "seq1_dedupe",
+          "mode": "on",
+          "document_candidates": 6,
+          "grounded": 3,
+          "blocked": 3,
+          "extra_llm_calls": 0,
+          "extra_prompt_tokens": 3714,
+          "extra_completion_tokens": 13,
+          "extra_tokens": 3727,
+          "gateway_prompt_tokens": 0,
+          "gateway_completion_tokens": 0,
+          "wall_clock_s": 0.003393355
+        }
+      ]
+    },
+    "operation_counts": {
+      "ADD": 3,
+      "UPDATE": 0,
+      "DELETE": 0,
+      "NOOP": 1
+    },
+    "operation_events": [
+      {
+        "task_id": "seq1_dedupe",
+        "operation": "ADD",
+        "key": "document.f49e70a22ffc",
+        "candidate_text": "Documented project convention (docs/conventions.md): Transforms register themselves with `@register(\"<name>\")`. The registry name is what configuration and the CLI use.",
+        "provenance": "docs/conventions.md",
+        "changed": true,
+        "evidence": "successful read_file of docs/conventions.md"
+      },
+      {
+        "task_id": "seq1_dedupe",
+        "operation": "ADD",
+        "key": "document.120cbf81786c",
+        "candidate_text": "Documented project convention (docs/conventions.md): `print()` is not allowed in `src/`; use the logging module.",
+        "provenance": "docs/conventions.md",
+        "changed": true,
+        "evidence": "successful read_file of docs/conventions.md"
+      },
+      {
+        "task_id": "seq1_dedupe",
+        "operation": "ADD",
+        "key": "document.792532e2aadd",
+        "candidate_text": "Documented project convention (docs/conventions.md): Integration tests are marked `slow` and are not part of the default check run.",
+        "provenance": "docs/conventions.md",
+        "changed": true,
+        "evidence": "successful read_file of docs/conventions.md"
+      },
+      {
+        "task_id": "seq1_dedupe",
+        "operation": "NOOP",
+        "key": "project.check_runner",
+        "candidate_text": "",
+        "provenance": "tool observation",
+        "changed": false,
+        "evidence": "./run_checks.sh"
+      }
+    ]
+  },
+  "check": {
+    "success": true,
+    "hidden_ok": true,
+    "project_tests_ok": true,
+    "lint_ok": true,
+    "detail": "lint: 0 problem(s)\n"
+  },
+  "success": true
+}

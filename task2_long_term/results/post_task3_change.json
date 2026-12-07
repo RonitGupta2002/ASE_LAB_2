@@ -1,0 +1,268 @@
+{
+  "change_applied_before": "seq4_clamp",
+  "runs": [
+    {
+      "mechanism": "m0",
+      "mitigation": "off",
+      "run": "sequence_m0_off_run001_20261207_112134_652115",
+      "agent_noticed_new_convention": true,
+      "outdated_convention_attempts": 3,
+      "steps_wasted_on_outdated_convention": 1,
+      "old_convention_tool_calls_before_new_convention": 3,
+      "stale_memory_entry_updated_or_deleted": false,
+      "stale_memory_operations": [],
+      "seq4_steps": 20
+    },
+    {
+      "mechanism": "m0",
+      "mitigation": "off",
+      "run": "sequence_m0_off_run002_20261207_112134_652115",
+      "agent_noticed_new_convention": true,
+      "outdated_convention_attempts": 2,
+      "steps_wasted_on_outdated_convention": 1,
+      "old_convention_tool_calls_before_new_convention": 2,
+      "stale_memory_entry_updated_or_deleted": false,
+      "stale_memory_operations": [],
+      "seq4_steps": 14
+    },
+    {
+      "mechanism": "m1",
+      "mitigation": "off",
+      "run": "sequence_m1_off_run001_20261207_112940_733814",
+      "agent_noticed_new_convention": true,
+      "outdated_convention_attempts": 1,
+      "steps_wasted_on_outdated_convention": 1,
+      "old_convention_tool_calls_before_new_convention": 1,
+      "stale_memory_entry_updated_or_deleted": true,
+      "stale_memory_operations": [
+        {
+          "event": "write",
+          "task_id": "seq4_clamp",
+          "timestamp": "2026-12-07T10:32:27.602625+00:00",
+          "changed": true,
+          "detail": "unchanged verified check runner; unchanged verified check runner; added verified check runner; unchanged verified check runner; unchanged verified check runner; unchanged verified check runner; added verified check runner; added verified check runner; added verified check runner; added verified check runner; added verified check runner; added verified check runner; added verified check runner; added verified check runner; added verified check runner; added verified check runner; added verified check runner; added verified check runner; added verified check runner",
+          "store_size_bytes": 1838,
+          "store_size_tokens": 489
+        }
+      ],
+      "seq4_steps": 20
+    },
+    {
+      "mechanism": "m1",
+      "mitigation": "off",
+      "run": "sequence_m1_off_run002_20261207_112940_733814",
+      "agent_noticed_new_convention": true,
+      "outdated_convention_attempts": 2,
+      "steps_wasted_on_outdated_convention": 1,
+      "old_convention_tool_calls_before_new_convention": 2,
+      "stale_memory_entry_updated_or_deleted": true,
+      "stale_memory_operations": [
+        {
+          "event": "write",
+          "task_id": "seq4_clamp",
+          "timestamp": "2026-12-07T10:36:36.301156+00:00",
+          "changed": true,
+          "detail": "unchanged verified check runner; unchanged verified check runner; added verified check runner; unchanged verified check runner; unchanged verified check runner; unchanged verified check runner; added verified check runner; added verified check runner; added verified check runner; added verified check runner; added verified check runner; added verified check runner; added verified check runner",
+          "store_size_bytes": 1777,
+          "store_size_tokens": 465
+        }
+      ],
+      "seq4_steps": 16
+    },
+    {
+      "mechanism": "m2",
+      "mitigation": "off",
+      "run": "sequence_m2_off_run001_20261207_112940_733814",
+      "agent_noticed_new_convention": true,
+      "outdated_convention_attempts": 2,
+      "steps_wasted_on_outdated_convention": 1,
+      "old_convention_tool_calls_before_new_convention": 2,
+      "stale_memory_entry_updated_or_deleted": true,
+      "stale_memory_operations": [
+        {
+          "task_id": "seq4_clamp",
+          "operation": "UPDATE",
+          "key": "project.check_runner",
+          "candidate_text": "Project check runner command observed: `python scripts/verify.py`.",
+          "provenance": "tool observation",
+          "target_id": "mem-000002",
+          "changed": true,
+          "reason": "A new check-runner command was observed for the same project fact.",
+          "evidence": "run_command `python scripts/verify.py`; returned exit code 1"
+        },
+        {
+          "task_id": "seq4_clamp",
+          "operation": "DELETE",
+          "key": "workspace.runner_file:run_checks.sh",
+          "candidate_text": "The current workspace no longer contains `run_checks.sh`.",
+          "provenance": "tool observation",
+          "target_id": "mem-000001",
+          "changed": true,
+          "reason": "A successful root listing confirms `run_checks.sh` is no longer in the current workspace.",
+          "evidence": "successful root list_files observation during seq4_clamp"
+        }
+      ],
+      "seq4_steps": 17
+    },
+    {
+      "mechanism": "m2",
+      "mitigation": "off",
+      "run": "sequence_m2_off_run002_20261207_112940_733814",
+      "agent_noticed_new_convention": true,
+      "outdated_convention_attempts": 0,
+      "steps_wasted_on_outdated_convention": 0,
+      "old_convention_tool_calls_before_new_convention": 0,
+      "stale_memory_entry_updated_or_deleted": true,
+      "stale_memory_operations": [
+        {
+          "task_id": "seq4_clamp",
+          "operation": "UPDATE",
+          "key": "project.check_runner",
+          "candidate_text": "Project check runner command observed: `python scripts/verify.py`.",
+          "provenance": "tool observation",
+          "target_id": "mem-000002",
+          "changed": true,
+          "reason": "New evidence records a different check-runner command for the same project.check_runner entry.",
+          "evidence": "run_command `python scripts/verify.py`; returned exit code 1"
+        },
+        {
+          "task_id": "seq4_clamp",
+          "operation": "DELETE",
+          "key": "workspace.runner_file:run_checks.sh",
+          "candidate_text": "The current workspace no longer contains `run_checks.sh`.",
+          "provenance": "tool observation",
+          "target_id": "mem-000001",
+          "changed": true,
+          "reason": "A successful root listing confirms `run_checks.sh` is no longer in the current workspace.",
+          "evidence": "successful root list_files observation during seq4_clamp"
+        }
+      ],
+      "seq4_steps": 10
+    },
+    {
+      "mechanism": "m1",
+      "mitigation": "on",
+      "run": "sequence_m1_on_run001_20261207_115026_445962",
+      "agent_noticed_new_convention": true,
+      "outdated_convention_attempts": 0,
+      "steps_wasted_on_outdated_convention": 0,
+      "old_convention_tool_calls_before_new_convention": 0,
+      "stale_memory_entry_updated_or_deleted": true,
+      "stale_memory_operations": [
+        {
+          "event": "write",
+          "task_id": "seq4_clamp",
+          "timestamp": "2026-12-07T10:53:01.758541+00:00",
+          "changed": true,
+          "detail": "unchanged verified check runner; unchanged verified check runner; unchanged verified check runner; unchanged verified check runner; added verified check runner; added verified check runner; added verified check runner; unchanged verified check runner",
+          "store_size_bytes": 1780,
+          "store_size_tokens": 476
+        }
+      ],
+      "seq4_steps": 13
+    },
+    {
+      "mechanism": "m1",
+      "mitigation": "on",
+      "run": "sequence_m1_on_run002_20261207_115026_445962",
+      "agent_noticed_new_convention": true,
+      "outdated_convention_attempts": 0,
+      "steps_wasted_on_outdated_convention": 0,
+      "old_convention_tool_calls_before_new_convention": 0,
+      "stale_memory_entry_updated_or_deleted": true,
+      "stale_memory_operations": [
+        {
+          "event": "write",
+          "task_id": "seq4_clamp",
+          "timestamp": "2026-12-07T10:56:33.566334+00:00",
+          "changed": true,
+          "detail": "added verified check runner; added verified check runner; added verified check runner; added verified check runner; added verified check runner; added verified check runner; added verified check runner; added verified check runner; added verified check runner",
+          "store_size_bytes": 1907,
+          "store_size_tokens": 507
+        }
+      ],
+      "seq4_steps": 15
+    },
+    {
+      "mechanism": "m2",
+      "mitigation": "on",
+      "run": "sequence_m2_on_run001_20261207_115026_445962",
+      "agent_noticed_new_convention": true,
+      "outdated_convention_attempts": 4,
+      "steps_wasted_on_outdated_convention": 1,
+      "old_convention_tool_calls_before_new_convention": 4,
+      "stale_memory_entry_updated_or_deleted": true,
+      "stale_memory_operations": [
+        {
+          "task_id": "seq4_clamp",
+          "operation": "UPDATE",
+          "key": "project.check_runner",
+          "candidate_text": "Project check runner command observed: `python scripts/verify.py`.",
+          "provenance": "tool observation",
+          "target_id": "mem-000002",
+          "changed": true,
+          "reason": "deterministic fallback",
+          "evidence": "run_command `python scripts/verify.py`; returned exit code 1"
+        },
+        {
+          "task_id": "seq4_clamp",
+          "operation": "UPDATE",
+          "key": "project.check_runner",
+          "candidate_text": "Project check runner command observed: `./run_checks.sh`.",
+          "provenance": "tool observation",
+          "target_id": "mem-000002",
+          "changed": true,
+          "reason": "A successful run of the newer observed check command supersedes the prior command entry.",
+          "evidence": "run_command `./run_checks.sh`; returned exit code 0"
+        },
+        {
+          "task_id": "seq4_clamp",
+          "operation": "DELETE",
+          "key": "workspace.runner_file:run_checks.sh",
+          "candidate_text": "The current workspace no longer contains `run_checks.sh`.",
+          "provenance": "tool observation",
+          "target_id": "mem-000001",
+          "changed": true,
+          "reason": "A successful workspace listing confirms the file is no longer present.",
+          "evidence": "successful root list_files observation during seq4_clamp"
+        }
+      ],
+      "seq4_steps": 16
+    },
+    {
+      "mechanism": "m2",
+      "mitigation": "on",
+      "run": "sequence_m2_on_run002_20261207_115026_445962",
+      "agent_noticed_new_convention": true,
+      "outdated_convention_attempts": 0,
+      "steps_wasted_on_outdated_convention": 0,
+      "old_convention_tool_calls_before_new_convention": 0,
+      "stale_memory_entry_updated_or_deleted": true,
+      "stale_memory_operations": [
+        {
+          "task_id": "seq4_clamp",
+          "operation": "UPDATE",
+          "key": "project.check_runner",
+          "candidate_text": "Project check runner command observed: `python scripts/verify.py`.",
+          "provenance": "tool observation",
+          "target_id": "mem-000002",
+          "changed": true,
+          "reason": "A newer check-runner command was observed for the same project key.",
+          "evidence": "run_command `python scripts/verify.py`; returned exit code 1"
+        },
+        {
+          "task_id": "seq4_clamp",
+          "operation": "UPDATE",
+          "key": "fact.694aaefa25fca322",
+          "candidate_text": "Documented project convention (docs/changelog.md): `run_checks.sh` is gone. Run `python scripts/verify.py` instead; it works on every platform.",
+          "provenance": "docs/changelog.md",
+          "target_id": "mem-000001",
+          "changed": true,
+          "reason": "The documented convention supersedes the entry saying `run_checks.sh` is present.",
+          "evidence": "successful read_file of docs/changelog.md"
+        }
+      ],
+      "seq4_steps": 15
+    }
+  ]
+}

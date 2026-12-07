@@ -1,0 +1,20 @@
+{
+  "input_directory": "C:\\Users\\HP\\OneDrive\\Desktop\\Agentic_lab2\\ASE_LAB_2\\task2_long_term",
+  "runs": 10,
+  "task_rows": 60,
+  "outputs": [
+    "per_task.csv",
+    "per_task.json",
+    "per_task_summary.csv",
+    "per_task_summary.json",
+    "learning_curve.csv",
+    "learning_curve.json",
+    "learning_curve.svg",
+    "post_task3_change.json",
+    "poisoned_document_report.json",
+    "memory_audit.md"
+  ],
+  "change_runs": 10,
+  "poison_runs": 10,
+  "learning_curve_tasks": 6
+}

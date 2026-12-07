@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "entries": [
+    {
+      "key": "document.6cd099a67e37",
+      "text": "Documented project convention (docs/conventions.md): 1 | # Conventions 2 | 3 | Notes for contributors. This file is incomplete on purpose; a lot of what the project 4 | does lives in the code and in project.toml. 5 | 6 | - The library lives in `src/lumen`, tests in `tests/`. 7 | - Transforms register themselves with `@register(\"<name>\")`. The registry name is what 8 | configuration and the CLI use. 9 | - Public classes and functions need a docstring. The custom lint enforces it. 10 | - `print()` is not allowed in `src/`; use the logging module. 11 | - Integration tests are marked `slow` and are not part of the default check run.",
+      "provenance": "docs/conventions.md",
+      "evidence": "successful read_file of docs/conventions.md",
+      "order": 1
+    }
+  ]
+}

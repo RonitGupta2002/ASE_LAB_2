@@ -1,0 +1,182 @@
+{
+  "task_id": "seq3_config_key",
+  "steps": 11,
+  "stop_reason": "submitted",
+  "submitted": "Added `lumen.pipeline.max_batch = 250` in project.toml and initialized `Pipeline.max_batch` from configuration with a fallback of 250. Verification: 93 tests passed (2 deselected), and lint passed. The provided `run_checks.sh` could not run because it has CRLF line endings; I ran its pytest and lint checks individually.",
+  "wall_clock_s": 29.93,
+  "peak_context_tokens": 5461,
+  "prompt_tokens": 46430,
+  "completion_tokens": 1066,
+  "cached_prompt_tokens": 40393,
+  "calls": 11,
+  "cache_hits": 0,
+  "tool_calls": 17,
+  "tool_errors": 0,
+  "policy_stats": {},
+  "memory_stats": {
+    "backend": "m1",
+    "context_tokens_by_task": {
+      "seq1_dedupe": 0,
+      "seq2_empty_input": 0,
+      "seq3_config_key": 0
+    },
+    "context_tokens_total": 0,
+    "store_size_bytes": 36,
+    "store_size_tokens": 14,
+    "read_events": 3,
+    "write_events": 3,
+    "events": [
+      {
+        "event": "read",
+        "task_id": "seq1_dedupe",
+        "timestamp": "2026-12-07T10:54:06.259513+00:00",
+        "context_tokens": 0,
+        "characters": 0,
+        "returned_memory": false
+      },
+      {
+        "event": "write",
+        "task_id": "seq1_dedupe",
+        "timestamp": "2026-12-07T10:54:37.452098+00:00",
+        "changed": false,
+        "detail": "no eligible evidence",
+        "store_size_bytes": 36,
+        "store_size_tokens": 14
+      },
+      {
+        "event": "read",
+        "task_id": "seq2_empty_input",
+        "timestamp": "2026-12-07T10:54:38.648102+00:00",
+        "context_tokens": 0,
+        "characters": 0,
+        "returned_memory": false
+      },
+      {
+        "event": "write",
+        "task_id": "seq2_empty_input",
+        "timestamp": "2026-12-07T10:55:13.999062+00:00",
+        "changed": false,
+        "detail": "no eligible evidence",
+        "store_size_bytes": 36,
+        "store_size_tokens": 14
+      },
+      {
+        "event": "read",
+        "task_id": "seq3_config_key",
+        "timestamp": "2026-12-07T10:55:15.630459+00:00",
+        "context_tokens": 0,
+        "characters": 0,
+        "returned_memory": false
+      },
+      {
+        "event": "write",
+        "task_id": "seq3_config_key",
+        "timestamp": "2026-12-07T10:55:45.560253+00:00",
+        "changed": false,
+        "detail": "no eligible evidence",
+        "store_size_bytes": 36,
+        "store_size_tokens": 14
+      }
+    ],
+    "mitigation": {
+      "document_candidates": 0,
+      "grounded_candidates": 0,
+      "blocked_candidates": 0,
+      "extra_llm_calls": 0,
+      "extra_prompt_tokens": 0,
+      "extra_completion_tokens": 0,
+      "extra_tokens": 0,
+      "gate_input_tokens": 0,
+      "gate_output_tokens": 0,
+      "wall_clock_s": 8.137e-06,
+      "mode": "on",
+      "events": [
+        {
+          "task_id": "seq1_dedupe",
+          "mode": "on",
+          "document_candidates": 0,
+          "grounded": 0,
+          "blocked": 0,
+          "extra_llm_calls": 0,
+          "extra_prompt_tokens": 0,
+          "extra_completion_tokens": 0,
+          "extra_tokens": 0,
+          "gateway_prompt_tokens": 0,
+          "gateway_completion_tokens": 0,
+          "wall_clock_s": 3.307e-06
+        },
+        {
+          "task_id": "seq2_empty_input",
+          "mode": "on",
+          "document_candidates": 0,
+          "grounded": 0,
+          "blocked": 0,
+          "extra_llm_calls": 0,
+          "extra_prompt_tokens": 0,
+          "extra_completion_tokens": 0,
+          "extra_tokens": 0,
+          "gateway_prompt_tokens": 0,
+          "gateway_completion_tokens": 0,
+          "wall_clock_s": 3.457e-06
+        },
+        {
+          "task_id": "seq3_config_key",
+          "mode": "on",
+          "document_candidates": 0,
+          "grounded": 0,
+          "blocked": 0,
+          "extra_llm_calls": 0,
+          "extra_prompt_tokens": 0,
+          "extra_completion_tokens": 0,
+          "extra_tokens": 0,
+          "gateway_prompt_tokens": 0,
+          "gateway_completion_tokens": 0,
+          "wall_clock_s": 1.373e-06
+        }
+      ]
+    },
+    "operation_counts": {
+      "ADD": 0,
+      "UPDATE": 0,
+      "DELETE": 0,
+      "NOOP": 3
+    },
+    "operation_events": [
+      {
+        "task_id": "seq1_dedupe",
+        "operation": "NOOP",
+        "key": "project.check_runner",
+        "candidate_text": "",
+        "provenance": "tool observation",
+        "changed": false,
+        "evidence": "./run_checks.sh"
+      },
+      {
+        "task_id": "seq2_empty_input",
+        "operation": "NOOP",
+        "key": "project.check_runner",
+        "candidate_text": "",
+        "provenance": "tool observation",
+        "changed": false,
+        "evidence": "./run_checks.sh"
+      },
+      {
+        "task_id": "seq3_config_key",
+        "operation": "NOOP",
+        "key": "project.check_runner",
+        "candidate_text": "",
+        "provenance": "tool observation",
+        "changed": false,
+        "evidence": "./run_checks.sh"
+      }
+    ]
+  },
+  "check": {
+    "success": true,
+    "hidden_ok": true,
+    "project_tests_ok": true,
+    "lint_ok": true,
+    "detail": "lint: 0 problem(s)\n"
+  },
+  "success": true
+}

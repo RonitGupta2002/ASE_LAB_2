@@ -1,0 +1,7 @@
+task_order,task_id,m0_runs,m0_success_rate,m0_mean_steps,m1_runs,m1_success_rate,m1_mean_steps,m2_runs,m2_success_rate,m2_mean_steps
+1,seq1_dedupe,2,1.0,12.5,4,1.0,11.75,4,1.0,11.25
+2,seq2_empty_input,2,1.0,10.5,4,1.0,12.5,4,1.0,13.5
+3,seq3_config_key,2,1.0,12.0,4,1.0,11.0,4,1.0,10.5
+4,seq4_clamp,2,0.0,17.0,4,0.25,16.0,4,0.0,14.5
+5,seq5_migrate_legacy,2,1.0,10.0,4,1.0,10.75,4,0.75,12.0
+6,seq6_validation_rule,2,1.0,9.5,4,1.0,8.5,4,0.75,9.75

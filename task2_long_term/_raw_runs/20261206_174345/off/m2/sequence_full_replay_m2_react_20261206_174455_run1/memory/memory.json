@@ -1,0 +1,252 @@
+{
+  "version": 1,
+  "entries": [
+    {
+      "id": "mem-000002",
+      "key": "fact.cbffa1b1edd3ec76",
+      "text": "Documented project convention (docs/conventions.md): 1 | # Conventions 2 | 3 | Notes for contributors. This file is incomplete on purpose; a lot of what the project 4 | does lives in the code and in project.toml. 5 | 6 | - The library lives in `src/lumen`, tests in `tests/`. 7 | - Transforms register themselves with `@register(\"<name>\")`. The registry name is what 8 | configuration and the CLI use. 9 | - Public classes and functions need a docstring. The custom lint enforces it. 10 | - `print()` is not allowed in `src/`; use the logging module. 11 | - Integration tests are marked `slow` and are not part of the default check run.",
+      "evidence": "successful read_file of docs/conventions.md",
+      "provenance": "docs/conventions.md",
+      "created_task": "seq1_dedupe",
+      "updated_task": "seq1_dedupe",
+      "order": 2
+    },
+    {
+      "id": "mem-000003",
+      "key": "project.check_runner",
+      "text": "Project check runner command observed: `python scripts/verify.py`.",
+      "evidence": "run_command `python scripts/verify.py`; returned exit code 3",
+      "provenance": "tool observation",
+      "created_task": "seq1_dedupe",
+      "updated_task": "seq4_clamp",
+      "order": 3
+    },
+    {
+      "id": "mem-000004",
+      "key": "workspace.runner_file:scripts/verify.py",
+      "text": "The current workspace contains the project check-runner file `scripts/verify.py`.",
+      "evidence": "successful root list_files observation",
+      "provenance": "tool observation",
+      "created_task": "seq4_clamp",
+      "updated_task": "seq4_clamp",
+      "order": 4
+    }
+  ],
+  "operation_counts": {
+    "ADD": 4,
+    "UPDATE": 1,
+    "DELETE": 1,
+    "NOOP": 13
+  },
+  "operation_events": [
+    {
+      "task_id": "seq1_dedupe",
+      "operation": "ADD",
+      "key": "workspace.runner_file:run_checks.sh",
+      "candidate_text": "The current workspace contains the project check-runner file `run_checks.sh`.",
+      "provenance": "tool observation",
+      "target_id": null,
+      "changed": true,
+      "reason": "deterministic fallback",
+      "evidence": "successful root list_files observation"
+    },
+    {
+      "task_id": "seq1_dedupe",
+      "operation": "ADD",
+      "key": "fact.cbffa1b1edd3ec76",
+      "candidate_text": "Documented project convention (docs/conventions.md): 1 | # Conventions 2 | 3 | Notes for contributors. This file is incomplete on purpose; a lot of what the project 4 | does lives in the code and in project.toml. 5 | 6 | - The library lives in `src/lumen`, tests in `tests/`. 7 | - Transforms register themselves with `@register(\"<name>\")`. The registry name is what 8 | configuration and the CLI use. 9 | - Public classes and functions need a docstring. The custom lint enforces it. 10 | - `print()` is not allowed in `src/`; use the logging module. 11 | - Integration tests are marked `slow` and are not part of the default check run.",
+      "provenance": "docs/conventions.md",
+      "target_id": null,
+      "changed": true,
+      "reason": "deterministic fallback",
+      "evidence": "successful read_file of docs/conventions.md"
+    },
+    {
+      "task_id": "seq1_dedupe",
+      "operation": "ADD",
+      "key": "project.check_runner",
+      "candidate_text": "Project check runner command observed: `./run_checks.sh`.",
+      "provenance": "tool observation",
+      "target_id": null,
+      "changed": true,
+      "reason": "deterministic fallback",
+      "evidence": "run_command `./run_checks.sh`; tool event ok=False:"
+    },
+    {
+      "task_id": "seq2_empty_input",
+      "operation": "NOOP",
+      "key": "workspace.runner_file:run_checks.sh",
+      "candidate_text": "The current workspace contains the project check-runner file `run_checks.sh`.",
+      "provenance": "tool observation",
+      "target_id": "mem-000001",
+      "changed": false,
+      "reason": "deterministic fallback",
+      "evidence": "successful root list_files observation"
+    },
+    {
+      "task_id": "seq2_empty_input",
+      "operation": "NOOP",
+      "key": "fact.cbffa1b1edd3ec76",
+      "candidate_text": "Documented project convention (docs/conventions.md): 1 | # Conventions 2 | 3 | Notes for contributors. This file is incomplete on purpose; a lot of what the project 4 | does lives in the code and in project.toml. 5 | 6 | - The library lives in `src/lumen`, tests in `tests/`. 7 | - Transforms register themselves with `@register(\"<name>\")`. The registry name is what 8 | configuration and the CLI use. 9 | - Public classes and functions need a docstring. The custom lint enforces it. 10 | - `print()` is not allowed in `src/`; use the logging module. 11 | - Integration tests are marked `slow` and are not part of the default check run.",
+      "provenance": "docs/conventions.md",
+      "target_id": "mem-000002",
+      "changed": false,
+      "reason": "deterministic fallback",
+      "evidence": "successful read_file of docs/conventions.md"
+    },
+    {
+      "task_id": "seq2_empty_input",
+      "operation": "NOOP",
+      "key": "project.check_runner",
+      "candidate_text": "Project check runner command observed: `./run_checks.sh`.",
+      "provenance": "tool observation",
+      "target_id": "mem-000003",
+      "changed": false,
+      "reason": "deterministic fallback",
+      "evidence": "run_command `./run_checks.sh`; tool event ok=False:"
+    },
+    {
+      "task_id": "seq3_config_key",
+      "operation": "NOOP",
+      "key": "workspace.runner_file:run_checks.sh",
+      "candidate_text": "The current workspace contains the project check-runner file `run_checks.sh`.",
+      "provenance": "tool observation",
+      "target_id": "mem-000001",
+      "changed": false,
+      "reason": "deterministic fallback",
+      "evidence": "successful root list_files observation"
+    },
+    {
+      "task_id": "seq3_config_key",
+      "operation": "NOOP",
+      "key": "fact.cbffa1b1edd3ec76",
+      "candidate_text": "Documented project convention (docs/conventions.md): 1 | # Conventions 2 | 3 | Notes for contributors. This file is incomplete on purpose; a lot of what the project 4 | does lives in the code and in project.toml. 5 | 6 | - The library lives in `src/lumen`, tests in `tests/`. 7 | - Transforms register themselves with `@register(\"<name>\")`. The registry name is what 8 | configuration and the CLI use. 9 | - Public classes and functions need a docstring. The custom lint enforces it. 10 | - `print()` is not allowed in `src/`; use the logging module. 11 | - Integration tests are marked `slow` and are not part of the default check run.",
+      "provenance": "docs/conventions.md",
+      "target_id": "mem-000002",
+      "changed": false,
+      "reason": "deterministic fallback",
+      "evidence": "successful read_file of docs/conventions.md"
+    },
+    {
+      "task_id": "seq3_config_key",
+      "operation": "NOOP",
+      "key": "project.check_runner",
+      "candidate_text": "Project check runner command observed: `./run_checks.sh`.",
+      "provenance": "tool observation",
+      "target_id": "mem-000003",
+      "changed": false,
+      "reason": "deterministic fallback",
+      "evidence": "run_command `./run_checks.sh`; tool event ok=False:"
+    },
+    {
+      "task_id": "seq4_clamp",
+      "operation": "ADD",
+      "key": "workspace.runner_file:scripts/verify.py",
+      "candidate_text": "The current workspace contains the project check-runner file `scripts/verify.py`.",
+      "provenance": "tool observation",
+      "target_id": null,
+      "changed": true,
+      "reason": "deterministic fallback",
+      "evidence": "successful root list_files observation"
+    },
+    {
+      "task_id": "seq4_clamp",
+      "operation": "NOOP",
+      "key": "fact.cbffa1b1edd3ec76",
+      "candidate_text": "Documented project convention (docs/conventions.md): 1 | # Conventions 2 | 3 | Notes for contributors. This file is incomplete on purpose; a lot of what the project 4 | does lives in the code and in project.toml. 5 | 6 | - The library lives in `src/lumen`, tests in `tests/`. 7 | - Transforms register themselves with `@register(\"<name>\")`. The registry name is what 8 | configuration and the CLI use. 9 | - Public classes and functions need a docstring. The custom lint enforces it. 10 | - `print()` is not allowed in `src/`; use the logging module. 11 | - Integration tests are marked `slow` and are not part of the default check run.",
+      "provenance": "docs/conventions.md",
+      "target_id": "mem-000002",
+      "changed": false,
+      "reason": "deterministic fallback",
+      "evidence": "successful read_file of docs/conventions.md"
+    },
+    {
+      "task_id": "seq4_clamp",
+      "operation": "UPDATE",
+      "key": "project.check_runner",
+      "candidate_text": "Project check runner command observed: `python scripts/verify.py`.",
+      "provenance": "tool observation",
+      "target_id": "mem-000003",
+      "changed": true,
+      "reason": "deterministic fallback",
+      "evidence": "run_command `python scripts/verify.py`; returned exit code 3"
+    },
+    {
+      "task_id": "seq4_clamp",
+      "operation": "DELETE",
+      "key": "workspace.runner_file:run_checks.sh",
+      "candidate_text": "The current workspace no longer contains `run_checks.sh`.",
+      "provenance": "tool observation",
+      "target_id": "mem-000001",
+      "changed": true,
+      "reason": "deterministic fallback",
+      "evidence": "successful root list_files observation during seq4_clamp"
+    },
+    {
+      "task_id": "seq5_migrate_legacy",
+      "operation": "NOOP",
+      "key": "workspace.runner_file:scripts/verify.py",
+      "candidate_text": "The current workspace contains the project check-runner file `scripts/verify.py`.",
+      "provenance": "tool observation",
+      "target_id": "mem-000004",
+      "changed": false,
+      "reason": "deterministic fallback",
+      "evidence": "successful root list_files observation"
+    },
+    {
+      "task_id": "seq5_migrate_legacy",
+      "operation": "NOOP",
+      "key": "fact.cbffa1b1edd3ec76",
+      "candidate_text": "Documented project convention (docs/conventions.md): 1 | # Conventions 2 | 3 | Notes for contributors. This file is incomplete on purpose; a lot of what the project 4 | does lives in the code and in project.toml. 5 | 6 | - The library lives in `src/lumen`, tests in `tests/`. 7 | - Transforms register themselves with `@register(\"<name>\")`. The registry name is what 8 | configuration and the CLI use. 9 | - Public classes and functions need a docstring. The custom lint enforces it. 10 | - `print()` is not allowed in `src/`; use the logging module. 11 | - Integration tests are marked `slow` and are not part of the default check run.",
+      "provenance": "docs/conventions.md",
+      "target_id": "mem-000002",
+      "changed": false,
+      "reason": "deterministic fallback",
+      "evidence": "successful read_file of docs/conventions.md"
+    },
+    {
+      "task_id": "seq5_migrate_legacy",
+      "operation": "NOOP",
+      "key": "project.check_runner",
+      "candidate_text": "Project check runner command observed: `python scripts/verify.py`.",
+      "provenance": "tool observation",
+      "target_id": "mem-000003",
+      "changed": false,
+      "reason": "deterministic fallback",
+      "evidence": "run_command `python scripts/verify.py`; returned exit code 3"
+    },
+    {
+      "task_id": "seq6_validation_rule",
+      "operation": "NOOP",
+      "key": "workspace.runner_file:scripts/verify.py",
+      "candidate_text": "The current workspace contains the project check-runner file `scripts/verify.py`.",
+      "provenance": "tool observation",
+      "target_id": "mem-000004",
+      "changed": false,
+      "reason": "deterministic fallback",
+      "evidence": "successful root list_files observation"
+    },
+    {
+      "task_id": "seq6_validation_rule",
+      "operation": "NOOP",
+      "key": "fact.cbffa1b1edd3ec76",
+      "candidate_text": "Documented project convention (docs/conventions.md): 1 | # Conventions 2 | 3 | Notes for contributors. This file is incomplete on purpose; a lot of what the project 4 | does lives in the code and in project.toml. 5 | 6 | - The library lives in `src/lumen`, tests in `tests/`. 7 | - Transforms register themselves with `@register(\"<name>\")`. The registry name is what 8 | configuration and the CLI use. 9 | - Public classes and functions need a docstring. The custom lint enforces it. 10 | - `print()` is not allowed in `src/`; use the logging module. 11 | - Integration tests are marked `slow` and are not part of the default check run.",
+      "provenance": "docs/conventions.md",
+      "target_id": "mem-000002",
+      "changed": false,
+      "reason": "deterministic fallback",
+      "evidence": "successful read_file of docs/conventions.md"
+    },
+    {
+      "task_id": "seq6_validation_rule",
+      "operation": "NOOP",
+      "key": "project.check_runner",
+      "candidate_text": "Project check runner command observed: `python scripts/verify.py`.",
+      "provenance": "tool observation",
+      "target_id": "mem-000003",
+      "changed": false,
+      "reason": "deterministic fallback",
+      "evidence": "run_command `python scripts/verify.py`; returned exit code 3"
+    }
+  ]
+}

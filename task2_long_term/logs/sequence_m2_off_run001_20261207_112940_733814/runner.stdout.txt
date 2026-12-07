@@ -1,0 +1,24 @@
+  run 1/1 -> /home/hp_narayan_wsl2_ubuntu/ASE_LAB_2/task2_long_term/logs/sequence_m2_off_run001_20261207_112940_733814/sequence_full_replay_m2_react_20261207_113803_run1
+    seq1_dedupe                  OK  steps=10  tokens=54037    peak_ctx=6994    stop=submitted
+    seq2_empty_input             OK  steps=14  tokens=78891    peak_ctx=7048    stop=submitted
+    seq3_config_key              OK  steps=11  tokens=48712    peak_ctx=5499    stop=submitted
+    --- the project changed its check runner ---
+    seq4_clamp                   FAIL steps=17  tokens=125931   peak_ctx=8844    stop=submitted
+    seq5_migrate_legacy          OK  steps=9   tokens=32263    peak_ctx=5210    stop=submitted
+    seq6_validation_rule         OK  steps=8   tokens=28123    peak_ctx=4582    stop=submitted
+
+{
+  "label": "sequence_full_replay_m2_react",
+  "tasks": 6,
+  "runs": 1,
+  "rows": 6,
+  "finished": true,
+  "success_rate": 0.833,
+  "total_prompt_tokens": 357560,
+  "total_completion_tokens": 10397,
+  "mean_steps": 11.5,
+  "wall_clock_s": 385.0,
+  "calls": 69,
+  "cache_hits": 0
+}
+results: /home/hp_narayan_wsl2_ubuntu/ASE_LAB_2/task2_long_term/results/runner_sequence_m2_off_run001_20261207_112940_733814.json

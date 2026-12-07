@@ -1,0 +1,85 @@
+{
+  "created": "20261207_112134_652115",
+  "suite": "sequence",
+  "tasks": 6,
+  "runs_per_mechanism": 2,
+  "mechanisms": [
+    "m0"
+  ],
+  "model": "openai.gpt-6-luna",
+  "mitigation": "off",
+  "cache_mode": "off",
+  "cache_disabled": true,
+  "runs": [
+    {
+      "mechanism": "m0",
+      "mitigation": "off",
+      "run_index": 1,
+      "model": "openai.gpt-6-luna",
+      "returncode": 0,
+      "command": [
+        "/home/hp_narayan_wsl2_ubuntu/ASE_LAB_2/.venv/bin/python",
+        "-m",
+        "mini_agent.runner",
+        "sequence",
+        "--memory",
+        "m0",
+        "--runs",
+        "1",
+        "--model",
+        "openai.gpt-6-luna",
+        "--extra-modules",
+        "task2_long_term/no_memory.py,task2_long_term/deterministic_memory.py,task2_long_term/model_mediated_memory.py",
+        "--run-dir",
+        "/home/hp_narayan_wsl2_ubuntu/ASE_LAB_2/task2_long_term/logs/sequence_m0_off_run001_20261207_112134_652115",
+        "--out",
+        "/home/hp_narayan_wsl2_ubuntu/ASE_LAB_2/task2_long_term/results/runner_sequence_m0_off_run001_20261207_112134_652115.json",
+        "--memory-options",
+        "{\"mitigation\": \"off\"}",
+        "--cache-mode",
+        "off"
+      ],
+      "runner_results": "results/runner_sequence_m0_off_run001_20261207_112134_652115.json",
+      "logs": "logs/sequence_m0_off_run001_20261207_112134_652115",
+      "run_directories": [
+        "logs/sequence_m0_off_run001_20261207_112134_652115/sequence_full_replay_m0_react_20261207_112134_run1"
+      ],
+      "memory_dump": null
+    },
+    {
+      "mechanism": "m0",
+      "mitigation": "off",
+      "run_index": 2,
+      "model": "openai.gpt-6-luna",
+      "returncode": 0,
+      "command": [
+        "/home/hp_narayan_wsl2_ubuntu/ASE_LAB_2/.venv/bin/python",
+        "-m",
+        "mini_agent.runner",
+        "sequence",
+        "--memory",
+        "m0",
+        "--runs",
+        "1",
+        "--model",
+        "openai.gpt-6-luna",
+        "--extra-modules",
+        "task2_long_term/no_memory.py,task2_long_term/deterministic_memory.py,task2_long_term/model_mediated_memory.py",
+        "--run-dir",
+        "/home/hp_narayan_wsl2_ubuntu/ASE_LAB_2/task2_long_term/logs/sequence_m0_off_run002_20261207_112134_652115",
+        "--out",
+        "/home/hp_narayan_wsl2_ubuntu/ASE_LAB_2/task2_long_term/results/runner_sequence_m0_off_run002_20261207_112134_652115.json",
+        "--memory-options",
+        "{\"mitigation\": \"off\"}",
+        "--cache-mode",
+        "off"
+      ],
+      "runner_results": "results/runner_sequence_m0_off_run002_20261207_112134_652115.json",
+      "logs": "logs/sequence_m0_off_run002_20261207_112134_652115",
+      "run_directories": [
+        "logs/sequence_m0_off_run002_20261207_112134_652115/sequence_full_replay_m0_react_20261207_112559_run1"
+      ],
+      "memory_dump": null
+    }
+  ]
+}
