@@ -1,0 +1,44 @@
+{
+  "task_id": "bench01_to_str_none",
+  "steps": 9,
+  "stop_reason": "submitted",
+  "submitted": "Updated `src/lumen/util/text.py` so `to_str(None)` returns an empty string while other values are still stringified. Added the requested root-level `repro_check.py`; it exited with code 1 before the fix and 0 afterward. `bash run_checks.sh` passed: 90 tests passed, 2 deselected, lint reported 0 problems.",
+  "wall_clock_s": 36.39,
+  "peak_context_tokens": 6475,
+  "prompt_tokens": 42809,
+  "completion_tokens": 1122,
+  "cached_prompt_tokens": 35674,
+  "calls": 9,
+  "cache_hits": 0,
+  "tool_calls": 16,
+  "tool_errors": 0,
+  "policy_stats": {},
+  "memory_stats": {},
+  "check": {
+    "success": true,
+    "hidden_ok": true,
+    "project_tests_ok": true,
+    "detail": "........................................................................ [ 80%]\n..................                                                       [100%]\n90 passed, 2 deselected in 0.11s\n"
+  },
+  "loop_stats": {
+    "thought_calls": 16,
+    "missing_thought": 0,
+    "thought_chars": 1632,
+    "attempts_used": 1,
+    "solved_on_attempt": 1,
+    "attempts": [
+      {
+        "attempt": 1,
+        "steps": 9,
+        "stop_reason": "submitted",
+        "submitted": true,
+        "tests_ok": true,
+        "repro_exists": true,
+        "repro_ok": true,
+        "passed": true,
+        "critique_chars": 0
+      }
+    ]
+  },
+  "success": true
+}

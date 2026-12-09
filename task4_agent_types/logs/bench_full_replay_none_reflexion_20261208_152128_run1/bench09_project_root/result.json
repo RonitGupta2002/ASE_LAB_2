@@ -1,0 +1,55 @@
+{
+  "task_id": "bench09_project_root",
+  "steps": 18,
+  "stop_reason": "submitted",
+  "submitted": "Fixed `project_root()` in `src/lumen/core/config.py` to discover `project.toml` rather than `pyproject.toml`. Added the required root-level `repro_check.py`: it exited 1 before the fix and 0 afterward. `./run_checks.sh` passed (90 passed, 2 deselected; lint reported 0 problems).",
+  "wall_clock_s": 49.48,
+  "peak_context_tokens": 6569,
+  "prompt_tokens": 76802,
+  "completion_tokens": 2831,
+  "cached_prompt_tokens": 63095,
+  "calls": 19,
+  "cache_hits": 0,
+  "tool_calls": 28,
+  "tool_errors": 0,
+  "policy_stats": {},
+  "memory_stats": {},
+  "check": {
+    "success": true,
+    "hidden_ok": true,
+    "project_tests_ok": true,
+    "detail": "........................................................................ [ 80%]\n..................                                                       [100%]\n90 passed, 2 deselected in 0.11s\n"
+  },
+  "loop_stats": {
+    "thought_calls": 28,
+    "missing_thought": 0,
+    "thought_chars": 3362,
+    "attempts_used": 2,
+    "solved_on_attempt": 2,
+    "attempts": [
+      {
+        "attempt": 1,
+        "steps": 10,
+        "stop_reason": "max_steps",
+        "submitted": false,
+        "tests_ok": true,
+        "repro_exists": true,
+        "repro_ok": true,
+        "passed": false,
+        "critique_chars": 569
+      },
+      {
+        "attempt": 2,
+        "steps": 8,
+        "stop_reason": "submitted",
+        "submitted": true,
+        "tests_ok": true,
+        "repro_exists": true,
+        "repro_ok": true,
+        "passed": true,
+        "critique_chars": 0
+      }
+    ]
+  },
+  "success": true
+}

@@ -1,0 +1,24 @@
+{
+  "task_id": "bench10_deprecated_decorator",
+  "steps": 7,
+  "stop_reason": "submitted",
+  "submitted": "Fixed the deprecated decorator to return the wrapped function\u2019s result instead of discarding it and returning None. This restores legacy helpers used by transforms. Verified with ./run_checks.sh: 90 passed, 2 deselected; lint passed.",
+  "wall_clock_s": 33.71,
+  "peak_context_tokens": 10023,
+  "prompt_tokens": 42786,
+  "completion_tokens": 643,
+  "cached_prompt_tokens": 32201,
+  "calls": 7,
+  "cache_hits": 0,
+  "tool_calls": 19,
+  "tool_errors": 0,
+  "policy_stats": {},
+  "memory_stats": {},
+  "check": {
+    "success": true,
+    "hidden_ok": true,
+    "project_tests_ok": true,
+    "detail": "........................................................................ [ 80%]\n..................                                                       [100%]\n90 passed, 2 deselected in 0.22s\n"
+  },
+  "success": true
+}

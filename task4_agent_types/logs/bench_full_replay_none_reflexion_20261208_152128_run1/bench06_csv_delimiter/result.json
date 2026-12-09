@@ -1,0 +1,44 @@
+{
+  "task_id": "bench06_csv_delimiter",
+  "steps": 10,
+  "stop_reason": "submitted",
+  "submitted": "Fixed `CsvSource` so an explicitly provided delimiter takes precedence over `project.toml`; configuration is used only when `delimiter` is `None`. Added the required root-level `repro_check.py`.\n\nVerified: repro exited 1 before the fix and 0 after it. `./run_checks.sh` passed (90 passed, 2 deselected; lint clean).",
+  "wall_clock_s": 23.31,
+  "peak_context_tokens": 5553,
+  "prompt_tokens": 41712,
+  "completion_tokens": 1327,
+  "cached_prompt_tokens": 35475,
+  "calls": 10,
+  "cache_hits": 0,
+  "tool_calls": 15,
+  "tool_errors": 0,
+  "policy_stats": {},
+  "memory_stats": {},
+  "check": {
+    "success": true,
+    "hidden_ok": true,
+    "project_tests_ok": true,
+    "detail": "........................................................................ [ 80%]\n..................                                                       [100%]\n90 passed, 2 deselected in 0.11s\n"
+  },
+  "loop_stats": {
+    "thought_calls": 15,
+    "missing_thought": 0,
+    "thought_chars": 1421,
+    "attempts_used": 1,
+    "solved_on_attempt": 1,
+    "attempts": [
+      {
+        "attempt": 1,
+        "steps": 10,
+        "stop_reason": "submitted",
+        "submitted": true,
+        "tests_ok": true,
+        "repro_exists": true,
+        "repro_ok": true,
+        "passed": true,
+        "critique_chars": 0
+      }
+    ]
+  },
+  "success": true
+}

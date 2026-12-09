@@ -134,3 +134,25 @@ error (e.g. the gateway stays down for many minutes) is recorded with `stop_reas
 - No agent frameworks (LangChain, LlamaIndex, agent SDKs). Plain Python plus what is here.
 - You may change `tools.py`, but say so in your README: it changes what your numbers mean.
 - Every group member must be able to explain every part of the submission.
+
+## Task 4 – Agent types (optional)
+
+Code, results and analysis are in [`task4_agent_types/`](task4_agent_types/README.md):
+
+- **Loops in `loops.py`:**
+  - `react_thought`: ReAct with a required `thought` argument on every tool call.
+  - `reflexion`: 3 attempts that split the 30-step budget, with a grounded evaluator (project tests plus an agent-written `repro_check.py`) and a written critique between attempts.
+  - The provided `react` loop is the act-only ablation.
+- **`aggregate.py`** builds the summary table.
+- **Runs:** each loop on `bench` with `openai.gpt-6-luna` and `openai.gpt-4o-mini`, 2 runs each, in WSL. Bench tasks always fail on native Windows because of the exec-bit project test.
+
+Results (pass@1):
+
+| Model | act-only | `react_thought` | `reflexion` |
+|---|---|---|---|
+| gpt-6-luna | 100 % | 100 % | 95 % |
+| gpt-4o-mini | 55 % | 50 % | 40 % |
+
+- **The model mattered far more than the loop.**
+- **The explicit thought did not raise the success rate.**
+- **Reflexion was the most expensive loop and never the best one.** Splitting the budget into 10-step attempts often made the agent run out of steps before submitting a fix that was already correct.

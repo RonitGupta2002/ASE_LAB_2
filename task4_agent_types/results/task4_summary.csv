@@ -1,0 +1,7 @@
+loop,model,runs,rows,successes,pass@1,pass@k,success_rate_by_feedback,mean_prompt_tokens,mean_completion_tokens,mean_steps,mean_wall_clock_s,total_cost_usd,cost_per_successful_task_usd,rows_by_solved_on_attempt,successful_later_attempt_classification
+react,openai.gpt-4o-mini,2,20,11,0.55,0.6,"{""failing-test"": 1.0, ""issue-only"": 0.4166666666666667, ""misleading"": 0.5}",39914.35,621.65,11.75,61.5945,0.07614045,0.006921859090909091,,
+react,openai.gpt-6-luna,2,20,20,1.0,1.0,"{""failing-test"": 1.0, ""issue-only"": 1.0, ""misleading"": 1.0}",30907.2,902.7,7.25,34.6575,0.02953977,0.0014769885,,
+react_thought,openai.gpt-4o-mini,2,20,10,0.5,0.7,"{""failing-test"": 0.75, ""issue-only"": 0.3333333333333333, ""misleading"": 0.75}",52645.95,980.75,10.25,69.8785,0.10058684999999999,0.010058685,,
+react_thought,openai.gpt-6-luna,2,20,20,1.0,1.0,"{""failing-test"": 1.0, ""issue-only"": 1.0, ""misleading"": 1.0}",30830.45,1150.2,7.3,27.348000000000003,0.03229297,0.0016146485,,
+reflexion,openai.gpt-4o-mini,2,20,8,0.4,0.5,"{""failing-test"": 0.5, ""issue-only"": 0.4166666666666667, ""misleading"": 0.25}",78795.45,2534.6,27.75,155.4285,0.17035994999999998,0.021294993749999998,"{""1"": 1, ""2"": 2, ""3"": 3, ""None"": 14}","{""out_of_budget"": 1, ""self_correction"": 3}"
+reflexion,openai.gpt-6-luna,2,20,19,0.95,1.0,"{""failing-test"": 1.0, ""issue-only"": 0.9166666666666666, ""misleading"": 1.0}",82232.25,3332.3,19.3,72.123,0.078551605,0.004134295,"{""1"": 10, ""2"": 1, ""3"": 1, ""None"": 8}","{""out_of_budget"": 2, ""self_correction"": 0}"

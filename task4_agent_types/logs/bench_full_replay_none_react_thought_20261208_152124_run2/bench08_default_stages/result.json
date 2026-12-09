@@ -1,0 +1,29 @@
+{
+  "task_id": "bench08_default_stages",
+  "steps": 9,
+  "stop_reason": "submitted",
+  "submitted": "Updated `Pipeline` to read the configured `pipeline.default_stages` key and to import built-in transforms before resolving those configured stages. Explicitly supplied stages remain unchanged. Verification: `./run_checks.sh` passed (90 passed, 2 deselected; lint clean).",
+  "wall_clock_s": 29.38,
+  "peak_context_tokens": 8508,
+  "prompt_tokens": 53331,
+  "completion_tokens": 2334,
+  "cached_prompt_tokens": 44168,
+  "calls": 9,
+  "cache_hits": 0,
+  "tool_calls": 19,
+  "tool_errors": 1,
+  "policy_stats": {},
+  "memory_stats": {},
+  "check": {
+    "success": true,
+    "hidden_ok": true,
+    "project_tests_ok": true,
+    "detail": "........................................................................ [ 80%]\n..................                                                       [100%]\n90 passed, 2 deselected in 0.19s\n"
+  },
+  "loop_stats": {
+    "thought_calls": 19,
+    "missing_thought": 0,
+    "thought_chars": 1920
+  },
+  "success": true
+}

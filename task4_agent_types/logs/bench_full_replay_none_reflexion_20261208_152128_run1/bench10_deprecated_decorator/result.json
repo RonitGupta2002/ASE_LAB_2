@@ -1,0 +1,66 @@
+{
+  "task_id": "bench10_deprecated_decorator",
+  "steps": 30,
+  "stop_reason": "submitted",
+  "submitted": "Fixed `deprecated` so its wrapper returns the wrapped function\u2019s result instead of discarding it. Added the required root-level `repro_check.py`; it exited 1 before the fix and 0 afterward. `./run_checks.sh` passed: 90 passed, 2 deselected, lint reported 0 problems.",
+  "wall_clock_s": 244.04,
+  "peak_context_tokens": 6006,
+  "prompt_tokens": 125107,
+  "completion_tokens": 6738,
+  "cached_prompt_tokens": 105795,
+  "calls": 32,
+  "cache_hits": 0,
+  "tool_calls": 44,
+  "tool_errors": 3,
+  "policy_stats": {},
+  "memory_stats": {},
+  "check": {
+    "success": true,
+    "hidden_ok": true,
+    "project_tests_ok": true,
+    "detail": "........................................................................ [ 80%]\n..................                                                       [100%]\n90 passed, 2 deselected in 0.11s\n"
+  },
+  "loop_stats": {
+    "thought_calls": 44,
+    "missing_thought": 0,
+    "thought_chars": 5335,
+    "attempts_used": 3,
+    "solved_on_attempt": 3,
+    "attempts": [
+      {
+        "attempt": 1,
+        "steps": 10,
+        "stop_reason": "max_steps",
+        "submitted": false,
+        "tests_ok": true,
+        "repro_exists": true,
+        "repro_ok": true,
+        "passed": false,
+        "critique_chars": 491
+      },
+      {
+        "attempt": 2,
+        "steps": 10,
+        "stop_reason": "max_steps",
+        "submitted": false,
+        "tests_ok": true,
+        "repro_exists": true,
+        "repro_ok": true,
+        "passed": false,
+        "critique_chars": 507
+      },
+      {
+        "attempt": 3,
+        "steps": 10,
+        "stop_reason": "submitted",
+        "submitted": true,
+        "tests_ok": true,
+        "repro_exists": true,
+        "repro_ok": true,
+        "passed": true,
+        "critique_chars": 0
+      }
+    ]
+  },
+  "success": true
+}

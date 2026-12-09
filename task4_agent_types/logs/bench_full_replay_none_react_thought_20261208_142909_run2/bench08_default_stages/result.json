@@ -1,0 +1,29 @@
+{
+  "task_id": "bench08_default_stages",
+  "steps": 9,
+  "stop_reason": "submitted",
+  "submitted": "Fixed the default stage retrieval in the Pipeline class to use the correct configuration key from project.toml. Updated the key from 'pipeline.default_stage' to 'pipeline.default_stages'.",
+  "wall_clock_s": 79.82,
+  "peak_context_tokens": 5021,
+  "prompt_tokens": 25588,
+  "completion_tokens": 527,
+  "cached_prompt_tokens": 19968,
+  "calls": 9,
+  "cache_hits": 0,
+  "tool_calls": 9,
+  "tool_errors": 0,
+  "policy_stats": {},
+  "memory_stats": {},
+  "check": {
+    "success": true,
+    "hidden_ok": true,
+    "project_tests_ok": true,
+    "detail": "........................................................................ [ 80%]\n..................                                                       [100%]\n90 passed, 2 deselected in 0.26s\n"
+  },
+  "loop_stats": {
+    "thought_calls": 9,
+    "missing_thought": 0,
+    "thought_chars": 1246
+  },
+  "success": true
+}

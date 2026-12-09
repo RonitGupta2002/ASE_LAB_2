@@ -1,0 +1,29 @@
+{
+  "task_id": "bench03_negative_amounts",
+  "steps": 7,
+  "stop_reason": "submitted",
+  "submitted": "Fixed negative amount handling in `src/lumen/util/money.py`. `to_cents` now applies the sign to the full parsed amount, including refunds below one euro, and `format_cents` formats negative cents with an explicit minus sign and absolute magnitude. Verification: `./run_checks.sh` passed (90 passed, 2 deselected; lint clean).",
+  "wall_clock_s": 22.59,
+  "peak_context_tokens": 4217,
+  "prompt_tokens": 19444,
+  "completion_tokens": 1699,
+  "cached_prompt_tokens": 14735,
+  "calls": 7,
+  "cache_hits": 0,
+  "tool_calls": 7,
+  "tool_errors": 0,
+  "policy_stats": {},
+  "memory_stats": {},
+  "check": {
+    "success": true,
+    "hidden_ok": true,
+    "project_tests_ok": true,
+    "detail": "........................................................................ [ 80%]\n..................                                                       [100%]\n90 passed, 2 deselected in 0.21s\n"
+  },
+  "loop_stats": {
+    "thought_calls": 7,
+    "missing_thought": 0,
+    "thought_chars": 967
+  },
+  "success": true
+}

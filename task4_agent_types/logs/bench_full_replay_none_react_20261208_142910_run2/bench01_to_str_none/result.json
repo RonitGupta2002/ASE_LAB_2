@@ -1,0 +1,24 @@
+{
+  "task_id": "bench01_to_str_none",
+  "steps": 16,
+  "stop_reason": "submitted",
+  "submitted": "Changes made to the `to_str` function in `src/lumen/util/text.py` to convert None to an empty string.",
+  "wall_clock_s": 73.0,
+  "peak_context_tokens": 8628,
+  "prompt_tokens": 65906,
+  "completion_tokens": 1098,
+  "cached_prompt_tokens": 56704,
+  "calls": 16,
+  "cache_hits": 0,
+  "tool_calls": 16,
+  "tool_errors": 0,
+  "policy_stats": {},
+  "memory_stats": {},
+  "check": {
+    "success": true,
+    "hidden_ok": true,
+    "project_tests_ok": true,
+    "detail": "........................................................................ [ 80%]\n..................                                                       [100%]\n90 passed, 2 deselected in 0.25s\n"
+  },
+  "success": true
+}

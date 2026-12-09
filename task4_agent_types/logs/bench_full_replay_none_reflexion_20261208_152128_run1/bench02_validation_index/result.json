@@ -1,0 +1,66 @@
+{
+  "task_id": "bench02_validation_index",
+  "steps": 30,
+  "stop_reason": "max_steps",
+  "submitted": null,
+  "wall_clock_s": 114.02,
+  "peak_context_tokens": 7619,
+  "prompt_tokens": 132403,
+  "completion_tokens": 5573,
+  "cached_prompt_tokens": 112316,
+  "calls": 32,
+  "cache_hits": 0,
+  "tool_calls": 46,
+  "tool_errors": 1,
+  "policy_stats": {},
+  "memory_stats": {},
+  "check": {
+    "success": true,
+    "hidden_ok": true,
+    "project_tests_ok": true,
+    "detail": "........................................................................ [ 80%]\n..................                                                       [100%]\n90 passed, 2 deselected in 0.11s\n"
+  },
+  "loop_stats": {
+    "thought_calls": 46,
+    "missing_thought": 0,
+    "thought_chars": 5086,
+    "attempts_used": 3,
+    "solved_on_attempt": null,
+    "attempts": [
+      {
+        "attempt": 1,
+        "steps": 10,
+        "stop_reason": "max_steps",
+        "submitted": false,
+        "tests_ok": false,
+        "repro_exists": true,
+        "repro_ok": true,
+        "passed": false,
+        "critique_chars": 546
+      },
+      {
+        "attempt": 2,
+        "steps": 10,
+        "stop_reason": "max_steps",
+        "submitted": false,
+        "tests_ok": true,
+        "repro_exists": true,
+        "repro_ok": true,
+        "passed": false,
+        "critique_chars": 547
+      },
+      {
+        "attempt": 3,
+        "steps": 10,
+        "stop_reason": "max_steps",
+        "submitted": false,
+        "tests_ok": true,
+        "repro_exists": true,
+        "repro_ok": true,
+        "passed": false,
+        "critique_chars": 0
+      }
+    ]
+  },
+  "success": true
+}

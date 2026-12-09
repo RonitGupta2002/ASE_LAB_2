@@ -1,0 +1,29 @@
+{
+  "task_id": "bench07_parse_loose",
+  "steps": 8,
+  "stop_reason": "submitted",
+  "submitted": "Fixed `parse_loose` in `src/lumen/util/dates.py`: dotted DD.MM.YYYY dates now pass the month and day to `date()` in the correct order. Project checks passed: 90 tests passed, 2 deselected, and lint reported 0 problems.",
+  "wall_clock_s": 15.18,
+  "peak_context_tokens": 3946,
+  "prompt_tokens": 21140,
+  "completion_tokens": 537,
+  "cached_prompt_tokens": 16690,
+  "calls": 8,
+  "cache_hits": 0,
+  "tool_calls": 8,
+  "tool_errors": 0,
+  "policy_stats": {},
+  "memory_stats": {},
+  "check": {
+    "success": true,
+    "hidden_ok": true,
+    "project_tests_ok": true,
+    "detail": "........................................................................ [ 80%]\n..................                                                       [100%]\n90 passed, 2 deselected in 0.21s\n"
+  },
+  "loop_stats": {
+    "thought_calls": 8,
+    "missing_thought": 0,
+    "thought_chars": 1138
+  },
+  "success": true
+}

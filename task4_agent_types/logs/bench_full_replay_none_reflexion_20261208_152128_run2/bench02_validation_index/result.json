@@ -1,0 +1,44 @@
+{
+  "task_id": "bench02_validation_index",
+  "steps": 10,
+  "stop_reason": "submitted",
+  "submitted": "Fixed the off-by-one error in `validate_all` so missing-field messages report the correct record index. Added `repro_check.py` at the repository root; it failed before the fix and passes now. Verification: `python repro_check.py` passes, and `./run_checks.sh` reports 90 passed, 2 deselected, with lint clean.",
+  "wall_clock_s": 25.79,
+  "peak_context_tokens": 5688,
+  "prompt_tokens": 42909,
+  "completion_tokens": 1171,
+  "cached_prompt_tokens": 36581,
+  "calls": 10,
+  "cache_hits": 0,
+  "tool_calls": 14,
+  "tool_errors": 0,
+  "policy_stats": {},
+  "memory_stats": {},
+  "check": {
+    "success": true,
+    "hidden_ok": true,
+    "project_tests_ok": true,
+    "detail": "........................................................................ [ 80%]\n..................                                                       [100%]\n90 passed, 2 deselected in 0.11s\n"
+  },
+  "loop_stats": {
+    "thought_calls": 14,
+    "missing_thought": 0,
+    "thought_chars": 1560,
+    "attempts_used": 1,
+    "solved_on_attempt": 1,
+    "attempts": [
+      {
+        "attempt": 1,
+        "steps": 10,
+        "stop_reason": "submitted",
+        "submitted": true,
+        "tests_ok": true,
+        "repro_exists": true,
+        "repro_ok": true,
+        "passed": true,
+        "critique_chars": 0
+      }
+    ]
+  },
+  "success": true
+}

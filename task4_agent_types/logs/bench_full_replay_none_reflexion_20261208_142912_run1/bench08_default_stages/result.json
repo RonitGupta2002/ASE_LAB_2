@@ -1,0 +1,66 @@
+{
+  "task_id": "bench08_default_stages",
+  "steps": 30,
+  "stop_reason": "max_steps",
+  "submitted": null,
+  "wall_clock_s": 206.17,
+  "peak_context_tokens": 4672,
+  "prompt_tokens": 77367,
+  "completion_tokens": 2746,
+  "cached_prompt_tokens": 63616,
+  "calls": 32,
+  "cache_hits": 0,
+  "tool_calls": 30,
+  "tool_errors": 3,
+  "policy_stats": {},
+  "memory_stats": {},
+  "check": {
+    "success": false,
+    "hidden_ok": false,
+    "project_tests_ok": true,
+    "detail": "st_default_stages_are_used():\n        pipeline = Pipeline()\n>       assert [stage.registry_name for stage in pipeline.stages] == [\"scale_value\", \"clip_min_score\"]\nE       AssertionError: assert [] == ['scale_value...ip_min_score']\nE         \nE         Right contains 2 more items, first extra item: 'scale_value'\nE         Use -v to get more diff\n\ntests/hidden/test_bench08_default_stages.py:7: AssertionError\n=========================== short test summary info ============================\nFAILED tests/hidden/test_bench08_default_stages.py::test_default_stages_are_used\n1 failed, 1 passed in 0.07s\n"
+  },
+  "loop_stats": {
+    "thought_calls": 30,
+    "missing_thought": 0,
+    "thought_chars": 3559,
+    "attempts_used": 3,
+    "solved_on_attempt": null,
+    "attempts": [
+      {
+        "attempt": 1,
+        "steps": 10,
+        "stop_reason": "max_steps",
+        "submitted": false,
+        "tests_ok": true,
+        "repro_exists": true,
+        "repro_ok": false,
+        "passed": false,
+        "critique_chars": 879
+      },
+      {
+        "attempt": 2,
+        "steps": 10,
+        "stop_reason": "max_steps",
+        "submitted": false,
+        "tests_ok": true,
+        "repro_exists": true,
+        "repro_ok": false,
+        "passed": false,
+        "critique_chars": 852
+      },
+      {
+        "attempt": 3,
+        "steps": 10,
+        "stop_reason": "max_steps",
+        "submitted": false,
+        "tests_ok": true,
+        "repro_exists": true,
+        "repro_ok": false,
+        "passed": false,
+        "critique_chars": 0
+      }
+    ]
+  },
+  "success": false
+}

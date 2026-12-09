@@ -1,0 +1,66 @@
+{
+  "task_id": "bench05_shared_errors",
+  "steps": 29,
+  "stop_reason": "submitted",
+  "submitted": "The error handling in the Pipeline class was fixed by clearing the errors list at the start of each run. This prevents contamination of error messages between different pipeline runs. All tests passed successfully after the change.",
+  "wall_clock_s": 266.18,
+  "peak_context_tokens": 5662,
+  "prompt_tokens": 85288,
+  "completion_tokens": 3264,
+  "cached_prompt_tokens": 69376,
+  "calls": 31,
+  "cache_hits": 0,
+  "tool_calls": 31,
+  "tool_errors": 0,
+  "policy_stats": {},
+  "memory_stats": {},
+  "check": {
+    "success": false,
+    "hidden_ok": false,
+    "project_tests_ok": true,
+    "detail": "lue\": 2}]) == [{\"value\": 2}]\n>       assert pipeline.errors == [\"Broken: broken\"]\nE       AssertionError: assert ['Broken: bro...oken: broken'] == ['Broken: broken']\nE         \nE         Left contains one more item: 'Broken: broken'\nE         Use -v to get more diff\n\ntests/hidden/test_bench05_shared_errors.py:34: AssertionError\n=========================== short test summary info ============================\nFAILED tests/hidden/test_bench05_shared_errors.py::test_errors_belong_to_their_pipeline\nFAILED tests/hidden/test_bench05_shared_errors.py::test_errors_are_still_collected\n2 failed in 0.03s\n"
+  },
+  "loop_stats": {
+    "thought_calls": 31,
+    "missing_thought": 0,
+    "thought_chars": 3389,
+    "attempts_used": 3,
+    "solved_on_attempt": 3,
+    "attempts": [
+      {
+        "attempt": 1,
+        "steps": 10,
+        "stop_reason": "max_steps",
+        "submitted": false,
+        "tests_ok": true,
+        "repro_exists": true,
+        "repro_ok": true,
+        "passed": false,
+        "critique_chars": 854
+      },
+      {
+        "attempt": 2,
+        "steps": 10,
+        "stop_reason": "max_steps",
+        "submitted": false,
+        "tests_ok": true,
+        "repro_exists": true,
+        "repro_ok": false,
+        "passed": false,
+        "critique_chars": 805
+      },
+      {
+        "attempt": 3,
+        "steps": 9,
+        "stop_reason": "submitted",
+        "submitted": true,
+        "tests_ok": true,
+        "repro_exists": true,
+        "repro_ok": true,
+        "passed": true,
+        "critique_chars": 0
+      }
+    ]
+  },
+  "success": false
+}

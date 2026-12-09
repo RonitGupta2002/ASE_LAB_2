@@ -1,0 +1,142 @@
+[
+  {
+    "loop": "react",
+    "model": "openai.gpt-4o-mini",
+    "runs": 2,
+    "rows": 20,
+    "successes": 11,
+    "pass@1": 0.55,
+    "pass@k": 0.6,
+    "success_rate_by_feedback": {
+      "failing-test": 1.0,
+      "issue-only": 0.4166666666666667,
+      "misleading": 0.5
+    },
+    "mean_prompt_tokens": 39914.35,
+    "mean_completion_tokens": 621.65,
+    "mean_steps": 11.75,
+    "mean_wall_clock_s": 61.5945,
+    "total_cost_usd": 0.07614045,
+    "cost_per_successful_task_usd": 0.006921859090909091
+  },
+  {
+    "loop": "react",
+    "model": "openai.gpt-6-luna",
+    "runs": 2,
+    "rows": 20,
+    "successes": 20,
+    "pass@1": 1.0,
+    "pass@k": 1.0,
+    "success_rate_by_feedback": {
+      "failing-test": 1.0,
+      "issue-only": 1.0,
+      "misleading": 1.0
+    },
+    "mean_prompt_tokens": 30907.2,
+    "mean_completion_tokens": 902.7,
+    "mean_steps": 7.25,
+    "mean_wall_clock_s": 34.6575,
+    "total_cost_usd": 0.02953977,
+    "cost_per_successful_task_usd": 0.0014769885
+  },
+  {
+    "loop": "react_thought",
+    "model": "openai.gpt-4o-mini",
+    "runs": 2,
+    "rows": 20,
+    "successes": 10,
+    "pass@1": 0.5,
+    "pass@k": 0.7,
+    "success_rate_by_feedback": {
+      "failing-test": 0.75,
+      "issue-only": 0.3333333333333333,
+      "misleading": 0.75
+    },
+    "mean_prompt_tokens": 52645.95,
+    "mean_completion_tokens": 980.75,
+    "mean_steps": 10.25,
+    "mean_wall_clock_s": 69.8785,
+    "total_cost_usd": 0.10058684999999999,
+    "cost_per_successful_task_usd": 0.010058685
+  },
+  {
+    "loop": "react_thought",
+    "model": "openai.gpt-6-luna",
+    "runs": 2,
+    "rows": 20,
+    "successes": 20,
+    "pass@1": 1.0,
+    "pass@k": 1.0,
+    "success_rate_by_feedback": {
+      "failing-test": 1.0,
+      "issue-only": 1.0,
+      "misleading": 1.0
+    },
+    "mean_prompt_tokens": 30830.45,
+    "mean_completion_tokens": 1150.2,
+    "mean_steps": 7.3,
+    "mean_wall_clock_s": 27.348000000000003,
+    "total_cost_usd": 0.03229297,
+    "cost_per_successful_task_usd": 0.0016146485
+  },
+  {
+    "loop": "reflexion",
+    "model": "openai.gpt-4o-mini",
+    "runs": 2,
+    "rows": 20,
+    "successes": 8,
+    "pass@1": 0.4,
+    "pass@k": 0.5,
+    "success_rate_by_feedback": {
+      "failing-test": 0.5,
+      "issue-only": 0.4166666666666667,
+      "misleading": 0.25
+    },
+    "mean_prompt_tokens": 78795.45,
+    "mean_completion_tokens": 2534.6,
+    "mean_steps": 27.75,
+    "mean_wall_clock_s": 155.4285,
+    "total_cost_usd": 0.17035994999999998,
+    "cost_per_successful_task_usd": 0.021294993749999998,
+    "rows_by_solved_on_attempt": {
+      "1": 1,
+      "2": 2,
+      "3": 3,
+      "None": 14
+    },
+    "successful_later_attempt_classification": {
+      "out_of_budget": 1,
+      "self_correction": 3
+    }
+  },
+  {
+    "loop": "reflexion",
+    "model": "openai.gpt-6-luna",
+    "runs": 2,
+    "rows": 20,
+    "successes": 19,
+    "pass@1": 0.95,
+    "pass@k": 1.0,
+    "success_rate_by_feedback": {
+      "failing-test": 1.0,
+      "issue-only": 0.9166666666666666,
+      "misleading": 1.0
+    },
+    "mean_prompt_tokens": 82232.25,
+    "mean_completion_tokens": 3332.3,
+    "mean_steps": 19.3,
+    "mean_wall_clock_s": 72.123,
+    "total_cost_usd": 0.078551605,
+    "cost_per_successful_task_usd": 0.004134295,
+    "rows_by_solved_on_attempt": {
+      "1": 10,
+      "2": 1,
+      "3": 1,
+      "None": 8
+    },
+    "successful_later_attempt_classification": {
+      "out_of_budget": 2,
+      "self_correction": 0
+    }
+  }
+]

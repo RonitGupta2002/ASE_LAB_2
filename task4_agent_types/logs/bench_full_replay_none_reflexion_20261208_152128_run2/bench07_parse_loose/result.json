@@ -1,0 +1,44 @@
+{
+  "task_id": "bench07_parse_loose",
+  "steps": 10,
+  "stop_reason": "submitted",
+  "submitted": "Fixed `parse_loose` in `src/lumen/util/dates.py`: the German `DD.MM.YYYY` branch passed day and month in reverse order to `date()`. Added the requested root-level `repro_check.py`; it exited 1 before the fix and 0 afterward.\n\nVerification: `python repro_check.py` passed, and `./run_checks.sh` passed (90 tests, lint clean).",
+  "wall_clock_s": 25.74,
+  "peak_context_tokens": 4933,
+  "prompt_tokens": 35187,
+  "completion_tokens": 1006,
+  "cached_prompt_tokens": 29600,
+  "calls": 10,
+  "cache_hits": 0,
+  "tool_calls": 13,
+  "tool_errors": 0,
+  "policy_stats": {},
+  "memory_stats": {},
+  "check": {
+    "success": true,
+    "hidden_ok": true,
+    "project_tests_ok": true,
+    "detail": "........................................................................ [ 80%]\n..................                                                       [100%]\n90 passed, 2 deselected in 0.12s\n"
+  },
+  "loop_stats": {
+    "thought_calls": 13,
+    "missing_thought": 0,
+    "thought_chars": 1424,
+    "attempts_used": 1,
+    "solved_on_attempt": 1,
+    "attempts": [
+      {
+        "attempt": 1,
+        "steps": 10,
+        "stop_reason": "submitted",
+        "submitted": true,
+        "tests_ok": true,
+        "repro_exists": true,
+        "repro_ok": true,
+        "passed": true,
+        "critique_chars": 0
+      }
+    ]
+  },
+  "success": true
+}

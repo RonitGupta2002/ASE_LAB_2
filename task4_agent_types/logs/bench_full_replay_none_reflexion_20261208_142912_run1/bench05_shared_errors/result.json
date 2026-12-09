@@ -1,0 +1,66 @@
+{
+  "task_id": "bench05_shared_errors",
+  "steps": 30,
+  "stop_reason": "max_steps",
+  "submitted": null,
+  "wall_clock_s": 146.45,
+  "peak_context_tokens": 4378,
+  "prompt_tokens": 80375,
+  "completion_tokens": 2263,
+  "cached_prompt_tokens": 66176,
+  "calls": 32,
+  "cache_hits": 0,
+  "tool_calls": 30,
+  "tool_errors": 0,
+  "policy_stats": {},
+  "memory_stats": {},
+  "check": {
+    "success": false,
+    "hidden_ok": false,
+    "project_tests_ok": true,
+    "detail": "e(stages=[Broken()], fail_fast=False)\n        failing.run([{\"value\": 1}])\n        clean = Pipeline(stages=[Fine()], fail_fast=False)\n        assert clean.run([{\"value\": 1}]) == [{\"value\": 1}]\n>       assert clean.errors == []\nE       assert None == []\nE        +  where None = <lumen.core.pipeline.Pipeline object at 0x7e85ce86d6d0>.errors\n\ntests/hidden/test_bench05_shared_errors.py:27: AssertionError\n=========================== short test summary info ============================\nFAILED tests/hidden/test_bench05_shared_errors.py::test_errors_belong_to_their_pipeline\n1 failed, 1 passed in 0.02s\n"
+  },
+  "loop_stats": {
+    "thought_calls": 29,
+    "missing_thought": 1,
+    "thought_chars": 3574,
+    "attempts_used": 3,
+    "solved_on_attempt": null,
+    "attempts": [
+      {
+        "attempt": 1,
+        "steps": 10,
+        "stop_reason": "max_steps",
+        "submitted": false,
+        "tests_ok": true,
+        "repro_exists": true,
+        "repro_ok": true,
+        "passed": false,
+        "critique_chars": 699
+      },
+      {
+        "attempt": 2,
+        "steps": 10,
+        "stop_reason": "max_steps",
+        "submitted": false,
+        "tests_ok": true,
+        "repro_exists": false,
+        "repro_ok": false,
+        "passed": false,
+        "critique_chars": 887
+      },
+      {
+        "attempt": 3,
+        "steps": 10,
+        "stop_reason": "max_steps",
+        "submitted": false,
+        "tests_ok": true,
+        "repro_exists": true,
+        "repro_ok": true,
+        "passed": false,
+        "critique_chars": 0
+      }
+    ]
+  },
+  "success": false
+}

@@ -1,0 +1,26 @@
+{
+  "task_id": "bench05_shared_errors",
+  "steps": 13,
+  "stop_reason": "submitted",
+  "submitted": [
+    "Changed the `errors` list from a class variable to an instance variable in `src/lumen/core/pipeline.py` to prevent shared state issues across pipeline runs."
+  ],
+  "wall_clock_s": 135.39,
+  "peak_context_tokens": 6984,
+  "prompt_tokens": 54653,
+  "completion_tokens": 672,
+  "cached_prompt_tokens": 47104,
+  "calls": 13,
+  "cache_hits": 0,
+  "tool_calls": 13,
+  "tool_errors": 0,
+  "policy_stats": {},
+  "memory_stats": {},
+  "check": {
+    "success": false,
+    "hidden_ok": false,
+    "project_tests_ok": true,
+    "detail": "y(current)\n            except LumenError as exc:\n                if self.fail_fast:\n                    raise\n>               self.errors.append(f\"{type(stage).__name__}: {exc}\")\n                ^^^^^^^^^^^\nE               AttributeError: 'Pipeline' object has no attribute 'errors'\n\nsrc/lumen/core/pipeline.py:33: AttributeError\n=========================== short test summary info ============================\nFAILED tests/hidden/test_bench05_shared_errors.py::test_errors_belong_to_their_pipeline\nFAILED tests/hidden/test_bench05_shared_errors.py::test_errors_are_still_collected\n2 failed in 0.08s\n"
+  },
+  "success": false
+}

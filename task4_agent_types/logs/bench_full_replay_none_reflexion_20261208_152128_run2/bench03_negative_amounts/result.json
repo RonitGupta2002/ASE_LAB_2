@@ -1,0 +1,44 @@
+{
+  "task_id": "bench03_negative_amounts",
+  "steps": 10,
+  "stop_reason": "submitted",
+  "submitted": "Fixed negative amount handling in `src/lumen/util/money.py`: parsing now applies the negative sign to the entire amount, including refunds smaller than one euro, and formatting derives the euro and cent components from the absolute value to avoid floor-division errors. Added root-level `repro_check.py`; it exited with code 1 before the fix and code 0 afterward. `./run_checks.sh` passes (90 passed, 2 deselected; lint clean).",
+  "wall_clock_s": 30.66,
+  "peak_context_tokens": 5125,
+  "prompt_tokens": 37584,
+  "completion_tokens": 1988,
+  "cached_prompt_tokens": 31797,
+  "calls": 10,
+  "cache_hits": 0,
+  "tool_calls": 13,
+  "tool_errors": 0,
+  "policy_stats": {},
+  "memory_stats": {},
+  "check": {
+    "success": true,
+    "hidden_ok": true,
+    "project_tests_ok": true,
+    "detail": "........................................................................ [ 80%]\n..................                                                       [100%]\n90 passed, 2 deselected in 0.11s\n"
+  },
+  "loop_stats": {
+    "thought_calls": 13,
+    "missing_thought": 0,
+    "thought_chars": 1817,
+    "attempts_used": 1,
+    "solved_on_attempt": 1,
+    "attempts": [
+      {
+        "attempt": 1,
+        "steps": 10,
+        "stop_reason": "submitted",
+        "submitted": true,
+        "tests_ok": true,
+        "repro_exists": true,
+        "repro_ok": true,
+        "passed": true,
+        "critique_chars": 0
+      }
+    ]
+  },
+  "success": true
+}

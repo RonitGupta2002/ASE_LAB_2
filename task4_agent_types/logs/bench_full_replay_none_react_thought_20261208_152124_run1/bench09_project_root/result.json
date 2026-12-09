@@ -1,0 +1,29 @@
+{
+  "task_id": "bench09_project_root",
+  "steps": 6,
+  "stop_reason": "submitted",
+  "submitted": "Fixed project-root discovery in `src/lumen/core/config.py` to detect the repository\u2019s `project.toml` marker instead of `pyproject.toml`. Validation can now load the project configuration. `./run_checks.sh` passes: 90 passed, 2 deselected, and lint reports 0 problems.",
+  "wall_clock_s": 16.07,
+  "peak_context_tokens": 5569,
+  "prompt_tokens": 22009,
+  "completion_tokens": 770,
+  "cached_prompt_tokens": 15884,
+  "calls": 6,
+  "cache_hits": 0,
+  "tool_calls": 12,
+  "tool_errors": 0,
+  "policy_stats": {},
+  "memory_stats": {},
+  "check": {
+    "success": true,
+    "hidden_ok": true,
+    "project_tests_ok": true,
+    "detail": "........................................................................ [ 80%]\n..................                                                       [100%]\n90 passed, 2 deselected in 0.21s\n"
+  },
+  "loop_stats": {
+    "thought_calls": 12,
+    "missing_thought": 0,
+    "thought_chars": 966
+  },
+  "success": true
+}

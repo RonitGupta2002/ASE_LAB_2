@@ -1,0 +1,26 @@
+{
+  "task_id": "bench02_validation_index",
+  "steps": 13,
+  "stop_reason": "submitted",
+  "submitted": [
+    "Fixed validation index reporting in src/lumen/validation/rules.py by aligning expected output with error message logic, ensuring all tests now pass."
+  ],
+  "wall_clock_s": 51.57,
+  "peak_context_tokens": 5562,
+  "prompt_tokens": 35587,
+  "completion_tokens": 1176,
+  "cached_prompt_tokens": 28416,
+  "calls": 13,
+  "cache_hits": 0,
+  "tool_calls": 13,
+  "tool_errors": 2,
+  "policy_stats": {},
+  "memory_stats": {},
+  "check": {
+    "success": true,
+    "hidden_ok": true,
+    "project_tests_ok": true,
+    "detail": "........................................................................ [ 80%]\n..................                                                       [100%]\n90 passed, 2 deselected in 0.45s\n"
+  },
+  "success": true
+}

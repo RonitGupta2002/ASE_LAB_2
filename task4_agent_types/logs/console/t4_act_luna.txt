@@ -1,0 +1,38 @@
+  run 1/2 -> runs/t4_act_luna/bench_full_replay_none_react_20261208_152126_run1
+    bench01_to_str_none          OK  steps=6   tokens=21972    peak_ctx=5461    stop=submitted
+    bench02_validation_index     OK  steps=6   tokens=21417    peak_ctx=5294    stop=submitted
+    bench03_negative_amounts     OK  steps=7   tokens=18437    peak_ctx=3737    stop=submitted
+    bench04_thousands_sep        OK  steps=8   tokens=36507    peak_ctx=6208    stop=submitted
+    bench05_shared_errors        OK  steps=6   tokens=21366    peak_ctx=5353    stop=submitted
+    bench06_csv_delimiter        OK  steps=6   tokens=19078    peak_ctx=4488    stop=submitted
+    bench07_parse_loose          OK  steps=5   tokens=12161    peak_ctx=3439    stop=submitted
+    bench08_default_stages       OK  steps=12  tokens=88689    peak_ctx=9618    stop=submitted
+    bench09_project_root         OK  steps=7   tokens=32628    peak_ctx=7150    stop=submitted
+    bench10_deprecated_decorator OK  steps=7   tokens=33839    peak_ctx=7490    stop=submitted
+  run 2/2 -> runs/t4_act_luna/bench_full_replay_none_react_20261208_152126_run2
+    bench01_to_str_none          OK  steps=6   tokens=25917    peak_ctx=6397    stop=submitted
+    bench02_validation_index     OK  steps=7   tokens=25732    peak_ctx=5173    stop=submitted
+    bench03_negative_amounts     OK  steps=9   tokens=31378    peak_ctx=4660    stop=submitted
+    bench04_thousands_sep        OK  steps=9   tokens=39756    peak_ctx=5725    stop=submitted
+    bench05_shared_errors        OK  steps=6   tokens=21822    peak_ctx=5381    stop=submitted
+    bench06_csv_delimiter        OK  steps=6   tokens=20321    peak_ctx=4758    stop=submitted
+    bench07_parse_loose          OK  steps=5   tokens=12154    peak_ctx=3433    stop=submitted
+    bench08_default_stages       OK  steps=13  tokens=83731    peak_ctx=8428    stop=submitted
+    bench09_project_root         OK  steps=7   tokens=25864    peak_ctx=5342    stop=submitted
+    bench10_deprecated_decorator OK  steps=7   tokens=43429    peak_ctx=10023   stop=submitted
+
+{
+  "label": "bench_full_replay_none_react",
+  "tasks": 10,
+  "runs": 2,
+  "rows": 20,
+  "finished": true,
+  "success_rate": 1.0,
+  "total_prompt_tokens": 618144,
+  "total_completion_tokens": 18054,
+  "mean_steps": 7.25,
+  "wall_clock_s": 711.1,
+  "calls": 145,
+  "cache_hits": 0
+}
+results: /home/vaibhavd/ase_lab2/results/bench_full_replay_none_react_20261208_152126.json

@@ -1,0 +1,66 @@
+{
+  "task_id": "bench10_deprecated_decorator",
+  "steps": 30,
+  "stop_reason": "max_steps",
+  "submitted": null,
+  "wall_clock_s": 140.23,
+  "peak_context_tokens": 6412,
+  "prompt_tokens": 95262,
+  "completion_tokens": 3283,
+  "cached_prompt_tokens": 74496,
+  "calls": 32,
+  "cache_hits": 0,
+  "tool_calls": 35,
+  "tool_errors": 3,
+  "policy_stats": {},
+  "memory_stats": {},
+  "check": {
+    "success": false,
+    "hidden_ok": false,
+    "project_tests_ok": false,
+    "detail": "URES ===================================\n______________ test_deprecated_functions_still_return_their_value ______________\n\n    def test_deprecated_functions_still_return_their_value():\n>       assert coerce({\"a\": 1}) == {\"a\": \"1\"}\nE       AssertionError: assert None == {'a': '1'}\nE        +  where None = coerce({'a': 1})\n\ntests/hidden/test_bench10_deprecated_decorator.py:6: AssertionError\n=========================== short test summary info ============================\nFAILED tests/hidden/test_bench10_deprecated_decorator.py::test_deprecated_functions_still_return_their_value\n1 failed in 0.02s\n"
+  },
+  "loop_stats": {
+    "thought_calls": 35,
+    "missing_thought": 0,
+    "thought_chars": 4199,
+    "attempts_used": 3,
+    "solved_on_attempt": null,
+    "attempts": [
+      {
+        "attempt": 1,
+        "steps": 10,
+        "stop_reason": "max_steps",
+        "submitted": false,
+        "tests_ok": false,
+        "repro_exists": false,
+        "repro_ok": false,
+        "passed": false,
+        "critique_chars": 904
+      },
+      {
+        "attempt": 2,
+        "steps": 10,
+        "stop_reason": "max_steps",
+        "submitted": false,
+        "tests_ok": false,
+        "repro_exists": true,
+        "repro_ok": false,
+        "passed": false,
+        "critique_chars": 711
+      },
+      {
+        "attempt": 3,
+        "steps": 10,
+        "stop_reason": "max_steps",
+        "submitted": false,
+        "tests_ok": false,
+        "repro_exists": true,
+        "repro_ok": false,
+        "passed": false,
+        "critique_chars": 0
+      }
+    ]
+  },
+  "success": false
+}

@@ -1,0 +1,1 @@
+The 'parse_loose' function in 'src/lumen/util/dates.py' is mixing up the day and month when parsing dates in the German format (DD.MM.YYYY). The current implementation parses the day as the year and month as the day, causing incorrect date interpretation. I plan to fix this by swapping the day and month in line 21.

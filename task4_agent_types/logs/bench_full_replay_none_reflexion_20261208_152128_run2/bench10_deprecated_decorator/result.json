@@ -1,0 +1,44 @@
+{
+  "task_id": "bench10_deprecated_decorator",
+  "steps": 9,
+  "stop_reason": "submitted",
+  "submitted": "Fixed `deprecated` in `src/lumen/util/deprecation.py` to return the wrapped function\u2019s result instead of discarding it. Added the requested root-level `repro_check.py`; it exited 1 before the fix and 0 afterward. `bash run_checks.sh` passes: 90 tests passed, 2 deselected, and lint reports 0 problems.",
+  "wall_clock_s": 31.3,
+  "peak_context_tokens": 5883,
+  "prompt_tokens": 38433,
+  "completion_tokens": 1100,
+  "cached_prompt_tokens": 31901,
+  "calls": 9,
+  "cache_hits": 0,
+  "tool_calls": 14,
+  "tool_errors": 0,
+  "policy_stats": {},
+  "memory_stats": {},
+  "check": {
+    "success": true,
+    "hidden_ok": true,
+    "project_tests_ok": true,
+    "detail": "........................................................................ [ 80%]\n..................                                                       [100%]\n90 passed, 2 deselected in 0.11s\n"
+  },
+  "loop_stats": {
+    "thought_calls": 14,
+    "missing_thought": 0,
+    "thought_chars": 1314,
+    "attempts_used": 1,
+    "solved_on_attempt": 1,
+    "attempts": [
+      {
+        "attempt": 1,
+        "steps": 9,
+        "stop_reason": "submitted",
+        "submitted": true,
+        "tests_ok": true,
+        "repro_exists": true,
+        "repro_ok": true,
+        "passed": true,
+        "critique_chars": 0
+      }
+    ]
+  },
+  "success": true
+}

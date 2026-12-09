@@ -1,0 +1,43 @@
+  run 1/2 -> runs/t4_b_mini/bench_full_replay_none_reflexion_20261208_142912_run1
+    bench01_to_str_none          OK  steps=10  tokens=24625    peak_ctx=4202    stop=submitted
+    bench02_validation_index     FAIL steps=30  tokens=98955    peak_ctx=5524    stop=max_steps
+    bench03_negative_amounts     FAIL steps=30  tokens=97461    peak_ctx=6335    stop=max_steps
+    bench04_thousands_sep        FAIL steps=30  tokens=90339    peak_ctx=4652    stop=max_steps
+    bench05_shared_errors        FAIL steps=30  tokens=82638    peak_ctx=4378    stop=max_steps
+    bench06_csv_delimiter        OK  steps=30  tokens=93048    peak_ctx=5469    stop=submitted
+    bench07_parse_loose          OK  steps=30  tokens=85622    peak_ctx=4394    stop=max_steps
+    bench08_default_stages       FAIL steps=30  tokens=80113    peak_ctx=4672    stop=max_steps
+    bench09_project_root         OK  steps=20  tokens=45106    peak_ctx=4440    stop=submitted
+    bench10_deprecated_decorator FAIL steps=30  tokens=98545    peak_ctx=6412    stop=max_steps
+  run 2/2 -> runs/t4_b_mini/bench_full_replay_none_reflexion_20261208_142912_run2
+    bench01_to_str_none          OK  steps=30  tokens=78816    peak_ctx=4109    stop=max_steps
+    bench02_validation_index     FAIL steps=30  tokens=102317   peak_ctx=6179    stop=max_steps
+    bench03_negative_amounts     FAIL steps=30  tokens=99976    peak_ctx=5885    stop=max_steps
+    bench04_thousands_sep        FAIL steps=30  tokens=96324    peak_ctx=4759    stop=max_steps
+[llm_client] APIConnectionError, retrying in 2s ...
+[llm_client] InternalServerError, retrying in 4s ...
+[llm_client] APIConnectionError, retrying in 8s ...
+[llm_client] InternalServerError, retrying in 16s ...
+[llm_client] InternalServerError, retrying in 32s ...
+    bench05_shared_errors        FAIL steps=29  tokens=88552    peak_ctx=5662    stop=submitted
+    bench06_csv_delimiter        OK  steps=26  tokens=61218    peak_ctx=4214    stop=submitted
+    bench07_parse_loose          OK  steps=20  tokens=59703    peak_ctx=4899    stop=submitted
+    bench08_default_stages       OK  steps=30  tokens=91818    peak_ctx=4622    stop=max_steps
+    bench09_project_root         FAIL steps=30  tokens=78636    peak_ctx=5055    stop=max_steps
+    bench10_deprecated_decorator FAIL steps=30  tokens=72789    peak_ctx=4346    stop=max_steps
+
+{
+  "label": "bench_full_replay_none_reflexion",
+  "tasks": 10,
+  "runs": 2,
+  "rows": 20,
+  "finished": true,
+  "success_rate": 0.4,
+  "total_prompt_tokens": 1575909,
+  "total_completion_tokens": 50692,
+  "mean_steps": 27.75,
+  "wall_clock_s": 3131.4,
+  "calls": 591,
+  "cache_hits": 0
+}
+results: /home/vaibhavd/ase_lab2/results/bench_full_replay_none_reflexion_20261208_142912.json

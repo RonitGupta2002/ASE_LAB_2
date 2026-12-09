@@ -1,0 +1,44 @@
+{
+  "task_id": "bench01_to_str_none",
+  "steps": 10,
+  "stop_reason": "submitted",
+  "submitted": "Fixed the bug in the `to_str` function to return an empty string when the input is None, ensuring that the tests pass without changes.",
+  "wall_clock_s": 69.97,
+  "peak_context_tokens": 4202,
+  "prompt_tokens": 23811,
+  "completion_tokens": 814,
+  "cached_prompt_tokens": 18944,
+  "calls": 10,
+  "cache_hits": 0,
+  "tool_calls": 10,
+  "tool_errors": 0,
+  "policy_stats": {},
+  "memory_stats": {},
+  "check": {
+    "success": true,
+    "hidden_ok": true,
+    "project_tests_ok": true,
+    "detail": "........................................................................ [ 80%]\n..................                                                       [100%]\n90 passed, 2 deselected in 0.28s\n"
+  },
+  "loop_stats": {
+    "thought_calls": 10,
+    "missing_thought": 0,
+    "thought_chars": 1178,
+    "attempts_used": 1,
+    "solved_on_attempt": 1,
+    "attempts": [
+      {
+        "attempt": 1,
+        "steps": 10,
+        "stop_reason": "submitted",
+        "submitted": true,
+        "tests_ok": true,
+        "repro_exists": true,
+        "repro_ok": true,
+        "passed": true,
+        "critique_chars": 0
+      }
+    ]
+  },
+  "success": true
+}
