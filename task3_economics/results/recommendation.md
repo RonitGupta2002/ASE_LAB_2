@@ -97,7 +97,7 @@ The least trustworthy number is human review/rework: it is shared budget-model p
 
 Success rate is successful attempts divided by completed attempts; mean latency is the arithmetic mean of `wall_clock_s` over the task results. Cost per successful task is total estimated cost divided by successful task results.
 
-![Comparison of cost, success, and latency](lever_comparison.png)
+![Comparison of cost, success, and latency](lever_comparison_bench.png)
 
 Prefix caching showed no gateway cache hits, so it did not change the cost per successful task materially. It did reduce mean latency from 17.08 s to 15.84 s (7.2%). The router results combine two pre-run task-ID route maps, each executed twice; routes were fixed before each run. Across 40 attempts, the router succeeded on 32 (80%), compared with 40/40 for both full replay and prefix caching. Its estimated cost per successful task was 12.5% below baseline ($17.51 vs. $20.00), but mean latency was 9.6% higher (18.72 s vs. 17.08 s).
 
