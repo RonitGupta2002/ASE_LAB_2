@@ -14,14 +14,17 @@ from __future__ import annotations
 import argparse
 import csv
 import json
-from collections import defaultdict
+from collections import Counter, defaultdict
 from pathlib import Path
 from typing import Any
 
 
 ROOT = Path(__file__).resolve().parents[1]
-RESULTS_DIR = ROOT / "results"
-RUNS_DIR = ROOT / "runs"
+DEFAULT_RESULTS_DIR = ROOT / "results"
+DEFAULT_RUNS_DIR = ROOT / "runs"
+RESULTS_DIR = DEFAULT_RESULTS_DIR
+RUNS_DIR = DEFAULT_RUNS_DIR
+RUNS_DIR_OVERRIDE = False
 REVIEW_POLICY = "all"
 COMPONENTS = (
     "system_prompt",
@@ -30,6 +33,7 @@ COMPONENTS = (
     "memory_notes",
     "tool_observations",
     "replayed_history",
+    "other_prompt",
 )
 REPORTED_COMPONENTS = (
     "system_prompt",
@@ -66,6 +70,7 @@ COST_CSV_COLUMNS = (
     "cost_per_successful_task_usd",
 )
 TRAJECTORY_CSV_COLUMNS = (
+    "suite_id",
     *CONFIG_FIELDS,
     "task_id",
     "run",
@@ -76,6 +81,7 @@ TRAJECTORY_CSV_COLUMNS = (
     *COST_CSV_COLUMNS,
 )
 SUITE_CSV_COLUMNS = (
+    "suite_id",
     *CONFIG_FIELDS,
     "completed_attempt_count",
     "successful_attempt_count",
@@ -132,14 +138,13 @@ def validate_discovered_logs(trajectories: list[dict[str, Any]]) -> None:
         raise ValueError(f"Found task logs without matching results metadata: {paths}{extra}")
 
 
-def discover_trajectories() -> tuple[list[dict[str, Any]], dict[Path, dict[str, Any]]]:
-    """Join suite result manifests to the per-task run directories."""
+def extract_suites() -> dict[str, dict[str, Any]]:
+    """Load each result manifest into a suite-scoped working structure."""
     manifests = sorted(RESULTS_DIR.glob("*.json"))
     if not manifests:
         raise ValueError(f"No suite result JSON files found in {RESULTS_DIR}")
 
-    trajectories: list[dict[str, Any]] = []
-    run_configs: dict[Path, dict[str, Any]] = {}
+    suites: dict[str, dict[str, Any]] = {}
     for manifest_path in manifests:
         manifest = read_json(manifest_path)
         config = manifest.get("config")
@@ -147,55 +152,107 @@ def discover_trajectories() -> tuple[list[dict[str, Any]], dict[Path, dict[str, 
         if not isinstance(config, dict) or not isinstance(rows, list):
             raise ValueError(f"{manifest_path}: expected config object and rows array")
 
-        configured_runs_dir = Path(str(config.get("run_dir") or RUNS_DIR))
+        configured_runs_dir = (
+            RUNS_DIR
+            if RUNS_DIR_OVERRIDE
+            else Path(str(config.get("run_dir") or RUNS_DIR))
+        )
         if not configured_runs_dir.is_absolute():
             configured_runs_dir = ROOT / configured_runs_dir
+        suite_id = manifest_path.stem
+        if suite_id in suites:
+            raise ValueError(f"Duplicate suite ID {suite_id!r}")
+        suites[suite_id] = {
+            "suite_id": suite_id,
+            "manifest_path": manifest_path,
+            "config": config,
+            "configured_runs_dir": configured_runs_dir,
+            "result_rows": rows,
+            "trajectories": [],
+            "memory_costs": {},
+            "run_directories": {},
+        }
 
-        for row in rows:
-            if not isinstance(row, dict):
+    for suite_id, suite in suites.items():
+        config = suite["config"]
+        manifest_path = suite["manifest_path"]
+        for result_row in suite["result_rows"]:
+            if not isinstance(result_row, dict):
                 raise ValueError(f"{manifest_path}: each rows entry must be an object")
-            task_id = str(row.get("task_id") or "")
+            task_id = result_row.get("task_id")
             if not task_id:
                 raise ValueError(f"{manifest_path}: a result row has no task_id")
-            run_number = int(row.get("run", 1))
-            run_root = (configured_runs_dir / f"{manifest_path.stem}_run{run_number}").resolve()
-            task_dir = run_root / task_id
-            result_path = task_dir / "result.json"
-            log_path = task_dir / "llm.jsonl"
+            run_number = int(result_row.get("run", 1))
+            run_root = suite["run_directories"].get(run_number)
+            if run_root is None:
+                run_root = find_run_directory(suite, run_number)
+                suite["run_directories"][run_number] = run_root
+            result_path = run_root / task_id / "result.json"
             if not result_path.is_file():
                 raise FileNotFoundError(f"Missing per-task result file: {result_path}")
             result = read_json(result_path)
 
-            metadata = {
-                name: row.get(name, config.get(name, "unknown"))
+            config_values = {
+                name: result_row.get(name, config.get(name, "unknown"))
                 for name in CONFIG_FIELDS
             }
-            metadata.update(
-                task_id=task_id,
-                run=run_number,
-                run_id=f"{run_root.name}/{task_id}",
-                run_directory=run_root,
-                log_path=log_path,
-                success=bool(result.get("success", False)),
-                stop_reason=result.get("stop_reason", ""),
-                steps=result.get("steps", 0),
-                wall_clock_s=result.get("wall_clock_s"),
-            )
-            trajectories.append(metadata)
-            run_configs[run_root] = {
-                name: row.get(name, config.get(name, "unknown"))
-                for name in CONFIG_FIELDS
+            policy_stats = result.get("policy_stats")
+            routed_model = policy_stats.get("routed_model") if isinstance(policy_stats, dict) else None
+            if isinstance(routed_model, str) and routed_model:
+                config_values["model"] = routed_model
+
+            trajectory = {
+                "suite_id": suite_id,
+                **config_values,
+                "task_id": task_id,
+                "run": run_number,
+                "run_id": f"{run_root.name}/{task_id}",
+                "run_directory": run_root,
+                "log_path": run_root / task_id / "llm.jsonl",
+                "success": bool(result.get("success", False)),
+                "stop_reason": result.get("stop_reason", ""),
+                "steps": result.get("steps", 0),
+                "wall_clock_s": result.get("wall_clock_s"),
             }
+            suite["trajectories"].append(trajectory)
 
-    trajectories.sort(key=lambda item: (
-        str(item["suite"]), str(item["policy"]), str(item["memory"]),
-        str(item["loop"]), str(item["model"]), str(item["task_id"]),
-        int(item["run"]),
-    ))
+    validate_discovered_logs(
+        [
+            trajectory
+            for suite in suites.values()
+            for trajectory in suite["trajectories"]
+        ]
+    )
+    return suites
 
-    validate_discovered_logs(trajectories)
 
-    return trajectories, run_configs
+def find_run_directory(
+    suite: dict[str, Any],
+    run_number: int,
+) -> Path:
+    manifest_path: Path = suite["manifest_path"]
+    configured_runs_dir: Path = suite["configured_runs_dir"]
+    prefix = f"{manifest_path.stem}_run"
+    matches = [
+        path.resolve()
+        for path in configured_runs_dir.glob(f"{prefix}*")
+        if path.is_dir()
+        and path.name.startswith(prefix)
+        and path.name[len(prefix):].isdigit()
+        and int(path.name[len(prefix):]) == run_number
+    ]
+    if not matches:
+        raise FileNotFoundError(
+            f"No run directory matching {prefix}* for run {run_number} "
+            f"in {configured_runs_dir}"
+        )
+    if len(matches) > 1:
+        paths = ", ".join(str(path) for path in sorted(matches))
+        raise ValueError(
+            f"Multiple run directories match {manifest_path.name}, "
+            f"run {run_number}: {paths}"
+        )
+    return matches[0]
 
 
 def _notes_call_ids(messages: list[dict[str, Any]]) -> set[str]:
@@ -329,14 +386,6 @@ def analyze_log(path: Path | None, pricing: dict[str, Any]) -> dict[str, Any]:
     return metrics
 
 
-def _group_key(row: dict[str, Any]) -> tuple[str, ...]:
-    return tuple(str(row[name]) for name in CONFIG_FIELDS)
-
-
-def _task_group_key(row: dict[str, Any]) -> tuple[str, ...]:
-    return (*_group_key(row), str(row["task_id"]))
-
-
 def build_report() -> dict[str, Any]:
     infra = PRICING["infrastructure"]
     engineer_rate = float(infra["engineer_per_hour"])
@@ -344,233 +393,237 @@ def build_report() -> dict[str, Any]:
     review_minutes = float(infra["review_minutes_per_attempt"])
     rework_minutes = float(infra["rework_minutes_per_failed_task"])
 
-    trajectories, run_configs = discover_trajectories()
-    per_run: dict[Path, list[dict[str, Any]]] = defaultdict(list)
-    for row in trajectories:
-        per_run[row["run_directory"]].append(row)
+    suites_by_id = extract_suites()
+    all_trajectories: list[dict[str, Any]] = []
+    suite_tasks = []
+    suites = []
+    rework_cost = rework_minutes * engineer_rate / 60
 
-    for row in trajectories:
-        own_metrics = analyze_log(row["log_path"], PRICING)
-        row.update(own_metrics)
-        wall_clock = row["wall_clock_s"]
-        if wall_clock is None:
-            raise ValueError(f"{row['run_id']}: missing wall_clock_s")
-        row["infrastructure_cost_usd"] = float(wall_clock) * compute_rate / 3600
-        row["review_cost_usd"] = (
-            review_minutes * engineer_rate / 60
-            if REVIEW_POLICY == "all" or (REVIEW_POLICY == "successful" and row["success"])
-            else 0.0
+    for suite_id, suite_data in suites_by_id.items():
+        config: dict[str, Any] = suite_data["config"]
+        trajectories: list[dict[str, Any]] = suite_data["trajectories"]
+        all_trajectories.extend(trajectories)
+        run_trajectory_counts = Counter(
+            trajectory["run"] for trajectory in trajectories
         )
-        row["run_overhead_cost_usd"] = 0.0
-        for name in ("model_call_cost_usd", "infrastructure_cost_usd", "review_cost_usd"):
-            row[name] = float(row[name])
 
-    # Memory backends may make model calls outside a task's llm.jsonl. Count these
-    # at suite level, and allocate their costs evenly over tasks in that same run.
-    run_overhead: dict[Path, dict[str, Any]] = {}
-    for run_root, run_rows in per_run.items():
-        overhead_path = run_root / "memory_llm.jsonl"
-        if not overhead_path.is_file():
-            continue
-        overhead = analyze_log(overhead_path, PRICING)
-        run_overhead[run_root] = overhead
-        fraction = 1 / len(run_rows)
-        for row in run_rows:
-            row["run_overhead_cost_usd"] = overhead["model_call_cost_usd"] * fraction
+        for trajectory in trajectories:
+            trajectory.update(analyze_log(trajectory["log_path"], PRICING))
+            wall_clock = trajectory["wall_clock_s"]
+            if wall_clock is None:
+                raise ValueError(f"{trajectory['run_id']}: missing wall_clock_s")
+            trajectory["infrastructure_cost_usd"] = (
+                float(wall_clock) * compute_rate / 3600
+            )
+            trajectory["review_cost_usd"] = (
+                review_minutes * engineer_rate / 60
+                if REVIEW_POLICY == "all"
+                or (REVIEW_POLICY == "successful" and trajectory["success"])
+                else 0.0
+            )
+            trajectory["run_overhead_cost_usd"] = 0.0
+
+        for trajectory in trajectories:
+            run_root = trajectory["run_directory"]
+            memory_log = run_root / "memory_llm.jsonl"
+            if run_root not in suite_data["memory_costs"]:
+                if not memory_log.is_file():
+                    continue
+                suite_data["memory_costs"][run_root] = analyze_log(
+                    memory_log, PRICING
+                )
+            memory_cost = suite_data["memory_costs"][run_root]
+            share = 1 / run_trajectory_counts[trajectory["run"]]
+            trajectory["run_overhead_cost_usd"] = (
+                memory_cost["model_call_cost_usd"] * share
+            )
             for name in (
-                "prompt_tokens", "completion_tokens", "cached_prompt_tokens",
-                "billed_prompt_tokens", "billed_completion_tokens", "model_call_cost_usd",
+                "prompt_tokens",
+                "completion_tokens",
+                "cached_prompt_tokens",
+                "billed_prompt_tokens",
+                "billed_completion_tokens",
+                "model_call_cost_usd",
                 "gateway_reported_cost_usd",
             ):
-                row[name] += overhead[name] * fraction
+                trajectory[name] += memory_cost[name] * share
             for name in COMPONENTS:
-                token_share = overhead["components"][name] * fraction
-                cost_share = overhead["component_costs"][name] * fraction
-                row["components"][name] += token_share
-                row["component_costs"][name] += cost_share
-                row[f"{name}_tokens"] += token_share
-                row[f"{name}_cost_usd"] += cost_share
-            output_tokens = overhead["completion_tokens"] * fraction
-            output_cost = overhead["component_costs"]["output"] * fraction
-            row["output_tokens"] += output_tokens
-            row["output_cost_usd"] += output_cost
-            row["component_costs"]["output"] += output_cost
-            row["run_overhead_calls_in_run"] = overhead["call_count"]
-    for row in trajectories:
-        row.setdefault("run_overhead_calls_in_run", 0)
-        row["failed_attempt_cost_usd"] = (
-            row["model_call_cost_usd"]
-            + row["infrastructure_cost_usd"]
-            + row["review_cost_usd"]
-            if not row["success"]
-            else 0.0
-        )
-        row["tool_and_infrastructure_cost_usd"] = row["infrastructure_cost_usd"]
-        row["retry_amplified_cost_usd"] = None
+                token_share = memory_cost["components"][name] * share
+                cost_share = memory_cost["component_costs"][name] * share
+                trajectory["components"][name] += token_share
+                trajectory["component_costs"][name] += cost_share
+                trajectory[f"{name}_tokens"] += token_share
+                trajectory[f"{name}_cost_usd"] += cost_share
+            output_tokens = memory_cost["completion_tokens"] * share
+            output_cost = memory_cost["component_costs"]["output"] * share
+            trajectory["output_tokens"] += output_tokens
+            trajectory["output_cost_usd"] += output_cost
+            trajectory["component_costs"]["output"] += output_cost
+            trajectory["run_overhead_calls_in_run"] = memory_cost["call_count"]
 
-    grouped_tasks: dict[tuple[str, ...], list[dict[str, Any]]] = defaultdict(list)
-    for row in trajectories:
-        grouped_tasks[_task_group_key(row)].append(row)
+        task_attempts: dict[str, list[dict[str, Any]]] = defaultdict(list)
+        for trajectory in trajectories:
+            task_attempts[str(trajectory["task_id"])].append(trajectory)
 
-    rework_cost = rework_minutes * engineer_rate / 60
-    for attempts in grouped_tasks.values():
-        if attempts and not any(row["success"] for row in attempts):
-            # Rework is charged once when all observed attempts for this configured
-            # suite-task fail; assign it to the last attempt for sum-friendly CSVs.
-            last_attempt = max(attempts, key=lambda row: int(row["run"]))
-            last_attempt["rework_cost_usd"] = rework_cost
-        for row in attempts:
-            row.setdefault("rework_cost_usd", 0.0)
-            row["estimated_total_cost_usd"] = (
-                row["model_call_cost_usd"]
-                + row["infrastructure_cost_usd"]
-                + row["review_cost_usd"]
-                + row["rework_cost_usd"]
+        suite_task_rows = []
+        for task_id, attempts in sorted(task_attempts.items()):
+            if attempts and not any(row["success"] for row in attempts):
+                last_attempt = max(attempts, key=lambda row: int(row["run"]))
+                last_attempt["rework_cost_usd"] = rework_cost
+
+            for trajectory in attempts:
+                trajectory.setdefault("run_overhead_calls_in_run", 0)
+                trajectory.setdefault("rework_cost_usd", 0.0)
+                trajectory["tool_and_infrastructure_cost_usd"] = (
+                    trajectory["infrastructure_cost_usd"]
+                )
+                trajectory["failed_attempt_cost_usd"] = (
+                    trajectory["model_call_cost_usd"]
+                    + trajectory["infrastructure_cost_usd"]
+                    + trajectory["review_cost_usd"]
+                    if not trajectory["success"]
+                    else 0.0
+                )
+                trajectory["retry_amplified_cost_usd"] = (
+                    trajectory["failed_attempt_cost_usd"]
+                )
+                trajectory["estimated_total_cost_usd"] = (
+                    trajectory["model_call_cost_usd"]
+                    + trajectory["infrastructure_cost_usd"]
+                    + trajectory["review_cost_usd"]
+                    + trajectory["rework_cost_usd"]
+                )
+
+            model_cost = sum(row["model_call_cost_usd"] for row in attempts)
+            infra_cost = sum(row["infrastructure_cost_usd"] for row in attempts)
+            review_cost = sum(row["review_cost_usd"] for row in attempts)
+            task_rework = sum(row["rework_cost_usd"] for row in attempts)
+            retry_amplified_cost = sum(
+                row["retry_amplified_cost_usd"] for row in attempts
             )
+            total_cost = model_cost + infra_cost + review_cost + task_rework
+            solved = any(row["success"] for row in attempts)
+            suite_task_rows.append(
+                {
+                    "suite_id": suite_id,
+                    **{name: attempts[0][name] for name in CONFIG_FIELDS},
+                    "task_id": task_id,
+                    "attempt_count": len(attempts),
+                    "successful_attempt_count": sum(
+                        bool(row["success"]) for row in attempts
+                    ),
+                    "failed_attempt_count": sum(
+                        not bool(row["success"]) for row in attempts
+                    ),
+                    "model_call_cost_usd": model_cost,
+                    "infrastructure_cost_usd": infra_cost,
+                    "review_cost_usd": review_cost,
+                    "retry_amplified_cost_usd": retry_amplified_cost,
+                    "rework_cost_usd": task_rework,
+                    "cost_per_completed_task_usd": total_cost,
+                    "cost_per_successful_task_usd": total_cost if solved else None,
+                    "task_solved": solved,
+                }
+            )
+            for trajectory in attempts:
+                trajectory["task_solved"] = solved
+                trajectory["cost_per_completed_task_usd"] = total_cost
+                trajectory["cost_per_successful_task_usd"] = (
+                    total_cost if solved else None
+                )
 
-    suite_tasks = []
-    for key, attempts in sorted(grouped_tasks.items()):
-        model_cost = sum(row["model_call_cost_usd"] for row in attempts)
-        infra_cost = sum(row["infrastructure_cost_usd"] for row in attempts)
-        review_cost = sum(row["review_cost_usd"] for row in attempts)
-        task_rework = sum(row["rework_cost_usd"] for row in attempts)
-        successes = sum(bool(row["success"]) for row in attempts)
-        total_cost = model_cost + infra_cost + review_cost + task_rework
-        task = {name: key[index] for index, name in enumerate(CONFIG_FIELDS)}
-        task.update(
-            task_id=key[-1],
-            attempt_count=len(attempts),
-            successful_attempt_count=successes,
-            failed_attempt_count=len(attempts) - successes,
-            success_rate=successes / len(attempts),
-            prompt_tokens=sum(row["prompt_tokens"] for row in attempts),
-            completion_tokens=sum(row["completion_tokens"] for row in attempts),
-            cached_prompt_tokens=sum(row["cached_prompt_tokens"] for row in attempts),
-            **{f"{name}_tokens": sum(row[f"{name}_tokens"] for row in attempts)
-               for name in (*COMPONENTS, "output")},
-            **{f"{name}_cost_usd": sum(row[f"{name}_cost_usd"] for row in attempts)
-               for name in (*COMPONENTS, "output")},
-            model_call_cost_usd=model_cost,
-            failed_attempt_model_cost_usd=sum(
-                row["model_call_cost_usd"] for row in attempts if not row["success"]
-            ),
-            infrastructure_cost_usd=infra_cost,
-            retry_amplified_cost_usd=None,
-            review_cost_usd=review_cost,
-            rework_cost_usd=task_rework,
-            estimated_total_excluding_unmeasurable_retry_usd=total_cost,
-            cost_per_completed_attempt_usd=total_cost / len(attempts) if attempts else None,
-            cost_per_successful_attempt_usd=total_cost / successes if successes else None,
-            cost_per_completed_task_usd=total_cost,
-            cost_per_successful_task_usd=total_cost if successes else None,
-            cost_per_unique_task_solved_usd=total_cost if successes else None,
-            task_solved=bool(successes),
-            local_cache_hits=sum(row["local_cache_hits"] for row in attempts),
-            local_cache_misses=sum(row["local_cache_misses"] for row in attempts),
-            gateway_cache_hits=sum(row["gateway_cache_hits"] for row in attempts),
-            gateway_cache_misses=sum(row["gateway_cache_misses"] for row in attempts),
-        )
-        suite_tasks.append(task)
-
-    task_costs = {
-        _task_group_key(task): {
-            "cost_per_completed_task_usd": task["cost_per_completed_task_usd"],
-            "cost_per_successful_task_usd": task["cost_per_successful_task_usd"],
-            "task_solved": task["task_solved"],
+        suite_tasks.extend(suite_task_rows)
+        completed = len(trajectories)
+        successful = sum(bool(row["success"]) for row in trajectories)
+        model_cost = sum(row["model_call_cost_usd"] for row in trajectories)
+        infra_cost = sum(row["infrastructure_cost_usd"] for row in trajectories)
+        review_cost = sum(row["review_cost_usd"] for row in trajectories)
+        total_cost = sum(row["estimated_total_cost_usd"] for row in trajectories)
+        solved_tasks = sum(bool(task["task_solved"]) for task in suite_task_rows)
+        config_values = {
+            name: (
+                trajectories[0][name]
+                if trajectories
+                else config.get(name, "unknown")
+            )
+            for name in CONFIG_FIELDS
         }
-        for task in suite_tasks
-    }
-    for row in trajectories:
-        row.update(task_costs[_task_group_key(row)])
+        models_used = {str(trajectory["model"]) for trajectory in trajectories}
+        if len(models_used) > 1:
+            config_values["model"] = "mixed"
+        suite_summary = {
+            "suite_id": suite_id,
+            **config_values,
+            "completed_attempt_count": completed,
+            "successful_attempt_count": successful,
+            "failed_attempt_count": completed - successful,
+            "unique_suite_task_count": len(suite_task_rows),
+            "unique_suite_tasks_solved": solved_tasks,
+            **{
+                f"{name}_tokens": sum(
+                    row[f"{name}_tokens"] for row in trajectories
+                )
+                for name in (*COMPONENTS, "output")
+            },
+            **{
+                f"{name}_cost_usd": sum(
+                    row[f"{name}_cost_usd"] for row in trajectories
+                )
+                for name in (*COMPONENTS, "output")
+            },
+            "model_call_cost_usd": model_cost,
+            "failed_attempt_cost_usd": sum(
+                row["failed_attempt_cost_usd"] for row in trajectories
+            ),
+            "tool_and_infrastructure_cost_usd": infra_cost,
+            "retry_amplified_cost_usd": sum(
+                row["retry_amplified_cost_usd"] for row in trajectories
+            ),
+            "review_cost_usd": review_cost,
+            "rework_cost_usd": sum(
+                row["rework_cost_usd"] for row in trajectories
+            ),
+            "estimated_total_cost_usd": total_cost,
+            "cost_per_completed_task_usd": (
+                total_cost / len(suite_task_rows) if suite_task_rows else None
+            ),
+            "cost_per_successful_task_usd": (
+                total_cost / solved_tasks if solved_tasks else None
+            ),
+            "local_cache_hits": sum(
+                row["local_cache_hits"] for row in trajectories
+            ) + sum(
+                memory["local_cache_hits"]
+                for memory in suite_data["memory_costs"].values()
+            ),
+            "local_cache_misses": sum(
+                row["local_cache_misses"] for row in trajectories
+            ) + sum(
+                memory["local_cache_misses"]
+                for memory in suite_data["memory_costs"].values()
+            ),
+            "gateway_cache_hits": sum(
+                row["gateway_cache_hits"] for row in trajectories
+            ) + sum(
+                memory["gateway_cache_hits"]
+                for memory in suite_data["memory_costs"].values()
+            ),
+            "gateway_cache_misses": sum(
+                row["gateway_cache_misses"] for row in trajectories
+            ) + sum(
+                memory["gateway_cache_misses"]
+                for memory in suite_data["memory_costs"].values()
+            ),
+        }
+        suites.append(suite_summary)
 
-    grouped_suites: dict[tuple[str, ...], list[dict[str, Any]]] = defaultdict(list)
-    for task in suite_tasks:
-        grouped_suites[tuple(str(task[name]) for name in CONFIG_FIELDS)].append(task)
-
-    suites = []
-    for key, tasks in sorted(grouped_suites.items()):
-        trajectories_for_group = [
-            row for row in trajectories if _group_key(row) == key
-        ]
-        completed = len(trajectories_for_group)
-        successes = sum(bool(row["success"]) for row in trajectories_for_group)
-        model_cost = sum(row["model_call_cost_usd"] for row in trajectories_for_group)
-        infra_cost = sum(row["infrastructure_cost_usd"] for row in trajectories_for_group)
-        review_cost = sum(row["review_cost_usd"] for row in trajectories_for_group)
-        rework = sum(row["rework_cost_usd"] for row in trajectories_for_group)
-        total = model_cost + infra_cost + review_cost + rework
-        overheads_for_group = [
-            value for run_root, value in run_overhead.items()
-            if run_configs.get(run_root, {}).get("suite") == key[0]
-            and run_configs.get(run_root, {}).get("policy") == key[1]
-            and run_configs.get(run_root, {}).get("memory") == key[2]
-            and run_configs.get(run_root, {}).get("loop") == key[3]
-            and run_configs.get(run_root, {}).get("model") == key[4]
-        ]
-        suite = {name: key[index] for index, name in enumerate(CONFIG_FIELDS)}
-        suite.update(
-            completed_attempt_count=completed,
-            successful_attempt_count=successes,
-            failed_attempt_count=completed - successes,
-            unique_suite_task_count=len(tasks),
-            unique_suite_tasks_solved=sum(bool(task["task_solved"]) for task in tasks),
-            attempt_success_rate=successes / completed if completed else None,
-            prompt_tokens=sum(row["prompt_tokens"] for row in trajectories_for_group),
-            completion_tokens=sum(row["completion_tokens"] for row in trajectories_for_group),
-            cached_prompt_tokens=sum(row["cached_prompt_tokens"] for row in trajectories_for_group),
-            **{f"{name}_tokens": sum(row[f"{name}_tokens"] for row in trajectories_for_group)
-               for name in (*COMPONENTS, "output")},
-            **{f"{name}_cost_usd": sum(row[f"{name}_cost_usd"] for row in trajectories_for_group)
-               for name in (*COMPONENTS, "output")},
-            model_call_cost_usd=model_cost,
-            failed_attempt_model_cost_usd=sum(
-                row["model_call_cost_usd"] for row in trajectories_for_group if not row["success"]
-            ),
-            infrastructure_cost_usd=infra_cost,
-            tool_and_infrastructure_cost_usd=infra_cost,
-            failed_attempt_cost_usd=sum(
-                row["failed_attempt_cost_usd"] for row in trajectories_for_group
-            ),
-            retry_amplified_cost_usd=None,
-            review_cost_usd=review_cost,
-            rework_cost_usd=rework,
-            estimated_total_cost_usd=total,
-            estimated_total_excluding_unmeasurable_retry_usd=total,
-            cost_per_completed_attempt_usd=total / completed if completed else None,
-            cost_per_successful_attempt_usd=total / successes if successes else None,
-            cost_per_completed_task_usd=total / len(tasks) if tasks else None,
-            cost_per_successful_task_usd=(
-                total / sum(bool(task["task_solved"]) for task in tasks)
-                if any(task["task_solved"] for task in tasks) else None
-            ),
-            cost_per_unique_task_solved_usd=(
-                total / sum(bool(task["task_solved"]) for task in tasks)
-                if any(task["task_solved"] for task in tasks) else None
-            ),
-            local_cache_hits=sum(row["local_cache_hits"] for row in trajectories_for_group),
-            local_cache_misses=sum(row["local_cache_misses"] for row in trajectories_for_group),
-            gateway_cache_hits=sum(row["gateway_cache_hits"] for row in trajectories_for_group),
-            gateway_cache_misses=sum(row["gateway_cache_misses"] for row in trajectories_for_group),
-            gateway_cache_unreported=sum(row["gateway_cache_unreported"] for row in trajectories_for_group),
-            run_overhead_call_count=sum(value["call_count"] for value in overheads_for_group),
-            run_overhead_prompt_tokens=sum(value["prompt_tokens"] for value in overheads_for_group),
-            run_overhead_completion_tokens=sum(value["completion_tokens"] for value in overheads_for_group),
-            run_overhead_local_cache_hits=sum(value["local_cache_hits"] for value in overheads_for_group),
-            run_overhead_local_cache_misses=sum(value["local_cache_misses"] for value in overheads_for_group),
-            run_overhead_gateway_cache_hits=sum(value["gateway_cache_hits"] for value in overheads_for_group),
-            run_overhead_gateway_cache_misses=sum(value["gateway_cache_misses"] for value in overheads_for_group),
-            gateway_reported_cost_usd=sum(
-                row["gateway_reported_cost_usd"] for row in trajectories_for_group
-            ),
-            gateway_reported_cost_calls=sum(
-                row["gateway_reported_cost_calls"] for row in trajectories_for_group
-            ) + sum(value["gateway_reported_cost_calls"] for value in overheads_for_group),
+    all_trajectories.sort(
+        key=lambda row: (
+            row["suite_id"],
+            str(row["task_id"]),
+            int(row["run"]),
         )
-        suite["gateway_reported_cost_usd"] += sum(
-            value["gateway_reported_cost_usd"] for value in overheads_for_group
-        )
-        suites.append(suite)
-
+    )
     return {
         "currency": PRICING["currency"],
         "pricing_file": str(PRICING_JSON),
@@ -580,7 +633,7 @@ def build_report() -> dict[str, Any]:
                 key: (str(value) if isinstance(value, Path) else value)
                 for key, value in row.items()
             }
-            for row in trajectories
+            for row in all_trajectories
         ],
         "suite_tasks": suite_tasks,
         "suites": suites,
@@ -605,7 +658,39 @@ def write_csv(path: Path, rows: list[dict[str, Any]]) -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.parse_args()
+    parser.add_argument(
+        "--results",
+        type=Path,
+        help=f"directory containing suite result JSON files (default: {DEFAULT_RESULTS_DIR})",
+    )
+    parser.add_argument(
+        "--runs",
+        type=Path,
+        help=f"directory containing task run logs (default: {DEFAULT_RUNS_DIR})",
+    )
+    parser.add_argument(
+        "--output-suffix",
+        default="",
+        help="suffix appended as _<suffix> to output CSV filenames (default: none)",
+    )
+    args = parser.parse_args()
+    if args.output_suffix and (
+        Path(args.output_suffix).name != args.output_suffix
+        or "\\" in args.output_suffix
+    ):
+        parser.error("--output-suffix must not contain path separators")
+
+    global RESULTS_DIR, RUNS_DIR, RUNS_DIR_OVERRIDE
+    RESULTS_DIR = args.results if args.results is not None else DEFAULT_RESULTS_DIR
+    RUNS_DIR = args.runs if args.runs is not None else DEFAULT_RUNS_DIR
+    RUNS_DIR_OVERRIDE = args.runs is not None
+    suffix = f"_{args.output_suffix}" if args.output_suffix else ""
+    trajectory_csv = TRAJECTORIES_CSV.with_name(
+        f"{TRAJECTORIES_CSV.stem}{suffix}{TRAJECTORIES_CSV.suffix}"
+    )
+    suites_csv = SUITES_CSV.with_name(
+        f"{SUITES_CSV.stem}{suffix}{SUITES_CSV.suffix}"
+    )
 
     try:
         report = build_report()
@@ -617,14 +702,14 @@ def main() -> None:
             {key: row.get(key) for key in SUITE_CSV_COLUMNS}
             for row in report["suites"]
         ]
-        write_csv(TRAJECTORIES_CSV, trajectory_rows)
-        write_csv(SUITES_CSV, suite_rows)
+        write_csv(trajectory_csv, trajectory_rows)
+        write_csv(suites_csv, suite_rows)
     except (OSError, ValueError, KeyError, TypeError, ZeroDivisionError) as exc:
         parser.exit(2, f"{parser.prog}: error: {exc}\n")
 
     print(
         "Suite | policy | memory | model | attempts | successes | model cost | estimated total "
-        "| per completed task | per successful task"
+        "| retry-amplified cost | per completed task | per successful task"
     )
     for row in report["suites"]:
         cost_per_success = row["cost_per_successful_task_usd"]
@@ -633,16 +718,13 @@ def main() -> None:
             f"{row['suite']} | {row['policy']} | {row['memory']} | {row['model']} | "
             f"{row['completed_attempt_count']} | {row['successful_attempt_count']} | "
             f"{row['model_call_cost_usd']:.6f} {report['currency']} | "
-            f"{row['estimated_total_excluding_unmeasurable_retry_usd']:.4f} {report['currency']} | "
+            f"{row['estimated_total_cost_usd']:.4f} {report['currency']} | "
+            f"{row['retry_amplified_cost_usd']:.4f} {report['currency']} | "
             f"{row['cost_per_completed_task_usd']:.4f} | "
             f"{success_text}"
         )
-    print(
-        "Retry-amplified cost is not separately identifiable from these logs; failed-attempt "
-        "costs remain included in the totals."
-    )
-    print(f"Trajectory CSV: {TRAJECTORIES_CSV}")
-    print(f"Suites CSV: {SUITES_CSV}")
+    print(f"Trajectory CSV: {trajectory_csv}")
+    print(f"Suites CSV: {suites_csv}")
 
 
 if __name__ == "__main__":

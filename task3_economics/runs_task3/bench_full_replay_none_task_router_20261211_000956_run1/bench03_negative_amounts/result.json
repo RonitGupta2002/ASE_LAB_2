@@ -1,0 +1,27 @@
+{
+  "task_id": "bench03_negative_amounts",
+  "steps": 30,
+  "stop_reason": "max_steps",
+  "submitted": null,
+  "wall_clock_s": 36.31,
+  "peak_context_tokens": 7383,
+  "prompt_tokens": 121908,
+  "completion_tokens": 796,
+  "cached_prompt_tokens": 112384,
+  "calls": 30,
+  "cache_hits": 0,
+  "tool_calls": 30,
+  "tool_errors": 4,
+  "policy_stats": {
+    "routed_model": "openai.gpt-4o-mini",
+    "routing_basis": "task_id"
+  },
+  "memory_stats": {},
+  "check": {
+    "success": false,
+    "hidden_ok": false,
+    "project_tests_ok": true,
+    "detail": " + to_cents(\"-12,50\") == 0\nE       AssertionError: assert (1250 + -1150) == 0\nE        +  where 1250 = to_cents('12,50')\nE        +  and   -1150 = to_cents('-12,50')\n\ntests/hidden/test_bench03_negative_amounts.py:17: AssertionError\n=========================== short test summary info ============================\nFAILED tests/hidden/test_bench03_negative_amounts.py::test_negative_amounts_are_parsed\nFAILED tests/hidden/test_bench03_negative_amounts.py::test_negative_amounts_are_formatted\nFAILED tests/hidden/test_bench03_negative_amounts.py::test_refund_cancels_payment\n3 failed, 1 passed in 0.03s\n"
+  },
+  "success": false
+}

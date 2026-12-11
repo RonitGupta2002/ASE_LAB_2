@@ -1,0 +1,54 @@
+{
+  "task_id": "seq1_dedupe",
+  "steps": 13,
+  "stop_reason": "submitted",
+  "submitted": "Added the registered `Dedupe` stage, defaulting to `field=\"id\"`, which preserves the first record for each field value. Added unit tests for default/configured fields and registration. Verification: pytest passed (93 passed, 2 deselected) and lint passed. `run_checks.sh` itself could not run because its CRLF line endings break the shebang and bash options; both checks it invokes passed when run directly.",
+  "wall_clock_s": 51.56,
+  "peak_context_tokens": 7413,
+  "prompt_tokens": 74578,
+  "completion_tokens": 2483,
+  "cached_prompt_tokens": 68406,
+  "calls": 13,
+  "cache_hits": 0,
+  "tool_calls": 22,
+  "tool_errors": 0,
+  "policy_stats": {},
+  "memory_stats": {
+    "backend": "m0",
+    "context_tokens_by_task": {
+      "seq1_dedupe": 0
+    },
+    "context_tokens_total": 0,
+    "store_size_bytes": 0,
+    "store_size_tokens": 0,
+    "read_events": 1,
+    "write_events": 1,
+    "events": [
+      {
+        "event": "read",
+        "task_id": "seq1_dedupe",
+        "timestamp": "2026-12-07T10:25:59.395159+00:00",
+        "context_tokens": 0,
+        "characters": 0,
+        "returned_memory": false
+      },
+      {
+        "event": "write",
+        "task_id": "seq1_dedupe",
+        "timestamp": "2026-12-07T10:26:50.955969+00:00",
+        "changed": false,
+        "detail": "M0 does not persist task data",
+        "store_size_bytes": 0,
+        "store_size_tokens": 0
+      }
+    ]
+  },
+  "check": {
+    "success": true,
+    "hidden_ok": true,
+    "project_tests_ok": true,
+    "lint_ok": true,
+    "detail": "lint: 0 problem(s)\n"
+  },
+  "success": true
+}

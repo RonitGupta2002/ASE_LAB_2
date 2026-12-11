@@ -1,0 +1,12 @@
+AUTO-NOTES from compaction at step 12
+STATE: 51 registered names are established, in source order: `clip_max_amount`, `clip_max_price`, `clip_alt_score`, `clip_max_weight`, `clip_min_amount`, `clip_min_count`, `clip_min_price`, `clip_min_score`, `clip_min_value`, `default_fill_amount`, `default_alt_count`, `default_alt_value`, `default_fill_weight`, `drop_field_amount`, `drop_field_price`, `drop_field_value`, `drop_field_weight`, `filter_eq_amount`, `filter_alt_price`, `filter_eq_score`, `filter_eq_weight`, `filter_gt_amount`, `filter_gt_price`, `filter_gt_score`, `filter_gt_value`, `offset_count`, `offset_score`, `offset_value`, `offset_weight`, `rename_amount`, `rename_alt_count`, `rename_score`, `rename_weight`, `round_to_count`, `round_to_price`, `round_to_value`, `round_to_weight`, `scale_amount`, `scale_count`, `scale_price`, `scale_value`, `scale_alt_weight`, `tag_amount`, `tag_count`, `tag_price`, `tag_value`, `to_text_amount`, `to_text_count`, `to_text_price`, `to_text_weight`.
+
+`src/lumen/transforms/__init__.py` was fully checked; it imports every transform module. `tests/integration/test_pipeline_end_to_end.py` was fully checked; it tests pipeline execution and registry size, not individual stages. `tests/unit/test_pipeline.py` was fully checked; it tests custom `Doubler`. `tests/` contains 49 files; the directory listing was checked, but most test contents were not.
+
+A search of `tests/**/*.py` found no exact occurrences of `clip_min_amount`, `default_alt_count`, `default_fill_weight`, `filter_eq_score`, `filter_eq_weight`, `filter_gt_score`, `scale_price`, `scale_alt_weight`, or `to_text_count`. Other search output was truncated, so no complete used-name set is established. Test filenames may not match registry names: e.g. `clip_max_score.py` registers `clip_alt_score`; `filter_eq_price.py` registers `filter_alt_price`.
+
+NEXT STEPS:
+1. Search all `tests/**/*.py` for each registered name, imports, class instantiations, and `get_stage(...)` lookups; ensure output is complete and untruncated.
+2. Compare confirmed uses against the 51 names and return the unused names as a list of strings.
+
+LEARNINGS: Do not count blanket `import lumen.transforms` as stage-specific usage. Do not infer non-usage from truncated search results or filenames alone.

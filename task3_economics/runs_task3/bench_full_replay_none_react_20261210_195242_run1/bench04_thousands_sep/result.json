@@ -1,0 +1,24 @@
+{
+  "task_id": "bench04_thousands_sep",
+  "steps": 5,
+  "stop_reason": "submitted",
+  "submitted": "Fixed `to_cents()` to use the last separator as the decimal separator. This correctly parses thousands-separated values such as `1.234,56 EUR` as 123456 cents. Project checks pass: 90 passed, 2 deselected; lint reports 0 problems.",
+  "wall_clock_s": 10.47,
+  "peak_context_tokens": 3555,
+  "prompt_tokens": 12156,
+  "completion_tokens": 658,
+  "cached_prompt_tokens": 10149,
+  "calls": 5,
+  "cache_hits": 0,
+  "tool_calls": 8,
+  "tool_errors": 0,
+  "policy_stats": {},
+  "memory_stats": {},
+  "check": {
+    "success": true,
+    "hidden_ok": true,
+    "project_tests_ok": true,
+    "detail": "........................................................................ [ 80%]\n..................                                                       [100%]\n90 passed, 2 deselected in 0.17s\n"
+  },
+  "success": true
+}

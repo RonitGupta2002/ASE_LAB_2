@@ -1,0 +1,28 @@
+{
+  "task_id": "bench04_thousands_sep",
+  "steps": 8,
+  "stop_reason": "submitted",
+  "submitted": "Fixed `to_cents()` in `src/lumen/util/money.py` to use the final `.` or `,` as the decimal separator, correctly parsing amounts such as `1.234,56 EUR`. Checks passed: 90 tests, 2 deselected, and lint reported 0 problems.",
+  "wall_clock_s": 19.08,
+  "peak_context_tokens": 5757,
+  "prompt_tokens": 31624,
+  "completion_tokens": 1352,
+  "cached_prompt_tokens": 25345,
+  "calls": 8,
+  "cache_hits": 0,
+  "tool_calls": 13,
+  "tool_errors": 0,
+  "policy_stats": {
+    "prefix_cache_calls": 8,
+    "stable_prefix_tokens_last_call": 222,
+    "stable_prefix_tokens_total": 1776
+  },
+  "memory_stats": {},
+  "check": {
+    "success": true,
+    "hidden_ok": true,
+    "project_tests_ok": true,
+    "detail": "........................................................................ [ 80%]\n..................                                                       [100%]\n90 passed, 2 deselected in 0.18s\n"
+  },
+  "success": true
+}

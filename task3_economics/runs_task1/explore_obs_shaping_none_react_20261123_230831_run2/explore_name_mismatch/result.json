@@ -1,0 +1,45 @@
+{
+  "task_id": "explore_name_mismatch",
+  "steps": 15,
+  "stop_reason": "submitted",
+  "submitted": [
+    "clip_max_score:clip_alt_score",
+    "default_fill_count:default_alt_count",
+    "default_fill_value:default_alt_value",
+    "filter_eq_price:filter_alt_price",
+    "rename_count:rename_alt_count"
+  ],
+  "wall_clock_s": 31.9,
+  "peak_context_tokens": 5949,
+  "prompt_tokens": 52991,
+  "completion_tokens": 1072,
+  "cached_prompt_tokens": 46520,
+  "calls": 15,
+  "cache_hits": 0,
+  "tool_calls": 15,
+  "tool_errors": 1,
+  "policy_stats": {
+    "policy": "obs_shaping",
+    "max_chars": 2000,
+    "dedupe": true,
+    "old_chars": null,
+    "shaped": 14,
+    "deduped": 0,
+    "chars_before": 36085,
+    "chars_after": 17310
+  },
+  "memory_stats": {},
+  "check": {
+    "success": false,
+    "precision": 1.0,
+    "recall": 0.833,
+    "f1": 0.909,
+    "expected_count": 6,
+    "submitted_count": 5,
+    "missing": [
+      "scale_weight:scale_alt_weight"
+    ],
+    "extra": []
+  },
+  "success": false
+}

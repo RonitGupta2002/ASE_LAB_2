@@ -1,0 +1,1 @@
+The issue with the default pipeline not applying stages was due to a misconfigured key in the config. Changed 'pipeline.default_stage' to 'pipeline.default_stages' in 'src/lumen/core/pipeline.py'. All tests and checks passed after the modification.

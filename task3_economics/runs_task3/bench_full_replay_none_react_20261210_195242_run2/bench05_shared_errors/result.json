@@ -1,0 +1,24 @@
+{
+  "task_id": "bench05_shared_errors",
+  "steps": 6,
+  "stop_reason": "submitted",
+  "submitted": "Fixed pipeline error leakage by making `errors` an instance attribute initialized in `Pipeline.__init__`, rather than a mutable class attribute shared across pipelines. Verified with `./run_checks.sh` (90 passed, lint clean).",
+  "wall_clock_s": 16.49,
+  "peak_context_tokens": 5351,
+  "prompt_tokens": 20859,
+  "completion_tokens": 495,
+  "cached_prompt_tokens": 18353,
+  "calls": 6,
+  "cache_hits": 0,
+  "tool_calls": 11,
+  "tool_errors": 0,
+  "policy_stats": {},
+  "memory_stats": {},
+  "check": {
+    "success": true,
+    "hidden_ok": true,
+    "project_tests_ok": true,
+    "detail": "........................................................................ [ 80%]\n..................                                                       [100%]\n90 passed, 2 deselected in 0.18s\n"
+  },
+  "success": true
+}

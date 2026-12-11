@@ -1,0 +1,24 @@
+{
+  "task_id": "bench06_csv_delimiter",
+  "steps": 7,
+  "stop_reason": "submitted",
+  "submitted": "Fixed CsvSource delimiter selection in `src/lumen/io_/csv_source.py`: an explicitly supplied delimiter is now used, and the configured delimiter remains the fallback only when the argument is `None`. Checks passed: 90 passed, 2 deselected; lint clean.",
+  "wall_clock_s": 16.45,
+  "peak_context_tokens": 5106,
+  "prompt_tokens": 24246,
+  "completion_tokens": 555,
+  "cached_prompt_tokens": 20599,
+  "calls": 7,
+  "cache_hits": 0,
+  "tool_calls": 12,
+  "tool_errors": 0,
+  "policy_stats": {},
+  "memory_stats": {},
+  "check": {
+    "success": true,
+    "hidden_ok": true,
+    "project_tests_ok": true,
+    "detail": "........................................................................ [ 80%]\n..................                                                       [100%]\n90 passed, 2 deselected in 0.21s\n"
+  },
+  "success": true
+}

@@ -1,0 +1,27 @@
+{
+  "task_id": "bench08_default_stages",
+  "steps": 14,
+  "stop_reason": "submitted",
+  "submitted": "Fixed `Pipeline()` to read `pipeline.default_stages` and ensure transforms are registered before resolving configured defaults. Verification passed: `./run_checks.sh` (90 passed, 2 deselected; lint clean) and integration tests (2 passed).",
+  "wall_clock_s": 34.35,
+  "peak_context_tokens": 9423,
+  "prompt_tokens": 101564,
+  "completion_tokens": 2130,
+  "cached_prompt_tokens": 91410,
+  "calls": 14,
+  "cache_hits": 0,
+  "tool_calls": 25,
+  "tool_errors": 1,
+  "policy_stats": {
+    "routed_model": "openai.gpt-6-luna",
+    "routing_basis": "default"
+  },
+  "memory_stats": {},
+  "check": {
+    "success": true,
+    "hidden_ok": true,
+    "project_tests_ok": true,
+    "detail": "........................................................................ [ 80%]\n..................                                                       [100%]\n90 passed, 2 deselected in 0.25s\n"
+  },
+  "success": true
+}

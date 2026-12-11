@@ -1,0 +1,60 @@
+{
+  "task_id": "explore_wrong_docstrings",
+  "steps": 18,
+  "stop_reason": "submitted",
+  "submitted": [
+    "src/lumen/transforms/clip_min_amount.py",
+    "src/lumen/transforms/default_fill_weight.py",
+    "src/lumen/transforms/round_to_count.py",
+    "src/lumen/transforms/to_text_amount.py",
+    "src/lumen/transforms/to_text_count.py"
+  ],
+  "wall_clock_s": 89.06,
+  "peak_context_tokens": 6810,
+  "prompt_tokens": 108266,
+  "completion_tokens": 8836,
+  "cached_prompt_tokens": 22917,
+  "calls": 24,
+  "cache_hits": 0,
+  "tool_calls": 63,
+  "tool_errors": 3,
+  "policy_stats": {
+    "policy": "compaction_notes",
+    "threshold": 6000,
+    "keep_recent": 1,
+    "compactions": 6,
+    "summaries_valid": 6,
+    "tokens_before": [
+      6036,
+      7791,
+      9951,
+      6467,
+      9137,
+      6501
+    ],
+    "tokens_after": [
+      3259,
+      4699,
+      5531,
+      1852,
+      5255,
+      1783
+    ],
+    "notes_seeded": 2,
+    "notes_agent_written": 4,
+    "nudge_at": 4000,
+    "nudges": 4
+  },
+  "memory_stats": {},
+  "check": {
+    "success": true,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "expected_count": 5,
+    "submitted_count": 5,
+    "missing": [],
+    "extra": []
+  },
+  "success": true
+}

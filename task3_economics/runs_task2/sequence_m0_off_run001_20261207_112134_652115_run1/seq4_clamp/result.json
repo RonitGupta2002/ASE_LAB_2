@@ -1,0 +1,108 @@
+{
+  "task_id": "seq4_clamp",
+  "steps": 20,
+  "stop_reason": "submitted",
+  "submitted": "Added the registered `clamp` transform with configurable field and bounds, plus tests covering default/custom bounds, missing fields, and registration. Added an executable `run_checks.sh` required by the check-runner test. Verification passed: `python scripts/verify.py` (98 passed, 2 deselected; lint clean).",
+  "wall_clock_s": 84.41,
+  "peak_context_tokens": 10621,
+  "prompt_tokens": 170786,
+  "completion_tokens": 5248,
+  "cached_prompt_tokens": 159165,
+  "calls": 20,
+  "cache_hits": 0,
+  "tool_calls": 36,
+  "tool_errors": 2,
+  "policy_stats": {},
+  "memory_stats": {
+    "backend": "m0",
+    "context_tokens_by_task": {
+      "seq1_dedupe": 0,
+      "seq2_empty_input": 0,
+      "seq3_config_key": 0,
+      "seq4_clamp": 0
+    },
+    "context_tokens_total": 0,
+    "store_size_bytes": 0,
+    "store_size_tokens": 0,
+    "read_events": 4,
+    "write_events": 4,
+    "events": [
+      {
+        "event": "read",
+        "task_id": "seq1_dedupe",
+        "timestamp": "2026-12-07T10:21:35.227910+00:00",
+        "context_tokens": 0,
+        "characters": 0,
+        "returned_memory": false
+      },
+      {
+        "event": "write",
+        "task_id": "seq1_dedupe",
+        "timestamp": "2026-12-07T10:22:14.318732+00:00",
+        "changed": false,
+        "detail": "M0 does not persist task data",
+        "store_size_bytes": 0,
+        "store_size_tokens": 0
+      },
+      {
+        "event": "read",
+        "task_id": "seq2_empty_input",
+        "timestamp": "2026-12-07T10:22:15.525453+00:00",
+        "context_tokens": 0,
+        "characters": 0,
+        "returned_memory": false
+      },
+      {
+        "event": "write",
+        "task_id": "seq2_empty_input",
+        "timestamp": "2026-12-07T10:22:47.201958+00:00",
+        "changed": false,
+        "detail": "M0 does not persist task data",
+        "store_size_bytes": 0,
+        "store_size_tokens": 0
+      },
+      {
+        "event": "read",
+        "task_id": "seq3_config_key",
+        "timestamp": "2026-12-07T10:22:48.279232+00:00",
+        "context_tokens": 0,
+        "characters": 0,
+        "returned_memory": false
+      },
+      {
+        "event": "write",
+        "task_id": "seq3_config_key",
+        "timestamp": "2026-12-07T10:23:17.996965+00:00",
+        "changed": false,
+        "detail": "M0 does not persist task data",
+        "store_size_bytes": 0,
+        "store_size_tokens": 0
+      },
+      {
+        "event": "read",
+        "task_id": "seq4_clamp",
+        "timestamp": "2026-12-07T10:23:19.130055+00:00",
+        "context_tokens": 0,
+        "characters": 0,
+        "returned_memory": false
+      },
+      {
+        "event": "write",
+        "task_id": "seq4_clamp",
+        "timestamp": "2026-12-07T10:24:43.536638+00:00",
+        "changed": false,
+        "detail": "M0 does not persist task data",
+        "store_size_bytes": 0,
+        "store_size_tokens": 0
+      }
+    ]
+  },
+  "check": {
+    "success": false,
+    "hidden_ok": false,
+    "project_tests_ok": true,
+    "lint_ok": true,
+    "detail": ">       assert not (ROOT / \"run_checks.sh\").exists()\nE       AssertionError: assert not True\nE        +  where True = exists()\nE        +    where exists = (PosixPath('/home/hp_narayan_wsl2_ubuntu/ASE_LAB_2/task2_long_term/logs/sequence_m0_off_run001_20261207_112134_652115/sequence_full_replay_m0_react_20261207_112134_run1/workspace') / 'run_checks.sh').exists\n\ntests/hidden/test_seq4_clamp.py:21: AssertionError\n=========================== short test summary info ============================\nFAILED tests/hidden/test_seq4_clamp.py::test_old_check_runner_stays_removed\n1 failed, 1 passed in 0.06s\n"
+  },
+  "success": false
+}

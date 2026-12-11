@@ -1,0 +1,27 @@
+{
+  "task_id": "bench05_shared_errors",
+  "steps": 7,
+  "stop_reason": "submitted",
+  "submitted": "Fixed `Pipeline.errors` in `src/lumen/core/pipeline.py` by initializing it per instance instead of sharing a mutable class-level list. This prevents errors collected by one pipeline from appearing on another. Verified with `./run_checks.sh`: 90 passed, 2 deselected; lint passed.",
+  "wall_clock_s": 16.37,
+  "peak_context_tokens": 5025,
+  "prompt_tokens": 24992,
+  "completion_tokens": 625,
+  "cached_prompt_tokens": 19528,
+  "calls": 7,
+  "cache_hits": 0,
+  "tool_calls": 11,
+  "tool_errors": 0,
+  "policy_stats": {
+    "routed_model": "openai.gpt-6-luna",
+    "routing_basis": "default"
+  },
+  "memory_stats": {},
+  "check": {
+    "success": true,
+    "hidden_ok": true,
+    "project_tests_ok": true,
+    "detail": "........................................................................ [ 80%]\n..................                                                       [100%]\n90 passed, 2 deselected in 0.20s\n"
+  },
+  "success": true
+}

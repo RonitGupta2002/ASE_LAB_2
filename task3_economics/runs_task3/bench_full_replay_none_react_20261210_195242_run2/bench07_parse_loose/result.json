@@ -1,0 +1,24 @@
+{
+  "task_id": "bench07_parse_loose",
+  "steps": 7,
+  "stop_reason": "submitted",
+  "submitted": "Fixed `parse_loose` to pass the German-format components as year, month, day when constructing the date. Project checks pass: 90 tests passed, 2 deselected; lint reports 0 problems.",
+  "wall_clock_s": 12.62,
+  "peak_context_tokens": 3012,
+  "prompt_tokens": 14898,
+  "completion_tokens": 312,
+  "cached_prompt_tokens": 13861,
+  "calls": 7,
+  "cache_hits": 0,
+  "tool_calls": 7,
+  "tool_errors": 0,
+  "policy_stats": {},
+  "memory_stats": {},
+  "check": {
+    "success": true,
+    "hidden_ok": true,
+    "project_tests_ok": true,
+    "detail": "........................................................................ [ 80%]\n..................                                                       [100%]\n90 passed, 2 deselected in 0.18s\n"
+  },
+  "success": true
+}
