@@ -1,0 +1,28 @@
+{
+  "task_id": "seq5_migrate_legacy",
+  "steps": 13,
+  "stop_reason": "submitted",
+  "submitted": "Removed the deprecated `flatten_record` import and call from the `clip_alt_score` transform. Its flat-record handling remains unchanged. The targeted transform tests pass. The project check runner is currently blocked by an existing failing test that expects a missing `run_checks.sh`; excluding that test exposes two existing lint failures in `src/lumen/transforms/dedupe.py`.",
+  "wall_clock_s": 29.32,
+  "peak_context_tokens": 7113,
+  "prompt_tokens": 52942,
+  "completion_tokens": 1510,
+  "cached_prompt_tokens": 45228,
+  "calls": 13,
+  "cache_hits": 0,
+  "tool_calls": 18,
+  "tool_errors": 0,
+  "policy_stats": {
+    "routed_model": "openai.gpt-6-luna",
+    "routing_basis": "default"
+  },
+  "memory_stats": {},
+  "check": {
+    "success": false,
+    "hidden_ok": true,
+    "project_tests_ok": false,
+    "lint_ok": false,
+    "detail": "st_check_runner_is_executable():\n        runner = ROOT / \"run_checks.sh\"\n>       assert runner.is_file()\nE       AssertionError: assert False\nE        +  where False = is_file()\nE        +    where is_file = PosixPath('/home/flome/Git/ASE_LAB_2/runs/sequence_full_replay_none_task_router_20261211_153246_run1/workspace/run_checks.sh').is_file\n\ntests/unit/test_check_runner.py:10: AssertionError\n=========================== short test summary info ============================\nFAILED tests/unit/test_check_runner.py::test_check_runner_is_executable - Ass...\n1 failed, 92 passed, 2 deselected in 0.12s\n"
+  },
+  "success": false
+}

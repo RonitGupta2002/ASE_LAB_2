@@ -1,0 +1,31 @@
+{
+  "task_id": "seq5_migrate_legacy",
+  "steps": 11,
+  "stop_reason": "submitted",
+  "submitted": [
+    "Removed deprecated import of 'flatten_record' and its usage in 'clip_alt_score'.",
+    "Project checks failed due to missing 'run_checks.sh' file. Further investigation is needed."
+  ],
+  "wall_clock_s": 14.5,
+  "peak_context_tokens": 4541,
+  "prompt_tokens": 23558,
+  "completion_tokens": 423,
+  "cached_prompt_tokens": 17536,
+  "calls": 11,
+  "cache_hits": 0,
+  "tool_calls": 12,
+  "tool_errors": 1,
+  "policy_stats": {
+    "routed_model": "openai.gpt-4o-mini",
+    "routing_basis": "task_id"
+  },
+  "memory_stats": {},
+  "check": {
+    "success": false,
+    "hidden_ok": true,
+    "project_tests_ok": false,
+    "lint_ok": true,
+    "detail": "st_check_runner_is_executable():\n        runner = ROOT / \"run_checks.sh\"\n>       assert runner.is_file()\nE       AssertionError: assert False\nE        +  where False = is_file()\nE        +    where is_file = PosixPath('/home/flome/Git/ASE_LAB_2/runs/sequence_full_replay_none_task_router_20261211_153253_run1/workspace/run_checks.sh').is_file\n\ntests/unit/test_check_runner.py:10: AssertionError\n=========================== short test summary info ============================\nFAILED tests/unit/test_check_runner.py::test_check_runner_is_executable - Ass...\n1 failed, 94 passed, 2 deselected in 0.13s\n"
+  },
+  "success": false
+}

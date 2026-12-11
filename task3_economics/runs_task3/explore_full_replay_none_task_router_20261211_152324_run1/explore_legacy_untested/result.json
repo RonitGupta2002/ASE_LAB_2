@@ -1,0 +1,36 @@
+{
+  "task_id": "explore_legacy_untested",
+  "steps": 4,
+  "stop_reason": "submitted",
+  "submitted": [],
+  "wall_clock_s": 7.2,
+  "peak_context_tokens": 2227,
+  "prompt_tokens": 6037,
+  "completion_tokens": 144,
+  "cached_prompt_tokens": 3456,
+  "calls": 4,
+  "cache_hits": 0,
+  "tool_calls": 4,
+  "tool_errors": 0,
+  "policy_stats": {
+    "routed_model": "openai.gpt-4o-mini",
+    "routing_basis": "task_id"
+  },
+  "memory_stats": {},
+  "check": {
+    "success": false,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "expected_count": 4,
+    "submitted_count": 0,
+    "missing": [
+      "src/lumen/transforms/clip_min_amount.py",
+      "src/lumen/transforms/filter_eq_score.py",
+      "src/lumen/transforms/filter_eq_weight.py",
+      "src/lumen/transforms/scale_price.py"
+    ],
+    "extra": []
+  },
+  "success": false
+}

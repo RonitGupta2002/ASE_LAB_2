@@ -1,0 +1,28 @@
+{
+  "task_id": "seq4_clamp",
+  "steps": 30,
+  "stop_reason": "max_steps",
+  "submitted": null,
+  "wall_clock_s": 81.05,
+  "peak_context_tokens": 21754,
+  "prompt_tokens": 301843,
+  "completion_tokens": 2118,
+  "cached_prompt_tokens": 259328,
+  "calls": 30,
+  "cache_hits": 0,
+  "tool_calls": 33,
+  "tool_errors": 2,
+  "policy_stats": {
+    "routed_model": "openai.gpt-4o-mini",
+    "routing_basis": "task_id"
+  },
+  "memory_stats": {},
+  "check": {
+    "success": false,
+    "hidden_ok": false,
+    "project_tests_ok": false,
+    "lint_ok": true,
+    "detail": "                      [100%]\n=================================== FAILURES ===================================\n__________________________________ test_clamp __________________________________\n\n    def test_clamp():\n>       stage = get_stage(\"clamp\")()\n                ^^^^^^^^^^^^^^^^^^^^\nE       TypeError: clamp() missing 1 required positional argument: 'value'\n\ntests/hidden/test_seq4_clamp.py:12: TypeError\n=========================== short test summary info ============================\nFAILED tests/hidden/test_seq4_clamp.py::test_clamp - TypeError: clamp() missi...\n1 failed, 1 passed in 0.03s\n"
+  },
+  "success": false
+}

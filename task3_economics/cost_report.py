@@ -491,6 +491,7 @@ def build_report() -> dict[str, Any]:
                     trajectory["model_call_cost_usd"]
                     + trajectory["infrastructure_cost_usd"]
                     + trajectory["review_cost_usd"]
+                    + trajectory["retry_amplified_cost_usd"]
                     + trajectory["rework_cost_usd"]
                 )
 
@@ -501,7 +502,13 @@ def build_report() -> dict[str, Any]:
             retry_amplified_cost = sum(
                 row["retry_amplified_cost_usd"] for row in attempts
             )
-            total_cost = model_cost + infra_cost + review_cost + task_rework
+            total_cost = (
+                model_cost
+                + infra_cost
+                + review_cost
+                + retry_amplified_cost
+                + task_rework
+            )
             solved = any(row["success"] for row in attempts)
             suite_task_rows.append(
                 {

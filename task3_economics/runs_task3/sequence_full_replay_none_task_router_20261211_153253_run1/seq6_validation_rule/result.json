@@ -1,0 +1,28 @@
+{
+  "task_id": "seq6_validation_rule",
+  "steps": 6,
+  "stop_reason": "submitted",
+  "submitted": "Added the function `numeric_fields(record, fields)` to `src/lumen/validation/rules.py` that checks specified fields in a record and returns the names of those fields that are not numeric or are missing.",
+  "wall_clock_s": 14.09,
+  "peak_context_tokens": 3150,
+  "prompt_tokens": 8281,
+  "completion_tokens": 787,
+  "cached_prompt_tokens": 4352,
+  "calls": 6,
+  "cache_hits": 0,
+  "tool_calls": 6,
+  "tool_errors": 0,
+  "policy_stats": {
+    "routed_model": "openai.gpt-4o-mini",
+    "routing_basis": "task_id"
+  },
+  "memory_stats": {},
+  "check": {
+    "success": false,
+    "hidden_ok": true,
+    "project_tests_ok": false,
+    "lint_ok": false,
+    "detail": "st_check_runner_is_executable():\n        runner = ROOT / \"run_checks.sh\"\n>       assert runner.is_file()\nE       AssertionError: assert False\nE        +  where False = is_file()\nE        +    where is_file = PosixPath('/home/flome/Git/ASE_LAB_2/runs/sequence_full_replay_none_task_router_20261211_153253_run1/workspace/run_checks.sh').is_file\n\ntests/unit/test_check_runner.py:10: AssertionError\n=========================== short test summary info ============================\nFAILED tests/unit/test_check_runner.py::test_check_runner_is_executable - Ass...\n1 failed, 94 passed, 2 deselected in 0.12s\n"
+  },
+  "success": false
+}

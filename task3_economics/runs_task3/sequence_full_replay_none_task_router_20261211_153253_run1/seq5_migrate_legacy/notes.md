@@ -1,0 +1,1 @@
+The task to remove deprecated import from 'clip_alt_score' has been completed. The import and call to 'flatten_record' were successfully removed. However, the project's checks failed due to a missing 'run_checks.sh' file. Further investigation is needed on how the project is supposed to run its checks.

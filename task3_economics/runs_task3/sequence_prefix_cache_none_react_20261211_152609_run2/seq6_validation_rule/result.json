@@ -1,0 +1,29 @@
+{
+  "task_id": "seq6_validation_rule",
+  "steps": 12,
+  "stop_reason": "submitted",
+  "submitted": "Added `numeric_fields(record, fields)` to return fields with missing or non-numeric values, excluding booleans. Added unit coverage for integers, floats, strings, booleans, and missing fields. `./run_checks.sh` passes (97 tests; lint clean).",
+  "wall_clock_s": 30.93,
+  "peak_context_tokens": 5587,
+  "prompt_tokens": 45313,
+  "completion_tokens": 1874,
+  "cached_prompt_tokens": 39111,
+  "calls": 12,
+  "cache_hits": 0,
+  "tool_calls": 17,
+  "tool_errors": 0,
+  "policy_stats": {
+    "prefix_cache_calls": 12,
+    "stable_prefix_tokens_last_call": 191,
+    "stable_prefix_tokens_total": 2292
+  },
+  "memory_stats": {},
+  "check": {
+    "success": true,
+    "hidden_ok": true,
+    "project_tests_ok": true,
+    "lint_ok": true,
+    "detail": "lint: 0 problem(s)\n"
+  },
+  "success": true
+}

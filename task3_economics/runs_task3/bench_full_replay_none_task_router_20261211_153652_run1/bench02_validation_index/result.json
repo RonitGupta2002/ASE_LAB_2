@@ -1,0 +1,27 @@
+{
+  "task_id": "bench02_validation_index",
+  "steps": 8,
+  "stop_reason": "submitted",
+  "submitted": "Fixed `validate_all` to use the zero-based record index consistently in missing-field messages, matching its empty-record messages. Verified with `./run_checks.sh`: 90 passed, 2 deselected; lint passed.",
+  "wall_clock_s": 20.01,
+  "peak_context_tokens": 4944,
+  "prompt_tokens": 28160,
+  "completion_tokens": 1295,
+  "cached_prompt_tokens": 22706,
+  "calls": 8,
+  "cache_hits": 0,
+  "tool_calls": 13,
+  "tool_errors": 0,
+  "policy_stats": {
+    "routed_model": "openai.gpt-6-luna",
+    "routing_basis": "default"
+  },
+  "memory_stats": {},
+  "check": {
+    "success": true,
+    "hidden_ok": true,
+    "project_tests_ok": true,
+    "detail": "........................................................................ [ 80%]\n..................                                                       [100%]\n90 passed, 2 deselected in 0.17s\n"
+  },
+  "success": true
+}

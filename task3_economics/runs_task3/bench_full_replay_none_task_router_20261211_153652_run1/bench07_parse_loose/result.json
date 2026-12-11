@@ -1,0 +1,27 @@
+{
+  "task_id": "bench07_parse_loose",
+  "steps": 6,
+  "stop_reason": "submitted",
+  "submitted": "Fixed the `parse_loose` function in `src/lumen/util/dates.py` to correctly interpret German date format by swapping day and month when returning the date.",
+  "wall_clock_s": 8.18,
+  "peak_context_tokens": 3050,
+  "prompt_tokens": 9942,
+  "completion_tokens": 174,
+  "cached_prompt_tokens": 6400,
+  "calls": 6,
+  "cache_hits": 0,
+  "tool_calls": 6,
+  "tool_errors": 0,
+  "policy_stats": {
+    "routed_model": "openai.gpt-4o-mini",
+    "routing_basis": "task_id"
+  },
+  "memory_stats": {},
+  "check": {
+    "success": true,
+    "hidden_ok": true,
+    "project_tests_ok": true,
+    "detail": "........................................................................ [ 80%]\n..................                                                       [100%]\n90 passed, 2 deselected in 0.17s\n"
+  },
+  "success": true
+}
