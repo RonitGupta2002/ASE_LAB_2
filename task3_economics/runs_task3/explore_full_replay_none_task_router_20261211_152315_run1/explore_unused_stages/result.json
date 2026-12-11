@@ -1,0 +1,42 @@
+{
+  "task_id": "explore_unused_stages",
+  "steps": 6,
+  "stop_reason": "context_limit",
+  "submitted": null,
+  "wall_clock_s": 17.15,
+  "peak_context_tokens": 8138,
+  "prompt_tokens": 20431,
+  "completion_tokens": 1464,
+  "cached_prompt_tokens": 12223,
+  "calls": 5,
+  "cache_hits": 0,
+  "tool_calls": 9,
+  "tool_errors": 0,
+  "policy_stats": {
+    "routed_model": "openai.gpt-6-luna",
+    "routing_basis": "default"
+  },
+  "memory_stats": {},
+  "check": {
+    "success": false,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "expected_count": 12,
+    "submitted_count": 0,
+    "missing": [
+      "clip_min_amount",
+      "default_alt_count",
+      "default_fill_weight",
+      "filter_eq_score",
+      "filter_eq_weight",
+      "filter_gt_score",
+      "offset_weight",
+      "round_to_value",
+      "scale_alt_weight",
+      "scale_price"
+    ],
+    "extra": []
+  },
+  "success": false
+}

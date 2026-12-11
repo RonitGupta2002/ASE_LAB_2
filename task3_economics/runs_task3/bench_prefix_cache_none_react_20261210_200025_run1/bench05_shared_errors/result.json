@@ -1,0 +1,28 @@
+{
+  "task_id": "bench05_shared_errors",
+  "steps": 5,
+  "stop_reason": "submitted",
+  "submitted": "Fixed the shared-error bug by initializing `errors` on each `Pipeline` instance instead of as a class-level list. Verified with `./run_checks.sh`: 90 passed, 2 deselected, and lint passed.",
+  "wall_clock_s": 10.64,
+  "peak_context_tokens": 5398,
+  "prompt_tokens": 17606,
+  "completion_tokens": 408,
+  "cached_prompt_tokens": 11817,
+  "calls": 5,
+  "cache_hits": 0,
+  "tool_calls": 10,
+  "tool_errors": 0,
+  "policy_stats": {
+    "prefix_cache_calls": 5,
+    "stable_prefix_tokens_last_call": 224,
+    "stable_prefix_tokens_total": 1120
+  },
+  "memory_stats": {},
+  "check": {
+    "success": true,
+    "hidden_ok": true,
+    "project_tests_ok": true,
+    "detail": "........................................................................ [ 80%]\n..................                                                       [100%]\n90 passed, 2 deselected in 0.17s\n"
+  },
+  "success": true
+}

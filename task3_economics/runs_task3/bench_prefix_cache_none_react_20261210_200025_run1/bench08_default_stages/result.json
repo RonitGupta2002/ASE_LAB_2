@@ -1,0 +1,28 @@
+{
+  "task_id": "bench08_default_stages",
+  "steps": 12,
+  "stop_reason": "submitted",
+  "submitted": "Fixed Pipeline() default stage initialization. It now reads the configured `pipeline.default_stages` key and imports transforms before resolving stage names so they are registered. Verified with `./run_checks.sh` and the integration tests.",
+  "wall_clock_s": 31.61,
+  "peak_context_tokens": 9343,
+  "prompt_tokens": 82504,
+  "completion_tokens": 2098,
+  "cached_prompt_tokens": 72434,
+  "calls": 12,
+  "cache_hits": 0,
+  "tool_calls": 24,
+  "tool_errors": 0,
+  "policy_stats": {
+    "prefix_cache_calls": 12,
+    "stable_prefix_tokens_last_call": 217,
+    "stable_prefix_tokens_total": 2604
+  },
+  "memory_stats": {},
+  "check": {
+    "success": true,
+    "hidden_ok": true,
+    "project_tests_ok": true,
+    "detail": "........................................................................ [ 80%]\n..................                                                       [100%]\n90 passed, 2 deselected in 0.16s\n"
+  },
+  "success": true
+}

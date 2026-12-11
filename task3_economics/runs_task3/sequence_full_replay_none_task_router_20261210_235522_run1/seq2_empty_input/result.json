@@ -1,0 +1,28 @@
+{
+  "task_id": "seq2_empty_input",
+  "steps": 30,
+  "stop_reason": "max_steps",
+  "submitted": null,
+  "wall_clock_s": 58.48,
+  "peak_context_tokens": 15456,
+  "prompt_tokens": 223504,
+  "completion_tokens": 2026,
+  "cached_prompt_tokens": 207232,
+  "calls": 30,
+  "cache_hits": 0,
+  "tool_calls": 30,
+  "tool_errors": 5,
+  "policy_stats": {
+    "routed_model": "openai.gpt-4o-mini",
+    "routing_basis": "task_id"
+  },
+  "memory_stats": {},
+  "check": {
+    "success": false,
+    "hidden_ok": false,
+    "project_tests_ok": false,
+    "lint_ok": true,
+    "detail": "men/transforms/dedupe.py:19: in <module>\n    from lumen.transforms import register_transform\nE   ImportError: cannot import name 'register_transform' from partially initialized module 'lumen.transforms' (most likely due to a circular import) (/home/flome/Git/ASE_LAB_2/runs/sequence_full_replay_none_task_router_20261210_235522_run1/workspace/src/lumen/transforms/__init__.py)\n=========================== short test summary info ============================\nERROR tests/hidden/test_seq2_empty_input.py\n!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 0.08s\n"
+  },
+  "success": false
+}

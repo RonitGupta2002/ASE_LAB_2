@@ -1,0 +1,28 @@
+{
+  "task_id": "bench05_shared_errors",
+  "steps": 7,
+  "stop_reason": "submitted",
+  "submitted": "Fixed shared pipeline errors by moving `errors` from a class-level mutable list to a per-instance list initialized in `Pipeline.__init__`. Pipelines no longer inherit errors recorded by other runs. Verification: `./run_checks.sh` passed (90 passed, 2 deselected; lint clean).",
+  "wall_clock_s": 12.66,
+  "peak_context_tokens": 6803,
+  "prompt_tokens": 30969,
+  "completion_tokens": 579,
+  "cached_prompt_tokens": 23677,
+  "calls": 7,
+  "cache_hits": 0,
+  "tool_calls": 14,
+  "tool_errors": 0,
+  "policy_stats": {
+    "prefix_cache_calls": 7,
+    "stable_prefix_tokens_last_call": 224,
+    "stable_prefix_tokens_total": 1568
+  },
+  "memory_stats": {},
+  "check": {
+    "success": true,
+    "hidden_ok": true,
+    "project_tests_ok": true,
+    "detail": "........................................................................ [ 80%]\n..................                                                       [100%]\n90 passed, 2 deselected in 0.18s\n"
+  },
+  "success": true
+}

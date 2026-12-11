@@ -1,0 +1,27 @@
+{
+  "task_id": "bench01_to_str_none",
+  "steps": 6,
+  "stop_reason": "submitted",
+  "submitted": "Fixed `to_str` in `src/lumen/util/text.py` to return an empty string for `None` while continuing to stringify other values. Verified with `./run_checks.sh`: 90 passed, 2 deselected, lint clean.",
+  "wall_clock_s": 11.95,
+  "peak_context_tokens": 5512,
+  "prompt_tokens": 22013,
+  "completion_tokens": 531,
+  "cached_prompt_tokens": 16025,
+  "calls": 6,
+  "cache_hits": 0,
+  "tool_calls": 14,
+  "tool_errors": 0,
+  "policy_stats": {
+    "routed_model": "openai.gpt-6-luna",
+    "routing_basis": "default"
+  },
+  "memory_stats": {},
+  "check": {
+    "success": true,
+    "hidden_ok": true,
+    "project_tests_ok": true,
+    "detail": "........................................................................ [ 80%]\n..................                                                       [100%]\n90 passed, 2 deselected in 0.18s\n"
+  },
+  "success": true
+}

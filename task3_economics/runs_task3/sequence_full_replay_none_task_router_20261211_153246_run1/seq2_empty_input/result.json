@@ -1,0 +1,28 @@
+{
+  "task_id": "seq2_empty_input",
+  "steps": 30,
+  "stop_reason": "max_steps",
+  "submitted": null,
+  "wall_clock_s": 56.46,
+  "peak_context_tokens": 7957,
+  "prompt_tokens": 149789,
+  "completion_tokens": 1078,
+  "cached_prompt_tokens": 139776,
+  "calls": 30,
+  "cache_hits": 0,
+  "tool_calls": 30,
+  "tool_errors": 5,
+  "policy_stats": {
+    "routed_model": "openai.gpt-4o-mini",
+    "routing_basis": "task_id"
+  },
+  "memory_stats": {},
+  "check": {
+    "success": false,
+    "hidden_ok": true,
+    "project_tests_ok": false,
+    "lint_ok": false,
+    "detail": "          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/usr/lib/python3.14/ast.py:46: in parse\n    return compile(source, filename, mode, flags,\nE     File \"/home/flome/Git/ASE_LAB_2/runs/sequence_full_replay_none_task_router_20261211_153246_run1/workspace/tests/unit/test_scale_value.py\", line 23\nE       ScaleValue().apply([{'other': 1}])\nE   IndentationError: unexpected indent\n=========================== short test summary info ============================\nERROR tests/unit/test_scale_value.py\n!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n2 deselected, 1 error in 0.18s\n"
+  },
+  "success": false
+}

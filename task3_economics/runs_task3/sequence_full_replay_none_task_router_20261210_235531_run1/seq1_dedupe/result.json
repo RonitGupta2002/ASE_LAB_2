@@ -1,0 +1,28 @@
+{
+  "task_id": "seq1_dedupe",
+  "steps": 7,
+  "stop_reason": "submitted",
+  "submitted": "Implemented and registered the `dedupe` transform in `src/lumen/transforms/dedupe.py`. It keeps the first record for each value of the configured field (default `id`). Added unit tests for deduplication, custom fields, and registration. `./run_checks.sh` passes: 93 tests passed, 2 deselected; lint reports 0 problems.",
+  "wall_clock_s": 19.51,
+  "peak_context_tokens": 7546,
+  "prompt_tokens": 35650,
+  "completion_tokens": 1645,
+  "cached_prompt_tokens": 27530,
+  "calls": 7,
+  "cache_hits": 0,
+  "tool_calls": 18,
+  "tool_errors": 0,
+  "policy_stats": {
+    "routed_model": "openai.gpt-6-luna",
+    "routing_basis": "default"
+  },
+  "memory_stats": {},
+  "check": {
+    "success": true,
+    "hidden_ok": true,
+    "project_tests_ok": true,
+    "lint_ok": true,
+    "detail": "lint: 0 problem(s)\n"
+  },
+  "success": true
+}

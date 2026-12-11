@@ -1,0 +1,29 @@
+{
+  "task_id": "seq2_empty_input",
+  "steps": 8,
+  "stop_reason": "submitted",
+  "submitted": "Updated `scale_value` to skip records that do not contain the configured field, and added a unit test verifying such records are excluded while matching records are scaled. Checks pass: 92 passed, 2 deselected; lint reports 0 problems.",
+  "wall_clock_s": 17.7,
+  "peak_context_tokens": 6721,
+  "prompt_tokens": 34836,
+  "completion_tokens": 1139,
+  "cached_prompt_tokens": 27540,
+  "calls": 8,
+  "cache_hits": 0,
+  "tool_calls": 17,
+  "tool_errors": 0,
+  "policy_stats": {
+    "prefix_cache_calls": 8,
+    "stable_prefix_tokens_last_call": 210,
+    "stable_prefix_tokens_total": 1680
+  },
+  "memory_stats": {},
+  "check": {
+    "success": true,
+    "hidden_ok": true,
+    "project_tests_ok": true,
+    "lint_ok": true,
+    "detail": "lint: 0 problem(s)\n"
+  },
+  "success": true
+}

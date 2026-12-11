@@ -1,0 +1,29 @@
+{
+  "task_id": "seq3_config_key",
+  "steps": 7,
+  "stop_reason": "submitted",
+  "submitted": "Added `pipeline.max_batch = 250` to `project.toml` and configured `Pipeline.max_batch` to read the key, defaulting to 250 if it is missing. `./run_checks.sh` passed: 92 tests passed, 2 deselected, and lint reported 0 problems.",
+  "wall_clock_s": 11.23,
+  "peak_context_tokens": 4843,
+  "prompt_tokens": 24724,
+  "completion_tokens": 580,
+  "cached_prompt_tokens": 19442,
+  "calls": 7,
+  "cache_hits": 0,
+  "tool_calls": 11,
+  "tool_errors": 0,
+  "policy_stats": {
+    "prefix_cache_calls": 7,
+    "stable_prefix_tokens_last_call": 196,
+    "stable_prefix_tokens_total": 1372
+  },
+  "memory_stats": {},
+  "check": {
+    "success": true,
+    "hidden_ok": true,
+    "project_tests_ok": true,
+    "lint_ok": true,
+    "detail": "lint: 0 problem(s)\n"
+  },
+  "success": true
+}

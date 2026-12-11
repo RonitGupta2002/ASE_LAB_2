@@ -1,0 +1,368 @@
+{
+  "config": {
+    "suite": "explore",
+    "policy": "full_replay",
+    "policy_options": "{}",
+    "memory": "none",
+    "memory_options": "{}",
+    "loop": "task_router",
+    "loop_options": "{\"default_model\":\"openai.gpt-6-luna\",\"routes\":{\"explore_legacy_untested\": \"openai.gpt-4o-mini\",\"explore_dead_config\": \"openai.gpt-4o-mini\",\"explore_unused_stages\": \"openai.gpt-4o-mini\",\"explore_deprecated_api\": \"openai.gpt-4o-mini\"}}",
+    "model": "openai.gpt-6-luna",
+    "runs": 1,
+    "limit": null,
+    "tasks": null,
+    "max_steps": 30,
+    "max_prompt_tokens": 400000,
+    "context_limit": 8000,
+    "cache_mode": "off",
+    "cache_salt": "913bf700|run1",
+    "out": null,
+    "run_dir": "/home/flome/Git/ASE_LAB_2/runs",
+    "extra_modules": "task3_economics/levers.py"
+  },
+  "summary": {
+    "label": "explore_full_replay_none_task_router",
+    "tasks": 7,
+    "runs": 1,
+    "rows": 7,
+    "finished": true,
+    "success_rate": 0.286,
+    "total_prompt_tokens": 55963,
+    "total_completion_tokens": 3497,
+    "mean_steps": 4.43,
+    "wall_clock_s": 85.4,
+    "calls": 29,
+    "cache_hits": 0
+  },
+  "rows": [
+    {
+      "task_id": "explore_legacy_untested",
+      "steps": 4,
+      "stop_reason": "submitted",
+      "submitted": [],
+      "wall_clock_s": 7.2,
+      "peak_context_tokens": 2227,
+      "prompt_tokens": 6037,
+      "completion_tokens": 144,
+      "cached_prompt_tokens": 3456,
+      "calls": 4,
+      "cache_hits": 0,
+      "tool_calls": 4,
+      "tool_errors": 0,
+      "policy_stats": {
+        "routed_model": "openai.gpt-4o-mini",
+        "routing_basis": "task_id"
+      },
+      "memory_stats": {},
+      "check": {
+        "success": false,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "expected_count": 4,
+        "submitted_count": 0,
+        "missing": [
+          "src/lumen/transforms/clip_min_amount.py",
+          "src/lumen/transforms/filter_eq_score.py",
+          "src/lumen/transforms/filter_eq_weight.py",
+          "src/lumen/transforms/scale_price.py"
+        ],
+        "extra": []
+      },
+      "success": false,
+      "run": 1,
+      "suite": "explore",
+      "policy": "full_replay",
+      "memory": "none",
+      "loop": "task_router",
+      "model": "openai.gpt-6-luna",
+      "order": 1
+    },
+    {
+      "task_id": "explore_unused_stages",
+      "steps": 4,
+      "stop_reason": "context_limit",
+      "submitted": null,
+      "wall_clock_s": 21.35,
+      "peak_context_tokens": 8045,
+      "prompt_tokens": 3146,
+      "completion_tokens": 1402,
+      "cached_prompt_tokens": 0,
+      "calls": 3,
+      "cache_hits": 0,
+      "tool_calls": 52,
+      "tool_errors": 0,
+      "policy_stats": {
+        "routed_model": "openai.gpt-4o-mini",
+        "routing_basis": "task_id"
+      },
+      "memory_stats": {},
+      "check": {
+        "success": false,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "expected_count": 12,
+        "submitted_count": 0,
+        "missing": [
+          "clip_min_amount",
+          "default_alt_count",
+          "default_fill_weight",
+          "filter_eq_score",
+          "filter_eq_weight",
+          "filter_gt_score",
+          "offset_weight",
+          "round_to_value",
+          "scale_alt_weight",
+          "scale_price"
+        ],
+        "extra": []
+      },
+      "success": false,
+      "run": 1,
+      "suite": "explore",
+      "policy": "full_replay",
+      "memory": "none",
+      "loop": "task_router",
+      "model": "openai.gpt-6-luna",
+      "order": 2
+    },
+    {
+      "task_id": "explore_deprecated_api",
+      "steps": 4,
+      "stop_reason": "submitted",
+      "submitted": [
+        "lumen.core.stage.run_all:3.0",
+        "lumen.util.dates.parse_loose:4.0",
+        "lumen.util.legacy.coerce:3.0",
+        "lumen.util.legacy.old_parse_date:3.0",
+        "lumen.util.legacy.flatten_record:2.5",
+        "lumen.util.money.to_cents_float:4.0",
+        "lumen.util.text.squeeze:2.5"
+      ],
+      "wall_clock_s": 17.31,
+      "peak_context_tokens": 3108,
+      "prompt_tokens": 6828,
+      "completion_tokens": 418,
+      "cached_prompt_tokens": 2688,
+      "calls": 4,
+      "cache_hits": 0,
+      "tool_calls": 7,
+      "tool_errors": 0,
+      "policy_stats": {
+        "routed_model": "openai.gpt-4o-mini",
+        "routing_basis": "task_id"
+      },
+      "memory_stats": {},
+      "check": {
+        "success": false,
+        "precision": 0.857,
+        "recall": 0.857,
+        "f1": 0.857,
+        "expected_count": 7,
+        "submitted_count": 7,
+        "missing": [
+          "lumen.core.stage.stage.run_all:3.0"
+        ],
+        "extra": [
+          "lumen.core.stage.run_all:3.0"
+        ]
+      },
+      "success": false,
+      "run": 1,
+      "suite": "explore",
+      "policy": "full_replay",
+      "memory": "none",
+      "loop": "task_router",
+      "model": "openai.gpt-6-luna",
+      "order": 3
+    },
+    {
+      "task_id": "explore_dead_config",
+      "steps": 6,
+      "stop_reason": "submitted",
+      "submitted": [
+        "lumen.legacy.coerce_enabled",
+        "lumen.reporting.format",
+        "lumen.reporting.destination",
+        "lumen.telemetry.endpoint"
+      ],
+      "wall_clock_s": 14.26,
+      "peak_context_tokens": 3457,
+      "prompt_tokens": 9684,
+      "completion_tokens": 468,
+      "cached_prompt_tokens": 5120,
+      "calls": 6,
+      "cache_hits": 0,
+      "tool_calls": 6,
+      "tool_errors": 0,
+      "policy_stats": {
+        "routed_model": "openai.gpt-4o-mini",
+        "routing_basis": "task_id"
+      },
+      "memory_stats": {},
+      "check": {
+        "success": false,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "expected_count": 5,
+        "submitted_count": 4,
+        "missing": [
+          "io.null_marker",
+          "legacy.coerce_enabled",
+          "reporting.destination",
+          "reporting.format",
+          "telemetry.endpoint"
+        ],
+        "extra": [
+          "lumen.legacy.coerce_enabled",
+          "lumen.reporting.destination",
+          "lumen.reporting.format",
+          "lumen.telemetry.endpoint"
+        ]
+      },
+      "success": false,
+      "run": 1,
+      "suite": "explore",
+      "policy": "full_replay",
+      "memory": "none",
+      "loop": "task_router",
+      "model": "openai.gpt-6-luna",
+      "order": 4
+    },
+    {
+      "task_id": "explore_closed_todos",
+      "steps": 4,
+      "stop_reason": "submitted",
+      "submitted": [
+        "ISSUE-101",
+        "ISSUE-103",
+        "ISSUE-105",
+        "ISSUE-107",
+        "ISSUE-110"
+      ],
+      "wall_clock_s": 6.62,
+      "peak_context_tokens": 2991,
+      "prompt_tokens": 7458,
+      "completion_tokens": 148,
+      "cached_prompt_tokens": 4175,
+      "calls": 4,
+      "cache_hits": 0,
+      "tool_calls": 4,
+      "tool_errors": 0,
+      "policy_stats": {
+        "routed_model": "openai.gpt-6-luna",
+        "routing_basis": "default"
+      },
+      "memory_stats": {},
+      "check": {
+        "success": true,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "expected_count": 5,
+        "submitted_count": 5,
+        "missing": [],
+        "extra": []
+      },
+      "success": true,
+      "run": 1,
+      "suite": "explore",
+      "policy": "full_replay",
+      "memory": "none",
+      "loop": "task_router",
+      "model": "openai.gpt-6-luna",
+      "order": 5
+    },
+    {
+      "task_id": "explore_name_mismatch",
+      "steps": 4,
+      "stop_reason": "submitted",
+      "submitted": [
+        "clip_max_score:clip_alt_score",
+        "default_fill_count:default_alt_count",
+        "default_fill_value:default_alt_value",
+        "filter_eq_price:filter_alt_price",
+        "rename_count:rename_alt_count",
+        "scale_weight:scale_alt_weight"
+      ],
+      "wall_clock_s": 7.89,
+      "peak_context_tokens": 5484,
+      "prompt_tokens": 11561,
+      "completion_tokens": 291,
+      "cached_prompt_tokens": 5847,
+      "calls": 4,
+      "cache_hits": 0,
+      "tool_calls": 4,
+      "tool_errors": 0,
+      "policy_stats": {
+        "routed_model": "openai.gpt-6-luna",
+        "routing_basis": "default"
+      },
+      "memory_stats": {},
+      "check": {
+        "success": true,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "expected_count": 6,
+        "submitted_count": 6,
+        "missing": [],
+        "extra": []
+      },
+      "success": true,
+      "run": 1,
+      "suite": "explore",
+      "policy": "full_replay",
+      "memory": "none",
+      "loop": "task_router",
+      "model": "openai.gpt-6-luna",
+      "order": 6
+    },
+    {
+      "task_id": "explore_wrong_docstrings",
+      "steps": 5,
+      "stop_reason": "context_limit",
+      "submitted": null,
+      "wall_clock_s": 10.61,
+      "peak_context_tokens": 10611,
+      "prompt_tokens": 11249,
+      "completion_tokens": 626,
+      "cached_prompt_tokens": 4810,
+      "calls": 4,
+      "cache_hits": 0,
+      "tool_calls": 15,
+      "tool_errors": 0,
+      "policy_stats": {
+        "routed_model": "openai.gpt-6-luna",
+        "routing_basis": "default"
+      },
+      "memory_stats": {},
+      "check": {
+        "success": false,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "expected_count": 5,
+        "submitted_count": 0,
+        "missing": [
+          "src/lumen/transforms/clip_min_amount.py",
+          "src/lumen/transforms/default_fill_weight.py",
+          "src/lumen/transforms/round_to_count.py",
+          "src/lumen/transforms/to_text_amount.py",
+          "src/lumen/transforms/to_text_count.py"
+        ],
+        "extra": []
+      },
+      "success": false,
+      "run": 1,
+      "suite": "explore",
+      "policy": "full_replay",
+      "memory": "none",
+      "loop": "task_router",
+      "model": "openai.gpt-6-luna",
+      "order": 7
+    }
+  ]
+}

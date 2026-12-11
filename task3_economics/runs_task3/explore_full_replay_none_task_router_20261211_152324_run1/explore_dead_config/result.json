@@ -1,0 +1,47 @@
+{
+  "task_id": "explore_dead_config",
+  "steps": 6,
+  "stop_reason": "submitted",
+  "submitted": [
+    "lumen.legacy.coerce_enabled",
+    "lumen.reporting.format",
+    "lumen.reporting.destination",
+    "lumen.telemetry.endpoint"
+  ],
+  "wall_clock_s": 14.26,
+  "peak_context_tokens": 3457,
+  "prompt_tokens": 9684,
+  "completion_tokens": 468,
+  "cached_prompt_tokens": 5120,
+  "calls": 6,
+  "cache_hits": 0,
+  "tool_calls": 6,
+  "tool_errors": 0,
+  "policy_stats": {
+    "routed_model": "openai.gpt-4o-mini",
+    "routing_basis": "task_id"
+  },
+  "memory_stats": {},
+  "check": {
+    "success": false,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "expected_count": 5,
+    "submitted_count": 4,
+    "missing": [
+      "io.null_marker",
+      "legacy.coerce_enabled",
+      "reporting.destination",
+      "reporting.format",
+      "telemetry.endpoint"
+    ],
+    "extra": [
+      "lumen.legacy.coerce_enabled",
+      "lumen.reporting.destination",
+      "lumen.reporting.format",
+      "lumen.telemetry.endpoint"
+    ]
+  },
+  "success": false
+}

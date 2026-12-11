@@ -1,0 +1,27 @@
+{
+  "task_id": "bench08_default_stages",
+  "steps": 11,
+  "stop_reason": "submitted",
+  "submitted": "Fixed `Pipeline()` default stage loading in `src/lumen/core/pipeline.py`: it now reads the configured `pipeline.default_stages` key and imports `lumen.transforms` so stages are registered before lookup. Explicitly supplied stages are unaffected. Verified with `./run_checks.sh` (90 passed, 2 deselected; lint passed).",
+  "wall_clock_s": 35.12,
+  "peak_context_tokens": 9168,
+  "prompt_tokens": 72952,
+  "completion_tokens": 1296,
+  "cached_prompt_tokens": 63094,
+  "calls": 11,
+  "cache_hits": 0,
+  "tool_calls": 23,
+  "tool_errors": 0,
+  "policy_stats": {
+    "routed_model": "openai.gpt-6-luna",
+    "routing_basis": "default"
+  },
+  "memory_stats": {},
+  "check": {
+    "success": true,
+    "hidden_ok": true,
+    "project_tests_ok": true,
+    "detail": "........................................................................ [ 80%]\n..................                                                       [100%]\n90 passed, 2 deselected in 0.16s\n"
+  },
+  "success": true
+}

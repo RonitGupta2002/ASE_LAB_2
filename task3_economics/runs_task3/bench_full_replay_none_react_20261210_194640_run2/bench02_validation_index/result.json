@@ -1,0 +1,24 @@
+{
+  "task_id": "bench02_validation_index",
+  "steps": 7,
+  "stop_reason": "submitted",
+  "submitted": "Fixed `validate_all` in `src/lumen/validation/rules.py` to report the zero-based record index consistently for missing-field errors and empty-record errors. Verified with `./run_checks.sh`: 90 passed, 2 deselected, lint passed.",
+  "wall_clock_s": 17.18,
+  "peak_context_tokens": 5576,
+  "prompt_tokens": 25810,
+  "completion_tokens": 826,
+  "cached_prompt_tokens": 21637,
+  "calls": 7,
+  "cache_hits": 0,
+  "tool_calls": 14,
+  "tool_errors": 0,
+  "policy_stats": {},
+  "memory_stats": {},
+  "check": {
+    "success": true,
+    "hidden_ok": true,
+    "project_tests_ok": true,
+    "detail": "........................................................................ [ 80%]\n..................                                                       [100%]\n90 passed, 2 deselected in 0.17s\n"
+  },
+  "success": true
+}

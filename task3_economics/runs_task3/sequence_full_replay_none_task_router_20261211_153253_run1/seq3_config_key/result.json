@@ -1,0 +1,28 @@
+{
+  "task_id": "seq3_config_key",
+  "steps": 9,
+  "stop_reason": "submitted",
+  "submitted": "Added `pipeline.max_batch = 250` to `project.toml`, and `Pipeline` now reads it with a fallback default of 250. Added tests for the configured value and missing-key default. `./run_checks.sh` passes: 95 passed, 2 deselected; lint reports 0 problems.",
+  "wall_clock_s": 20.93,
+  "peak_context_tokens": 6361,
+  "prompt_tokens": 37809,
+  "completion_tokens": 1327,
+  "cached_prompt_tokens": 30884,
+  "calls": 9,
+  "cache_hits": 0,
+  "tool_calls": 17,
+  "tool_errors": 0,
+  "policy_stats": {
+    "routed_model": "openai.gpt-6-luna",
+    "routing_basis": "default"
+  },
+  "memory_stats": {},
+  "check": {
+    "success": true,
+    "hidden_ok": true,
+    "project_tests_ok": true,
+    "lint_ok": true,
+    "detail": "lint: 0 problem(s)\n"
+  },
+  "success": true
+}

@@ -1,0 +1,1 @@
+Added a function `numeric_fields(record, fields)` in `src/lumen/validation/rules.py` that returns the names of the specified fields whose value is not numeric (int or float). The project checks passed successfully.

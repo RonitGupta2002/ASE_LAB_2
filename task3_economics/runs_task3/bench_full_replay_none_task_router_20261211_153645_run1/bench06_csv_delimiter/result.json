@@ -1,0 +1,27 @@
+{
+  "task_id": "bench06_csv_delimiter",
+  "steps": 6,
+  "stop_reason": "submitted",
+  "submitted": "Fixed CsvSource to use an explicitly provided delimiter, falling back to the configured delimiter only when the argument is None. Project checks pass (90 passed; lint clean).",
+  "wall_clock_s": 11.23,
+  "peak_context_tokens": 4673,
+  "prompt_tokens": 19100,
+  "completion_tokens": 523,
+  "cached_prompt_tokens": 13964,
+  "calls": 6,
+  "cache_hits": 0,
+  "tool_calls": 11,
+  "tool_errors": 0,
+  "policy_stats": {
+    "routed_model": "openai.gpt-6-luna",
+    "routing_basis": "default"
+  },
+  "memory_stats": {},
+  "check": {
+    "success": true,
+    "hidden_ok": true,
+    "project_tests_ok": true,
+    "detail": "........................................................................ [ 80%]\n..................                                                       [100%]\n90 passed, 2 deselected in 0.18s\n"
+  },
+  "success": true
+}

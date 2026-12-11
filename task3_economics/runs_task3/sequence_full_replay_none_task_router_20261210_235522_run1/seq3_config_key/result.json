@@ -1,0 +1,28 @@
+{
+  "task_id": "seq3_config_key",
+  "steps": 10,
+  "stop_reason": "submitted",
+  "submitted": "Added 'pipeline.max_batch' to project.toml and updated 'Pipeline' class to read this value into 'max_batch' attribute.",
+  "wall_clock_s": 17.25,
+  "peak_context_tokens": 6840,
+  "prompt_tokens": 34416,
+  "completion_tokens": 433,
+  "cached_prompt_tokens": 27008,
+  "calls": 10,
+  "cache_hits": 0,
+  "tool_calls": 12,
+  "tool_errors": 2,
+  "policy_stats": {
+    "routed_model": "openai.gpt-4o-mini",
+    "routing_basis": "task_id"
+  },
+  "memory_stats": {},
+  "check": {
+    "success": false,
+    "hidden_ok": true,
+    "project_tests_ok": false,
+    "lint_ok": true,
+    "detail": ".py\nERROR tests/unit/test_rename_weight.py\nERROR tests/unit/test_round_to_count.py\nERROR tests/unit/test_round_to_price.py\nERROR tests/unit/test_round_to_weight.py\nERROR tests/unit/test_scale_amount.py\nERROR tests/unit/test_scale_count.py\nERROR tests/unit/test_scale_value.py\nERROR tests/unit/test_tag_count.py\nERROR tests/unit/test_tag_price.py\nERROR tests/unit/test_tag_value.py\nERROR tests/unit/test_to_text_amount.py\nERROR tests/unit/test_to_text_price.py\nERROR tests/unit/test_to_text_weight.py\n!!!!!!!!!!!!!!!!!!! Interrupted: 31 errors during collection !!!!!!!!!!!!!!!!!!!\n31 errors in 0.28s\n"
+  },
+  "success": false
+}

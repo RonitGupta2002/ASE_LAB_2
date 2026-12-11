@@ -1,0 +1,1 @@
+Fixed the issue with erroneous reporting of errors in the pipeline by changing 'errors: list[str] = []' to 'self.errors: list[str] = []' in src/lumen/core/pipeline.py. Verified that all tests pass after the fix.

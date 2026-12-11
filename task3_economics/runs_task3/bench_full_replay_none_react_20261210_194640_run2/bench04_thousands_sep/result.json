@@ -1,0 +1,24 @@
+{
+  "task_id": "bench04_thousands_sep",
+  "steps": 10,
+  "stop_reason": "submitted",
+  "submitted": "Fixed `to_cents()` to treat the last period or comma as the decimal separator, then remove earlier separators from the euro portion. This correctly parses values such as `1.234,56 EUR` as 123456 cents while preserving small-amount parsing. `./run_checks.sh` passes: 90 tests passed and lint reports 0 problems.",
+  "wall_clock_s": 24.74,
+  "peak_context_tokens": 5056,
+  "prompt_tokens": 38658,
+  "completion_tokens": 1719,
+  "cached_prompt_tokens": 34967,
+  "calls": 10,
+  "cache_hits": 0,
+  "tool_calls": 16,
+  "tool_errors": 4,
+  "policy_stats": {},
+  "memory_stats": {},
+  "check": {
+    "success": true,
+    "hidden_ok": true,
+    "project_tests_ok": true,
+    "detail": "........................................................................ [ 80%]\n..................                                                       [100%]\n90 passed, 2 deselected in 0.17s\n"
+  },
+  "success": true
+}

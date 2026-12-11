@@ -1,0 +1,28 @@
+{
+  "task_id": "seq3_config_key",
+  "steps": 17,
+  "stop_reason": "submitted",
+  "submitted": "The configuration key `pipeline.max_batch` added to project.toml with value 250. The `max_batch` attribute was included in `lumen.core.pipeline.Pipeline` class. Updated `ScaleValue` class to raise `LumenError` when a required field is missing.",
+  "wall_clock_s": 24.03,
+  "peak_context_tokens": 5664,
+  "prompt_tokens": 68139,
+  "completion_tokens": 775,
+  "cached_prompt_tokens": 61440,
+  "calls": 17,
+  "cache_hits": 0,
+  "tool_calls": 20,
+  "tool_errors": 1,
+  "policy_stats": {
+    "routed_model": "openai.gpt-4o-mini",
+    "routing_basis": "task_id"
+  },
+  "memory_stats": {},
+  "check": {
+    "success": false,
+    "hidden_ok": false,
+    "project_tests_ok": true,
+    "lint_ok": false,
+    "detail": "f test_config_key_exists():\n>       assert get_config().get(\"pipeline.max_batch\") == 250\nE       AssertionError: assert None == 250\nE        +  where None = get('pipeline.max_batch')\nE        +    where get = <lumen.core.config.Config object at 0x7f6d47eafa10>.get\nE        +      where <lumen.core.config.Config object at 0x7f6d47eafa10> = get_config()\n\ntests/hidden/test_seq3_config_key.py:8: AssertionError\n=========================== short test summary info ============================\nFAILED tests/hidden/test_seq3_config_key.py::test_config_key_exists - Asserti...\n1 failed, 1 passed in 0.02s\n"
+  },
+  "success": false
+}

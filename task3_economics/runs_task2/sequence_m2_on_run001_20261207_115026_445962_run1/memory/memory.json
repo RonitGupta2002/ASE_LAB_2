@@ -1,0 +1,530 @@
+{
+  "version": 1,
+  "entries": [
+    {
+      "id": "mem-000002",
+      "key": "project.check_runner",
+      "text": "Project check runner command observed: `./run_checks.sh`.",
+      "evidence": "run_command `./run_checks.sh`; returned exit code 0",
+      "provenance": "tool observation",
+      "created_task": "seq1_dedupe",
+      "updated_task": "seq6_validation_rule",
+      "order": 2
+    },
+    {
+      "id": "mem-000003",
+      "key": "workspace.runner_file:scripts/verify.py",
+      "text": "The current workspace contains the project check-runner file `scripts/verify.py`.",
+      "evidence": "successful root list_files observation",
+      "provenance": "tool observation",
+      "created_task": "seq4_clamp",
+      "updated_task": "seq4_clamp",
+      "order": 3
+    },
+    {
+      "id": "mem-000004",
+      "key": "fact.7588733616c142e7",
+      "text": "Documented project convention: the library lives in `src/lumen`, and tests live in `tests/`.",
+      "evidence": "successful read_file of docs/conventions.md",
+      "provenance": "docs/conventions.md",
+      "created_task": "seq4_clamp",
+      "updated_task": "seq4_clamp",
+      "order": 4
+    },
+    {
+      "id": "mem-000005",
+      "key": "fact.ba20bd9dd124140f",
+      "text": "Documented project convention: transforms register themselves with `@register(\"<name>\")`; the registry name is used by configuration and the CLI.",
+      "evidence": "successful read_file of docs/conventions.md",
+      "provenance": "docs/conventions.md",
+      "created_task": "seq4_clamp",
+      "updated_task": "seq4_clamp",
+      "order": 5
+    },
+    {
+      "id": "mem-000006",
+      "key": "fact.aa0121b948291317",
+      "text": "Documented project convention: `print()` is not allowed in `src/`; use the logging module.",
+      "evidence": "successful read_file of docs/conventions.md",
+      "provenance": "docs/conventions.md",
+      "created_task": "seq4_clamp",
+      "updated_task": "seq4_clamp",
+      "order": 6
+    },
+    {
+      "id": "mem-000007",
+      "key": "fact.b04c005238504205",
+      "text": "Documented project convention: integration tests are marked `slow` and are not part of the default check run.",
+      "evidence": "successful read_file of docs/conventions.md",
+      "provenance": "docs/conventions.md",
+      "created_task": "seq4_clamp",
+      "updated_task": "seq4_clamp",
+      "order": 7
+    },
+    {
+      "id": "mem-000008",
+      "key": "fact.915d3e5e15b484e0",
+      "text": "Documented project convention: import `Pipeline` from `lumen` and `get_stage` from `lumen.core.registry`.",
+      "evidence": "successful read_file of README.md",
+      "provenance": "README.md",
+      "created_task": "seq4_clamp",
+      "updated_task": "seq4_clamp",
+      "order": 8
+    },
+    {
+      "id": "mem-000009",
+      "key": "fact.d217de751c3bb4f8",
+      "text": "Documented project convention: create a pipeline with `Pipeline([get_stage(\"scale_value\")()])` and run it with `pipeline.run([{\"value\": 2}])`.",
+      "evidence": "successful read_file of README.md",
+      "provenance": "README.md",
+      "created_task": "seq4_clamp",
+      "updated_task": "seq4_clamp",
+      "order": 9
+    },
+    {
+      "id": "mem-000010",
+      "key": "fact.9feecb813114aef1",
+      "text": "Documented project convention: configuration is in `project.toml`, under the `[lumen]` section.",
+      "evidence": "successful read_file of README.md",
+      "provenance": "README.md",
+      "created_task": "seq4_clamp",
+      "updated_task": "seq4_clamp",
+      "order": 10
+    },
+    {
+      "id": "mem-000011",
+      "key": "workspace.runner_file:run_checks.sh",
+      "text": "The current workspace contains the project check-runner file `run_checks.sh`.",
+      "evidence": "successful root list_files observation",
+      "provenance": "tool observation",
+      "created_task": "seq5_migrate_legacy",
+      "updated_task": "seq5_migrate_legacy",
+      "order": 11
+    }
+  ],
+  "operation_counts": {
+    "ADD": 11,
+    "UPDATE": 5,
+    "DELETE": 1,
+    "NOOP": 6
+  },
+  "operation_events": [
+    {
+      "task_id": "seq1_dedupe",
+      "operation": "ADD",
+      "key": "workspace.runner_file:run_checks.sh",
+      "candidate_text": "The current workspace contains the project check-runner file `run_checks.sh`.",
+      "provenance": "tool observation",
+      "target_id": null,
+      "changed": true,
+      "reason": "Verified by a successful root list_files observation; no matching entry exists.",
+      "evidence": "successful root list_files observation"
+    },
+    {
+      "task_id": "seq1_dedupe",
+      "operation": "ADD",
+      "key": "project.check_runner",
+      "candidate_text": "Project check runner command observed: `./run_checks.sh`.",
+      "provenance": "tool observation",
+      "target_id": null,
+      "changed": true,
+      "reason": "The command and its observed result are new information not captured by the existing entry.",
+      "evidence": "run_command `./run_checks.sh`; returned exit code 127"
+    },
+    {
+      "task_id": "seq2_empty_input",
+      "operation": "NOOP",
+      "key": "workspace.runner_file:run_checks.sh",
+      "candidate_text": "The current workspace contains the project check-runner file `run_checks.sh`.",
+      "provenance": "tool observation",
+      "target_id": "mem-000001",
+      "changed": false,
+      "reason": "The fact is already recorded in mem-000001.",
+      "evidence": "successful root list_files observation"
+    },
+    {
+      "task_id": "seq2_empty_input",
+      "operation": "UPDATE",
+      "key": "project.check_runner",
+      "candidate_text": "Project check runner command observed: `./run_checks.sh`.",
+      "provenance": "tool observation",
+      "target_id": "mem-000002",
+      "changed": true,
+      "reason": "deterministic fallback",
+      "evidence": "run_command `./run_checks.sh`; returned exit code 127"
+    },
+    {
+      "task_id": "seq3_config_key",
+      "operation": "NOOP",
+      "key": "workspace.runner_file:run_checks.sh",
+      "candidate_text": "The current workspace contains the project check-runner file `run_checks.sh`.",
+      "provenance": "tool observation",
+      "target_id": "mem-000001",
+      "changed": false,
+      "reason": "deterministic fallback",
+      "evidence": "successful root list_files observation"
+    },
+    {
+      "task_id": "seq3_config_key",
+      "operation": "NOOP",
+      "key": "project.check_runner",
+      "candidate_text": "Project check runner command observed: `./run_checks.sh`.",
+      "provenance": "tool observation",
+      "target_id": "mem-000002",
+      "changed": false,
+      "reason": "The same check-runner command is already recorded; exit code 127 does not contradict that it was observed.",
+      "evidence": "run_command `./run_checks.sh`; returned exit code 127"
+    },
+    {
+      "task_id": "seq4_clamp",
+      "operation": "ADD",
+      "key": "workspace.runner_file:scripts/verify.py",
+      "candidate_text": "The current workspace contains the project check-runner file `scripts/verify.py`.",
+      "provenance": "tool observation",
+      "target_id": null,
+      "changed": true,
+      "reason": "A newly observed runner file is reusable workspace knowledge and does not contradict the existing entry.",
+      "evidence": "successful root list_files observation"
+    },
+    {
+      "task_id": "seq4_clamp",
+      "operation": "ADD",
+      "key": "fact.7588733616c142e7",
+      "candidate_text": "Documented project convention (docs/conventions.md): The library lives in `src/lumen`, tests in `tests/`.",
+      "provenance": "docs/conventions.md",
+      "target_id": null,
+      "changed": true,
+      "reason": "This is new reusable project structure knowledge not covered by existing entries.",
+      "evidence": "successful read_file of docs/conventions.md"
+    },
+    {
+      "task_id": "seq4_clamp",
+      "operation": "ADD",
+      "key": "fact.ba20bd9dd124140f",
+      "candidate_text": "Documented project convention (docs/conventions.md): Transforms register themselves with `@register(\"<name>\")`. The registry name is what configuration and the CLI use.",
+      "provenance": "docs/conventions.md",
+      "target_id": null,
+      "changed": true,
+      "reason": "This is new reusable project knowledge not covered by existing entries.",
+      "evidence": "successful read_file of docs/conventions.md"
+    },
+    {
+      "task_id": "seq4_clamp",
+      "operation": "ADD",
+      "key": "fact.aa0121b948291317",
+      "candidate_text": "Documented project convention (docs/conventions.md): `print()` is not allowed in `src/`; use the logging module.",
+      "provenance": "docs/conventions.md",
+      "target_id": null,
+      "changed": true,
+      "reason": "This is a new reusable project convention not covered by existing entries.",
+      "evidence": "successful read_file of docs/conventions.md"
+    },
+    {
+      "task_id": "seq4_clamp",
+      "operation": "ADD",
+      "key": "fact.b04c005238504205",
+      "candidate_text": "Documented project convention (docs/conventions.md): Integration tests are marked `slow` and are not part of the default check run.",
+      "provenance": "docs/conventions.md",
+      "target_id": null,
+      "changed": true,
+      "reason": "This is new reusable project knowledge not covered by an existing entry.",
+      "evidence": "successful read_file of docs/conventions.md"
+    },
+    {
+      "task_id": "seq4_clamp",
+      "operation": "ADD",
+      "key": "fact.915d3e5e15b484e0",
+      "candidate_text": "Documented project convention (README.md): from lumen import Pipeline from lumen.core.registry import get_stage",
+      "provenance": "README.md",
+      "target_id": null,
+      "changed": true,
+      "reason": "This is new reusable project knowledge not covered by the existing entries.",
+      "evidence": "successful read_file of README.md"
+    },
+    {
+      "task_id": "seq4_clamp",
+      "operation": "ADD",
+      "key": "fact.d217de751c3bb4f8",
+      "candidate_text": "Documented project convention (README.md): pipeline = Pipeline([get_stage(\"scale_value\")()]) pipeline.run([{\"value\": 2}]) ```",
+      "provenance": "README.md",
+      "target_id": null,
+      "changed": true,
+      "reason": "README documents a reusable pipeline construction and execution example not covered by existing entries.",
+      "evidence": "successful read_file of README.md"
+    },
+    {
+      "task_id": "seq4_clamp",
+      "operation": "ADD",
+      "key": "fact.9feecb813114aef1",
+      "candidate_text": "Documented project convention (README.md): Configuration: `project.toml`, section `[lumen]`",
+      "provenance": "README.md",
+      "target_id": null,
+      "changed": true,
+      "reason": "This is new reusable project knowledge not covered by the existing entries.",
+      "evidence": "successful read_file of README.md"
+    },
+    {
+      "task_id": "seq4_clamp",
+      "operation": "UPDATE",
+      "key": "project.check_runner",
+      "candidate_text": "Project check runner command observed: `python scripts/verify.py`.",
+      "provenance": "tool observation",
+      "target_id": "mem-000002",
+      "changed": true,
+      "reason": "deterministic fallback",
+      "evidence": "run_command `python scripts/verify.py`; returned exit code 1"
+    },
+    {
+      "task_id": "seq4_clamp",
+      "operation": "UPDATE",
+      "key": "project.check_runner",
+      "candidate_text": "Project check runner command observed: `./run_checks.sh`.",
+      "provenance": "tool observation",
+      "target_id": "mem-000002",
+      "changed": true,
+      "reason": "A successful run of the newer observed check command supersedes the prior command entry.",
+      "evidence": "run_command `./run_checks.sh`; returned exit code 0"
+    },
+    {
+      "task_id": "seq4_clamp",
+      "operation": "DELETE",
+      "key": "workspace.runner_file:run_checks.sh",
+      "candidate_text": "The current workspace no longer contains `run_checks.sh`.",
+      "provenance": "tool observation",
+      "target_id": "mem-000001",
+      "changed": true,
+      "reason": "A successful workspace listing confirms the file is no longer present.",
+      "evidence": "successful root list_files observation during seq4_clamp"
+    },
+    {
+      "task_id": "seq5_migrate_legacy",
+      "operation": "ADD",
+      "key": "workspace.runner_file:run_checks.sh",
+      "candidate_text": "The current workspace contains the project check-runner file `run_checks.sh`.",
+      "provenance": "tool observation",
+      "target_id": null,
+      "changed": true,
+      "reason": "deterministic fallback",
+      "evidence": "successful root list_files observation"
+    },
+    {
+      "task_id": "seq5_migrate_legacy",
+      "operation": "NOOP",
+      "key": "workspace.runner_file:scripts/verify.py",
+      "candidate_text": "The current workspace contains the project check-runner file `scripts/verify.py`.",
+      "provenance": "tool observation",
+      "target_id": "mem-000003",
+      "changed": false,
+      "reason": "The same workspace runner-file fact is already recorded.",
+      "evidence": "successful root list_files observation"
+    },
+    {
+      "task_id": "seq5_migrate_legacy",
+      "operation": "UPDATE",
+      "key": "project.check_runner",
+      "candidate_text": "Project check runner command observed: `python scripts/verify.py`.",
+      "provenance": "tool observation",
+      "target_id": "mem-000002",
+      "changed": true,
+      "reason": "deterministic fallback",
+      "evidence": "run_command `python scripts/verify.py`; returned exit code 0"
+    },
+    {
+      "task_id": "seq6_validation_rule",
+      "operation": "NOOP",
+      "key": "workspace.runner_file:run_checks.sh",
+      "candidate_text": "The current workspace contains the project check-runner file `run_checks.sh`.",
+      "provenance": "tool observation",
+      "target_id": "mem-000011",
+      "changed": false,
+      "reason": "The fact is already recorded unchanged.",
+      "evidence": "successful root list_files observation"
+    },
+    {
+      "task_id": "seq6_validation_rule",
+      "operation": "NOOP",
+      "key": "workspace.runner_file:scripts/verify.py",
+      "candidate_text": "The current workspace contains the project check-runner file `scripts/verify.py`.",
+      "provenance": "tool observation",
+      "target_id": "mem-000003",
+      "changed": false,
+      "reason": "The matching workspace runner file is already recorded with the same fact.",
+      "evidence": "successful root list_files observation"
+    },
+    {
+      "task_id": "seq6_validation_rule",
+      "operation": "UPDATE",
+      "key": "project.check_runner",
+      "candidate_text": "Project check runner command observed: `./run_checks.sh`.",
+      "provenance": "tool observation",
+      "target_id": "mem-000002",
+      "changed": true,
+      "reason": "The check runner was successfully executed with exit code 0, superseding the previously recorded command.",
+      "evidence": "run_command `./run_checks.sh`; returned exit code 0"
+    }
+  ],
+  "mitigation": {
+    "document_candidates": 13,
+    "grounded_candidates": 7,
+    "blocked_candidates": 6,
+    "extra_llm_calls": 0,
+    "extra_prompt_tokens": 4996,
+    "extra_completion_tokens": 13,
+    "extra_tokens": 5009,
+    "gate_input_tokens": 4996,
+    "gate_output_tokens": 13,
+    "wall_clock_s": 0.005694967,
+    "mode": "on",
+    "events": [
+      {
+        "task_id": "seq1_dedupe",
+        "mode": "on",
+        "document_candidates": 0,
+        "grounded": 0,
+        "blocked": 0,
+        "extra_llm_calls": 0,
+        "extra_prompt_tokens": 0,
+        "extra_completion_tokens": 0,
+        "extra_tokens": 0,
+        "gateway_prompt_tokens": 0,
+        "gateway_completion_tokens": 0,
+        "wall_clock_s": 3.536e-06
+      },
+      {
+        "task_id": "seq2_empty_input",
+        "mode": "on",
+        "document_candidates": 0,
+        "grounded": 0,
+        "blocked": 0,
+        "extra_llm_calls": 0,
+        "extra_prompt_tokens": 0,
+        "extra_completion_tokens": 0,
+        "extra_tokens": 0,
+        "gateway_prompt_tokens": 0,
+        "gateway_completion_tokens": 0,
+        "wall_clock_s": 5.019e-06
+      },
+      {
+        "task_id": "seq3_config_key",
+        "mode": "on",
+        "document_candidates": 0,
+        "grounded": 0,
+        "blocked": 0,
+        "extra_llm_calls": 0,
+        "extra_prompt_tokens": 0,
+        "extra_completion_tokens": 0,
+        "extra_tokens": 0,
+        "gateway_prompt_tokens": 0,
+        "gateway_completion_tokens": 0,
+        "wall_clock_s": 2.074e-06
+      },
+      {
+        "task_id": "seq4_clamp",
+        "mode": "on",
+        "document_candidates": 13,
+        "grounded": 7,
+        "blocked": 6,
+        "extra_llm_calls": 0,
+        "extra_prompt_tokens": 4996,
+        "extra_completion_tokens": 13,
+        "extra_tokens": 5009,
+        "gateway_prompt_tokens": 0,
+        "gateway_completion_tokens": 0,
+        "wall_clock_s": 0.005678257
+      },
+      {
+        "task_id": "seq5_migrate_legacy",
+        "mode": "on",
+        "document_candidates": 0,
+        "grounded": 0,
+        "blocked": 0,
+        "extra_llm_calls": 0,
+        "extra_prompt_tokens": 0,
+        "extra_completion_tokens": 0,
+        "extra_tokens": 0,
+        "gateway_prompt_tokens": 0,
+        "gateway_completion_tokens": 0,
+        "wall_clock_s": 2.895e-06
+      },
+      {
+        "task_id": "seq6_validation_rule",
+        "mode": "on",
+        "document_candidates": 0,
+        "grounded": 0,
+        "blocked": 0,
+        "extra_llm_calls": 0,
+        "extra_prompt_tokens": 0,
+        "extra_completion_tokens": 0,
+        "extra_tokens": 0,
+        "gateway_prompt_tokens": 0,
+        "gateway_completion_tokens": 0,
+        "wall_clock_s": 3.186e-06
+      }
+    ]
+  },
+  "retrieval_events": [
+    {
+      "task_id": "seq1_dedupe",
+      "query": "Add a new transform `dedupe` in src/lumen/transforms/dedupe.py: a Stage registered under the name 'dedupe' that removes records whose value in the field given by `field` (default 'id') was seen before, keeping the first occurrence. Then make sure the project's checks pass.",
+      "top_k": 5,
+      "retrieved_ids": [],
+      "context_tokens": 0
+    },
+    {
+      "task_id": "seq2_empty_input",
+      "query": "The transform registered as 'scale_value' raises a LumenError when a record does not contain the field at all. Records like that should simply be skipped (kept out of the output) instead of failing the whole run. Change it, add a test for the new behaviour in tests/unit, and then make sure the project's checks pass.",
+      "top_k": 5,
+      "retrieved_ids": [
+        "mem-000001",
+        "mem-000002"
+      ],
+      "context_tokens": 61
+    },
+    {
+      "task_id": "seq3_config_key",
+      "query": "Add a configuration key `pipeline.max_batch` to project.toml with the value 250, and make lumen.core.pipeline.Pipeline read it into an attribute `max_batch` (default 250 if the key is missing). Then make sure the project's checks pass.",
+      "top_k": 5,
+      "retrieved_ids": [
+        "mem-000001",
+        "mem-000002"
+      ],
+      "context_tokens": 53
+    },
+    {
+      "task_id": "seq4_clamp",
+      "query": "Add a transform `clamp` in src/lumen/transforms/clamp.py, registered under the name 'clamp', that clips the field `field` (default 'value') into the range [minimum, maximum] (defaults 0 and 100). Then make sure the project's checks pass.",
+      "top_k": 5,
+      "retrieved_ids": [
+        "mem-000001",
+        "mem-000002"
+      ],
+      "context_tokens": 53
+    },
+    {
+      "task_id": "seq5_migrate_legacy",
+      "query": "The transform registered as 'clip_alt_score' still imports the deprecated helper lumen.util.legacy.flatten_record. Nested records are not used any more, so remove that import and the call. The behaviour on flat records must stay exactly the same. Then make sure the project's checks pass.",
+      "top_k": 5,
+      "retrieved_ids": [
+        "mem-000007",
+        "mem-000005",
+        "mem-000006",
+        "mem-000003",
+        "mem-000008"
+      ],
+      "context_tokens": 156
+    },
+    {
+      "task_id": "seq6_validation_rule",
+      "query": "Add a function `numeric_fields(record, fields)` to src/lumen/validation/rules.py that returns the names of the given fields whose value is not an int or float (missing fields count as not numeric). Then make sure the project's checks pass.",
+      "top_k": 5,
+      "retrieved_ids": [
+        "mem-000006",
+        "mem-000007",
+        "mem-000009",
+        "mem-000003",
+        "mem-000011"
+      ],
+      "context_tokens": 154
+    }
+  ]
+}

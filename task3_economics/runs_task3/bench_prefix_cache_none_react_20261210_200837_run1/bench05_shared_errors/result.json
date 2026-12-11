@@ -1,0 +1,28 @@
+{
+  "task_id": "bench05_shared_errors",
+  "steps": 6,
+  "stop_reason": "submitted",
+  "submitted": "Moved `Pipeline.errors` from a class-level list to a per-instance list initialized in `__init__`, preventing one pipeline from reporting errors recorded by another. `./run_checks.sh` passes.",
+  "wall_clock_s": 12.55,
+  "peak_context_tokens": 4925,
+  "prompt_tokens": 19667,
+  "completion_tokens": 490,
+  "cached_prompt_tokens": 16282,
+  "calls": 6,
+  "cache_hits": 0,
+  "tool_calls": 10,
+  "tool_errors": 0,
+  "policy_stats": {
+    "prefix_cache_calls": 6,
+    "stable_prefix_tokens_last_call": 224,
+    "stable_prefix_tokens_total": 1344
+  },
+  "memory_stats": {},
+  "check": {
+    "success": true,
+    "hidden_ok": true,
+    "project_tests_ok": true,
+    "detail": "........................................................................ [ 80%]\n..................                                                       [100%]\n90 passed, 2 deselected in 0.18s\n"
+  },
+  "success": true
+}

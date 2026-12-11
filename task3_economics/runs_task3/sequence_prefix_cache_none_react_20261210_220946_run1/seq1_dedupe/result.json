@@ -1,0 +1,29 @@
+{
+  "task_id": "seq1_dedupe",
+  "steps": 8,
+  "stop_reason": "submitted",
+  "submitted": "Added a registered `dedupe` Stage that keeps the first record for each value in the configured field (default `id`), with tests for default/custom fields and registration. `./run_checks.sh` passes: 92 passed, 2 deselected; lint reports 0 problems.",
+  "wall_clock_s": 21.82,
+  "peak_context_tokens": 7040,
+  "prompt_tokens": 39492,
+  "completion_tokens": 1424,
+  "cached_prompt_tokens": 31882,
+  "calls": 8,
+  "cache_hits": 0,
+  "tool_calls": 17,
+  "tool_errors": 0,
+  "policy_stats": {
+    "prefix_cache_calls": 8,
+    "stable_prefix_tokens_last_call": 207,
+    "stable_prefix_tokens_total": 1656
+  },
+  "memory_stats": {},
+  "check": {
+    "success": true,
+    "hidden_ok": true,
+    "project_tests_ok": true,
+    "lint_ok": true,
+    "detail": "lint: 0 problem(s)\n"
+  },
+  "success": true
+}

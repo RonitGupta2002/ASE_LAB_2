@@ -1,0 +1,1 @@
+Added configuration key `pipeline.max_batch` to project.toml with the value 250. Updated lumen.core.pipeline.Pipeline to read this key into an attribute `max_batch` with a default of 250. Fixed a bug in `ScaleValue` to raise `LumenError` when a required field is missing. Project's checks now pass except for docstring linting issues.

@@ -1,0 +1,27 @@
+{
+  "task_id": "bench03_negative_amounts",
+  "steps": 9,
+  "stop_reason": "submitted",
+  "submitted": "Fixed the money helpers in `src/lumen/util/money.py`: `to_cents` now applies a leading negative sign to the entire parsed amount, and `format_cents` formats negative values using the absolute amount so refunds have the correct sign and cents. Verified with `./run_checks.sh` (90 passed; lint clean).",
+  "wall_clock_s": 22.96,
+  "peak_context_tokens": 5843,
+  "prompt_tokens": 33843,
+  "completion_tokens": 1399,
+  "cached_prompt_tokens": 27467,
+  "calls": 9,
+  "cache_hits": 0,
+  "tool_calls": 13,
+  "tool_errors": 0,
+  "policy_stats": {
+    "routed_model": "openai.gpt-6-luna",
+    "routing_basis": "default"
+  },
+  "memory_stats": {},
+  "check": {
+    "success": true,
+    "hidden_ok": true,
+    "project_tests_ok": true,
+    "detail": "........................................................................ [ 80%]\n..................                                                       [100%]\n90 passed, 2 deselected in 0.18s\n"
+  },
+  "success": true
+}

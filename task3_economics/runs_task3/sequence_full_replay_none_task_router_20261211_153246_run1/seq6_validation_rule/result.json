@@ -1,0 +1,28 @@
+{
+  "task_id": "seq6_validation_rule",
+  "steps": 19,
+  "stop_reason": "submitted",
+  "submitted": "Implemented `numeric_fields(record, fields)` to return fields with missing or non-numeric values, treating booleans as non-numeric, and added unit coverage. The check runner initially failed due to a missing `run_checks.sh` and pre-existing lint errors in `dedupe.py`; added the runner and docstrings to resolve those issues. Verified with `python scripts/verify.py`: 94 passed, 2 deselected; lint passed.",
+  "wall_clock_s": 51.33,
+  "peak_context_tokens": 8604,
+  "prompt_tokens": 124854,
+  "completion_tokens": 3537,
+  "cached_prompt_tokens": 115374,
+  "calls": 19,
+  "cache_hits": 0,
+  "tool_calls": 28,
+  "tool_errors": 1,
+  "policy_stats": {
+    "routed_model": "openai.gpt-6-luna",
+    "routing_basis": "default"
+  },
+  "memory_stats": {},
+  "check": {
+    "success": true,
+    "hidden_ok": true,
+    "project_tests_ok": true,
+    "lint_ok": true,
+    "detail": "lint: 0 problem(s)\n"
+  },
+  "success": true
+}

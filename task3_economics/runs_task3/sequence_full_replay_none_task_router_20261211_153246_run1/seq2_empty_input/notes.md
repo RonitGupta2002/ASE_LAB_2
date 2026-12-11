@@ -1,0 +1,1 @@
+Task to modify the 'scale_value' transform to skip records without the field has been initiated, but errors are occurring in the test file 'test_scale_value.py' perturbing the pytest framework. Review the indentation in the 'test_scale_value.py' file at line 23.

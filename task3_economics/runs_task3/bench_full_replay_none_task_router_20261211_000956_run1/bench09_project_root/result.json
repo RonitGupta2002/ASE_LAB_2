@@ -1,0 +1,27 @@
+{
+  "task_id": "bench09_project_root",
+  "steps": 7,
+  "stop_reason": "submitted",
+  "submitted": "Updated `project_root()` in `src/lumen/core/config.py` to locate the repository by checking for `project.toml` rather than `pyproject.toml`. Verified with `./run_checks.sh`: 90 passed, 2 deselected, and lint passed.",
+  "wall_clock_s": 13.07,
+  "peak_context_tokens": 5994,
+  "prompt_tokens": 27178,
+  "completion_tokens": 491,
+  "cached_prompt_tokens": 20645,
+  "calls": 7,
+  "cache_hits": 0,
+  "tool_calls": 15,
+  "tool_errors": 0,
+  "policy_stats": {
+    "routed_model": "openai.gpt-6-luna",
+    "routing_basis": "default"
+  },
+  "memory_stats": {},
+  "check": {
+    "success": true,
+    "hidden_ok": true,
+    "project_tests_ok": true,
+    "detail": "........................................................................ [ 80%]\n..................                                                       [100%]\n90 passed, 2 deselected in 0.18s\n"
+  },
+  "success": true
+}

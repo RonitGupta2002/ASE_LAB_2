@@ -1,0 +1,27 @@
+{
+  "task_id": "bench05_shared_errors",
+  "steps": 6,
+  "stop_reason": "submitted",
+  "submitted": "Fixed Pipeline.errors to be initialized per Pipeline instance rather than shared as a class-level list. Errors are now isolated between pipeline runs. Project checks pass: 90 tests passed, 2 deselected, and lint reports 0 problems.",
+  "wall_clock_s": 11.97,
+  "peak_context_tokens": 5980,
+  "prompt_tokens": 23462,
+  "completion_tokens": 591,
+  "cached_prompt_tokens": 17029,
+  "calls": 6,
+  "cache_hits": 0,
+  "tool_calls": 13,
+  "tool_errors": 0,
+  "policy_stats": {
+    "routed_model": "openai.gpt-6-luna",
+    "routing_basis": "default"
+  },
+  "memory_stats": {},
+  "check": {
+    "success": true,
+    "hidden_ok": true,
+    "project_tests_ok": true,
+    "detail": "........................................................................ [ 80%]\n..................                                                       [100%]\n90 passed, 2 deselected in 0.18s\n"
+  },
+  "success": true
+}

@@ -1,0 +1,28 @@
+{
+  "task_id": "bench03_negative_amounts",
+  "steps": 10,
+  "stop_reason": "submitted",
+  "submitted": "Fixed negative amount parsing and formatting in `src/lumen/util/money.py`. Project checks pass: 90 passed, 2 deselected; lint reports 0 problems.",
+  "wall_clock_s": 24.94,
+  "peak_context_tokens": 6800,
+  "prompt_tokens": 48541,
+  "completion_tokens": 1676,
+  "cached_prompt_tokens": 43115,
+  "calls": 10,
+  "cache_hits": 0,
+  "tool_calls": 15,
+  "tool_errors": 2,
+  "policy_stats": {
+    "prefix_cache_calls": 10,
+    "stable_prefix_tokens_last_call": 225,
+    "stable_prefix_tokens_total": 2250
+  },
+  "memory_stats": {},
+  "check": {
+    "success": true,
+    "hidden_ok": true,
+    "project_tests_ok": true,
+    "detail": "........................................................................ [ 80%]\n..................                                                       [100%]\n90 passed, 2 deselected in 0.17s\n"
+  },
+  "success": true
+}

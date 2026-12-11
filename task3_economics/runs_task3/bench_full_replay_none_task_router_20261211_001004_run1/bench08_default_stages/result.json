@@ -1,0 +1,27 @@
+{
+  "task_id": "bench08_default_stages",
+  "steps": 9,
+  "stop_reason": "submitted",
+  "submitted": "The default stage configuration key was corrected from 'pipeline.default_stage' to 'pipeline.default_stages' in the Pipeline class implementation.",
+  "wall_clock_s": 14.04,
+  "peak_context_tokens": 4557,
+  "prompt_tokens": 23801,
+  "completion_tokens": 329,
+  "cached_prompt_tokens": 18560,
+  "calls": 9,
+  "cache_hits": 0,
+  "tool_calls": 10,
+  "tool_errors": 0,
+  "policy_stats": {
+    "routed_model": "openai.gpt-4o-mini",
+    "routing_basis": "task_id"
+  },
+  "memory_stats": {},
+  "check": {
+    "success": true,
+    "hidden_ok": true,
+    "project_tests_ok": true,
+    "detail": "........................................................................ [ 80%]\n..................                                                       [100%]\n90 passed, 2 deselected in 0.17s\n"
+  },
+  "success": true
+}

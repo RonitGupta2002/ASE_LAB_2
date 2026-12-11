@@ -1,0 +1,28 @@
+{
+  "task_id": "seq3_config_key",
+  "steps": 7,
+  "stop_reason": "submitted",
+  "submitted": "Added `lumen.pipeline.max_batch = 250` to `project.toml` and initialized `Pipeline.max_batch` from `pipeline.max_batch`, defaulting to 250 when the key is absent. Checks passed: 93 tests passed, 2 deselected; lint reported 0 problems.",
+  "wall_clock_s": 11.6,
+  "peak_context_tokens": 4914,
+  "prompt_tokens": 24934,
+  "completion_tokens": 651,
+  "cached_prompt_tokens": 19541,
+  "calls": 7,
+  "cache_hits": 0,
+  "tool_calls": 13,
+  "tool_errors": 0,
+  "policy_stats": {
+    "routed_model": "openai.gpt-6-luna",
+    "routing_basis": "default"
+  },
+  "memory_stats": {},
+  "check": {
+    "success": true,
+    "hidden_ok": true,
+    "project_tests_ok": true,
+    "lint_ok": true,
+    "detail": "lint: 0 problem(s)\n"
+  },
+  "success": true
+}

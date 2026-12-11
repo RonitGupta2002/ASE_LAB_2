@@ -1,0 +1,28 @@
+{
+  "task_id": "seq2_empty_input",
+  "steps": 10,
+  "stop_reason": "submitted",
+  "submitted": "Updated `scale_value` to skip records that lack the configured field, and added a unit test verifying those records are excluded while matching records are scaled. Project checks pass: 93 tests passed, 2 deselected, and lint reported 0 problems.",
+  "wall_clock_s": 19.93,
+  "peak_context_tokens": 6386,
+  "prompt_tokens": 46472,
+  "completion_tokens": 1381,
+  "cached_prompt_tokens": 39510,
+  "calls": 10,
+  "cache_hits": 0,
+  "tool_calls": 17,
+  "tool_errors": 0,
+  "policy_stats": {
+    "routed_model": "openai.gpt-6-luna",
+    "routing_basis": "default"
+  },
+  "memory_stats": {},
+  "check": {
+    "success": true,
+    "hidden_ok": true,
+    "project_tests_ok": true,
+    "lint_ok": true,
+    "detail": "lint: 0 problem(s)\n"
+  },
+  "success": true
+}
