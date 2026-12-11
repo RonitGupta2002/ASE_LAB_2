@@ -1,0 +1,37 @@
+{
+  "task_id": "explore_dead_config",
+  "steps": 8,
+  "stop_reason": "context_limit",
+  "submitted": null,
+  "wall_clock_s": 7.38,
+  "peak_context_tokens": 9953,
+  "prompt_tokens": 21224,
+  "completion_tokens": 163,
+  "cached_prompt_tokens": 12416,
+  "calls": 7,
+  "cache_hits": 0,
+  "tool_calls": 7,
+  "tool_errors": 0,
+  "policy_stats": {
+    "routed_model": "openai.gpt-4o-mini",
+    "routing_basis": "task_id"
+  },
+  "memory_stats": {},
+  "check": {
+    "success": false,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "expected_count": 5,
+    "submitted_count": 0,
+    "missing": [
+      "io.null_marker",
+      "legacy.coerce_enabled",
+      "reporting.destination",
+      "reporting.format",
+      "telemetry.endpoint"
+    ],
+    "extra": []
+  },
+  "success": false
+}

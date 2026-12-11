@@ -1,0 +1,1 @@
+Added configuration key 'pipeline.max_batch' to project.toml with the value 250. Updated lumen.core.pipeline.Pipeline to read this configuration into attribute 'max_batch' with a default value of 250 if the key is missing. However, the project checks are failing due to circular import errors.

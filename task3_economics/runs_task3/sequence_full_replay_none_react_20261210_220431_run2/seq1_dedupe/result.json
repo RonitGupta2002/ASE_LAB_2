@@ -1,0 +1,25 @@
+{
+  "task_id": "seq1_dedupe",
+  "steps": 9,
+  "stop_reason": "submitted",
+  "submitted": "Added the registered `dedupe` transform, defaulting to the `id` field and keeping the first record for each seen value. Added unit tests for default and custom fields and registry registration. Verification: `./run_checks.sh` passed (93 passed, 2 deselected; lint clean).",
+  "wall_clock_s": 23.79,
+  "peak_context_tokens": 8288,
+  "prompt_tokens": 51362,
+  "completion_tokens": 1989,
+  "cached_prompt_tokens": 42415,
+  "calls": 9,
+  "cache_hits": 0,
+  "tool_calls": 22,
+  "tool_errors": 1,
+  "policy_stats": {},
+  "memory_stats": {},
+  "check": {
+    "success": true,
+    "hidden_ok": true,
+    "project_tests_ok": true,
+    "lint_ok": true,
+    "detail": "lint: 0 problem(s)\n"
+  },
+  "success": true
+}

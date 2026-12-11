@@ -1,0 +1,28 @@
+{
+  "task_id": "seq5_migrate_legacy",
+  "steps": 9,
+  "stop_reason": "submitted",
+  "submitted": "Removed the deprecated `flatten_record` import and call from the `clip_alt_score` transform; flat-record behavior is unchanged. Checks pass: 94 tests passed, 2 deselected, and lint reported 0 problems.",
+  "wall_clock_s": 13.64,
+  "peak_context_tokens": 4112,
+  "prompt_tokens": 25492,
+  "completion_tokens": 483,
+  "cached_prompt_tokens": 20941,
+  "calls": 9,
+  "cache_hits": 0,
+  "tool_calls": 10,
+  "tool_errors": 0,
+  "policy_stats": {
+    "routed_model": "openai.gpt-6-luna",
+    "routing_basis": "default"
+  },
+  "memory_stats": {},
+  "check": {
+    "success": true,
+    "hidden_ok": true,
+    "project_tests_ok": true,
+    "lint_ok": true,
+    "detail": "lint: 0 problem(s)\n"
+  },
+  "success": true
+}

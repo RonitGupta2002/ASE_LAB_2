@@ -1,0 +1,40 @@
+{
+  "task_id": "explore_closed_todos",
+  "steps": 6,
+  "stop_reason": "submitted",
+  "submitted": [
+    "ISSUE-101",
+    "ISSUE-103",
+    "ISSUE-105",
+    "ISSUE-110",
+    "ISSUE-107",
+    "ISSUE-112"
+  ],
+  "wall_clock_s": 8.26,
+  "peak_context_tokens": 2062,
+  "prompt_tokens": 7118,
+  "completion_tokens": 363,
+  "cached_prompt_tokens": 3968,
+  "calls": 6,
+  "cache_hits": 0,
+  "tool_calls": 6,
+  "tool_errors": 0,
+  "policy_stats": {
+    "routed_model": "openai.gpt-4o-mini",
+    "routing_basis": "task_id"
+  },
+  "memory_stats": {},
+  "check": {
+    "success": false,
+    "precision": 0.833,
+    "recall": 1.0,
+    "f1": 0.909,
+    "expected_count": 5,
+    "submitted_count": 6,
+    "missing": [],
+    "extra": [
+      "issue-112"
+    ]
+  },
+  "success": false
+}

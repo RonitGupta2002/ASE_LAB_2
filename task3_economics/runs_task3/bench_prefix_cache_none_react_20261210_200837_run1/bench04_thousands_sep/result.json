@@ -1,0 +1,28 @@
+{
+  "task_id": "bench04_thousands_sep",
+  "steps": 7,
+  "stop_reason": "submitted",
+  "submitted": "Fixed `to_cents()` in `src/lumen/util/money.py` to identify the last decimal separator before removing thousands separators, so values such as `1.234,56 EUR` parse correctly. The project checks pass: 90 passed, 2 deselected, lint clean.",
+  "wall_clock_s": 18.55,
+  "peak_context_tokens": 5110,
+  "prompt_tokens": 24832,
+  "completion_tokens": 1645,
+  "cached_prompt_tokens": 19214,
+  "calls": 7,
+  "cache_hits": 0,
+  "tool_calls": 13,
+  "tool_errors": 1,
+  "policy_stats": {
+    "prefix_cache_calls": 7,
+    "stable_prefix_tokens_last_call": 222,
+    "stable_prefix_tokens_total": 1554
+  },
+  "memory_stats": {},
+  "check": {
+    "success": true,
+    "hidden_ok": true,
+    "project_tests_ok": true,
+    "detail": "........................................................................ [ 80%]\n..................                                                       [100%]\n90 passed, 2 deselected in 0.17s\n"
+  },
+  "success": true
+}

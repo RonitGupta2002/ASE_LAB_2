@@ -1,0 +1,28 @@
+{
+  "task_id": "bench07_parse_loose",
+  "steps": 5,
+  "stop_reason": "submitted",
+  "submitted": "Fixed `parse_loose` in `src/lumen/util/dates.py`: the `DD.MM.YYYY` parser now passes month before day when constructing the date. Verified with `./run_checks.sh` (90 passed, lint clean).",
+  "wall_clock_s": 8.57,
+  "peak_context_tokens": 3832,
+  "prompt_tokens": 12995,
+  "completion_tokens": 306,
+  "cached_prompt_tokens": 10714,
+  "calls": 5,
+  "cache_hits": 0,
+  "tool_calls": 8,
+  "tool_errors": 0,
+  "policy_stats": {
+    "prefix_cache_calls": 5,
+    "stable_prefix_tokens_last_call": 220,
+    "stable_prefix_tokens_total": 1100
+  },
+  "memory_stats": {},
+  "check": {
+    "success": true,
+    "hidden_ok": true,
+    "project_tests_ok": true,
+    "detail": "........................................................................ [ 80%]\n..................                                                       [100%]\n90 passed, 2 deselected in 0.17s\n"
+  },
+  "success": true
+}

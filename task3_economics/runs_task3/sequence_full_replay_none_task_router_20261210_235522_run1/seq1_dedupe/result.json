@@ -1,0 +1,28 @@
+{
+  "task_id": "seq1_dedupe",
+  "steps": 30,
+  "stop_reason": "max_steps",
+  "submitted": null,
+  "wall_clock_s": 62.43,
+  "peak_context_tokens": 14623,
+  "prompt_tokens": 242837,
+  "completion_tokens": 1500,
+  "cached_prompt_tokens": 226560,
+  "calls": 30,
+  "cache_hits": 0,
+  "tool_calls": 30,
+  "tool_errors": 12,
+  "policy_stats": {
+    "routed_model": "openai.gpt-4o-mini",
+    "routing_basis": "task_id"
+  },
+  "memory_stats": {},
+  "check": {
+    "success": false,
+    "hidden_ok": false,
+    "project_tests_ok": false,
+    "lint_ok": true,
+    "detail": "cd_import(name[level:], package, level)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE     File \"/home/flome/Git/ASE_LAB_2/runs/sequence_full_replay_none_task_router_20261210_235522_run1/workspace/src/lumen/transforms/dedupe.py\", line 22\nE       \"\"\"A transform that removes duplicate records based on a specified field.\"\"\"\nE   IndentationError: unexpected indent\n=========================== short test summary info ============================\nERROR tests/hidden/test_seq1_dedupe.py\n!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 0.13s\n"
+  },
+  "success": false
+}
